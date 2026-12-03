@@ -8,20 +8,63 @@ import PlayerProfileModal from './components/PlayerProfileModal.jsx';
 import RankingsView from './components/RankingsView.jsx';
 import NewsSection from './components/NewsSection.jsx';
 import Footer from './components/Footer.jsx';
+import WelcomePage from './components/WelcomePage.jsx';
 import { Activity, Flame, ShieldAlert, Sparkles, TrendingUp } from 'lucide-react';
+import { getPlayerAvatarFallback, TEAM_FLAG_FALLBACK, NEWS_COVER_FALLBACK } from './utils/fallbacks.js';
 
 const API_BASE = '/api';
 
 export default function App() {
+  const [hasEntered, setHasEntered] = useState(false);
   const [activeTab, setActiveTab] = useState('matches');
+  const [tickerFilter, setTickerFilter] = useState('ALL');
   const [matches, setMatches] = useState([]);
   const [players, setPlayers] = useState([]);
   const [teams, setTeams] = useState([]);
   const [news, setNews] = useState([]);
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
+  const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
   const [isSimulating, setIsSimulating] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [adminKey, setAdminKey] = useState('');
+  const [adminKeyInput, setAdminKeyInput] = useState('');
+  const [adminLoginError, setAdminLoginError] = useState('');
+  const isAdmin = Boolean(adminKey);
+
+  const adminFetch = (url, options = {}) => fetch(url, {
+    ...options,
+    headers: {
+      ...options.headers,
+      'X-Admin-Key': adminKey,
+    },
+  });
+
+  useEffect(() => {
+    const savedKey = window.sessionStorage.getItem('cricbuzz-admin-key');
+    if (!savedKey) return undefined;
+
+    let active = true;
+    fetch(`${API_BASE}/admin/authenticate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: savedKey }),
+    })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!active) return;
+        if (response.ok && result.success) {
+          setAdminKey(savedKey);
+        } else {
+          window.sessionStorage.removeItem('cricbuzz-admin-key');
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Load all initial data
   const fetchData = useCallback(async () => {
@@ -52,24 +95,39 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!hasEntered) return undefined;
+
     fetchData();
 
-    // Check simulation status
-    fetch(`${API_BASE}/admin/matches/m1/simulation-status`)
+    if (!isAdmin) {
+      setIsSimulating(false);
+      return undefined;
+    }
+
+    fetch(`${API_BASE}/admin/matches/m1/simulation-status`, {
+      headers: { 'X-Admin-Key': adminKey },
+    })
       .then(r => r.json())
       .then(d => setIsSimulating(Boolean(d.isSimulating)))
       .catch(() => {});
 
-    // Polling interval for live scores (every 3 seconds)
+    return undefined;
+  }, [fetchData, hasEntered, isAdmin, adminKey]);
+
+  useEffect(() => {
+    if (!hasEntered) return undefined;
     const interval = setInterval(fetchData, 3000);
     return () => clearInterval(interval);
-  }, [fetchData]);
+  }, [fetchData, hasEntered]);
 
   // SSE Stream for instant ball updates
+  const activeStreamMatchId = selectedMatch?._id || selectedMatch?.id || 'm1';
   useEffect(() => {
+    if (!hasEntered) return undefined;
+
     let evtSource;
     try {
-      evtSource = new EventSource(`${API_BASE}/matches/m1/live-stream`);
+      evtSource = new EventSource(`${API_BASE}/matches/${activeStreamMatchId}/live-stream`);
       evtSource.onmessage = (event) => {
         try {
           const parsed = JSON.parse(event.data);
@@ -89,11 +147,11 @@ export default function App() {
     return () => {
       if (evtSource) evtSource.close();
     };
-  }, []);
+  }, [activeStreamMatchId, hasEntered]);
 
   // Admin Actions
   const handleScoreBall = async (matchId, ballData) => {
-    const res = await fetch(`${API_BASE}/admin/matches/${matchId}/score-ball`, {
+    const res = await adminFetch(`${API_BASE}/admin/matches/${matchId}/score-ball`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(ballData)
@@ -106,7 +164,7 @@ export default function App() {
 
   const handleSimulateBall = async () => {
     const matchId = selectedMatch?._id || selectedMatch?.id || 'm1';
-    const res = await fetch(`${API_BASE}/admin/matches/${matchId}/simulate-ball`, {
+    const res = await adminFetch(`${API_BASE}/admin/matches/${matchId}/simulate-ball`, {
       method: 'POST'
     });
     const data = await res.json();
@@ -116,7 +174,7 @@ export default function App() {
 
   const handleToggleSimulation = async () => {
     const matchId = selectedMatch?._id || selectedMatch?.id || 'm1';
-    const res = await fetch(`${API_BASE}/admin/matches/${matchId}/toggle-simulation`, {
+    const res = await adminFetch(`${API_BASE}/admin/matches/${matchId}/toggle-simulation`, {
       method: 'POST'
     });
     const data = await res.json();
@@ -127,7 +185,7 @@ export default function App() {
   };
 
   const handleCreateMatch = async (matchData) => {
-    const res = await fetch(`${API_BASE}/admin/matches`, {
+    const res = await adminFetch(`${API_BASE}/admin/matches`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(matchData)
@@ -138,7 +196,7 @@ export default function App() {
   };
 
   const handleDeleteMatch = async (matchId) => {
-    const res = await fetch(`${API_BASE}/admin/matches/${matchId}`, {
+    const res = await adminFetch(`${API_BASE}/admin/matches/${matchId}`, {
       method: 'DELETE'
     });
     const data = await res.json();
@@ -147,7 +205,7 @@ export default function App() {
   };
 
   const handleCreatePlayer = async (playerData) => {
-    const res = await fetch(`${API_BASE}/admin/players`, {
+    const res = await adminFetch(`${API_BASE}/admin/players`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(playerData)
@@ -157,8 +215,19 @@ export default function App() {
     await fetchData();
   };
 
+  const handleUpdatePlayer = async (playerId, playerData) => {
+    const res = await adminFetch(`${API_BASE}/admin/players/${playerId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(playerData)
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    await fetchData();
+  };
+
   const handleDeletePlayer = async (playerId) => {
-    const res = await fetch(`${API_BASE}/admin/players/${playerId}`, {
+    const res = await adminFetch(`${API_BASE}/admin/players/${playerId}`, {
       method: 'DELETE'
     });
     const data = await res.json();
@@ -167,7 +236,7 @@ export default function App() {
   };
 
   const handleCreateNews = async (newsData) => {
-    const res = await fetch(`${API_BASE}/admin/news`, {
+    const res = await adminFetch(`${API_BASE}/admin/news`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newsData)
@@ -178,16 +247,84 @@ export default function App() {
   };
 
   const handleResetDatabase = async () => {
-    const res = await fetch(`${API_BASE}/admin/reset`, { method: 'POST' });
+    const res = await adminFetch(`${API_BASE}/admin/reset`, { method: 'POST' });
     const data = await res.json();
-    if (data.success) {
-      setIsSimulating(false);
-      await fetchData();
+    if (!data.success) throw new Error(data.message);
+    setIsSimulating(false);
+    await fetchData();
+  };
+
+  const handleAdminLogin = async (event) => {
+    event.preventDefault();
+    setAdminLoginError('');
+
+    try {
+      const response = await fetch(`${API_BASE}/admin/authenticate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: adminKeyInput }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Unable to authenticate admin.');
+      }
+
+      window.sessionStorage.setItem('cricbuzz-admin-key', adminKeyInput);
+      setAdminKey(adminKeyInput);
+      setAdminKeyInput('');
+    } catch (error) {
+      setAdminLoginError(error.message);
     }
+  };
+
+  const handleAdminLogout = () => {
+    window.sessionStorage.removeItem('cricbuzz-admin-key');
+    setAdminKey('');
+    setIsSimulating(false);
+    setActiveTab('matches');
   };
 
   const liveMatches = matches.filter(m => m.status === 'LIVE');
   const featuredMatch = matches.find(m => m.featured) || liveMatches[0] || matches[0];
+
+  const handleWelcomeNavigation = (tab) => {
+    setActiveTab(tab);
+    setHasEntered(true);
+  };
+
+  const handleNavigateHome = () => {
+    setActiveTab('matches');
+    setTickerFilter('ALL');
+    setSelectedMatch(null);
+  };
+
+  const handleSelectTournament = (tournamentId) => {
+    if (tournamentId === 'champions-trophy') {
+      setActiveTab('matches');
+      setTickerFilter('ALL');
+      const m = matches.find(x => x.series?.toLowerCase().includes('champions trophy')) || matches[0];
+      if (m) setSelectedMatch(m);
+    } else if (tournamentId === 'ipl') {
+      setActiveTab('matches');
+      setTickerFilter('ALL');
+      const m = matches.find(x => x.series?.toLowerCase().includes('premier league')) || matches[0];
+      if (m) setSelectedMatch(m);
+    } else if (tournamentId === 'wtc') {
+      setActiveTab('rankings');
+    } else if (tournamentId === 'ashes') {
+      setActiveTab('matches');
+      setTickerFilter('TEST');
+    }
+  };
+
+  if (!hasEntered) {
+    return (
+      <WelcomePage
+        onEnter={() => handleWelcomeNavigation('matches')}
+        onNavigate={handleWelcomeNavigation}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0e1e25] text-slate-100 font-sans selection:bg-emerald-500 selection:text-white">
@@ -195,20 +332,27 @@ export default function App() {
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
+        onNavigateHome={handleNavigateHome}
         liveMatchCount={liveMatches.length}
         isSimulating={isSimulating}
-        onToggleSimulation={handleToggleSimulation}
+        isAdmin={isAdmin}
+        onOpenAdmin={() => setActiveTab('admin')}
+        onAdminLogout={handleAdminLogout}
+        onToggleSimulation={isAdmin ? handleToggleSimulation : undefined}
       />
 
-      {/* Real-time Match Ticker at Top */}
-      <MatchTicker
-        matches={matches}
-        onSelectMatch={(m) => setSelectedMatch(m)}
-        selectedMatchId={selectedMatch?._id || selectedMatch?.id}
-      />
+      {activeTab === 'matches' && (
+        <MatchTicker
+          matches={matches}
+          onSelectMatch={(m) => setSelectedMatch(m)}
+          selectedMatchId={selectedMatch?._id || selectedMatch?.id}
+          filter={tickerFilter}
+          onFilterChange={setTickerFilter}
+        />
+      )}
 
       {/* Main View Area */}
-      <main className="flex-1">
+      <main key={activeTab} className={`app-tab app-tab--${activeTab} flex-1`}>
         {activeTab === 'matches' && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
             {/* Live Featured Match Banner Card */}
@@ -224,17 +368,19 @@ export default function App() {
                   </div>
 
                   <div className="flex items-center space-x-2">
-                    <button
-                      onClick={handleToggleSimulation}
-                      className={`flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-bold transition ${
-                        isSimulating
-                          ? 'bg-red-500 text-white animate-pulse'
-                          : 'bg-emerald-600/30 text-emerald-300 hover:bg-emerald-600/50 border border-emerald-500/30'
-                      }`}
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>{isSimulating ? 'Stop Auto-Sim' : 'Auto-Simulate Balls'}</span>
-                    </button>
+                    {isAdmin && (
+                      <button
+                        onClick={handleToggleSimulation}
+                        className={`flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-bold transition ${
+                          isSimulating
+                            ? 'bg-red-500 text-white animate-pulse'
+                            : 'bg-emerald-600/30 text-emerald-300 hover:bg-emerald-600/50 border border-emerald-500/30'
+                        }`}
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>{isSimulating ? 'Stop Auto-Sim' : 'Auto-Simulate Balls'}</span>
+                      </button>
+                    )}
 
                     <button
                       onClick={() => setSelectedMatch(featuredMatch)}
@@ -254,6 +400,10 @@ export default function App() {
                         src={featuredMatch.teamA?.flag}
                         alt={featuredMatch.teamA?.name}
                         className="w-12 h-8 object-cover rounded shadow border border-slate-700"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = TEAM_FLAG_FALLBACK;
+                        }}
                       />
                       <div>
                         <h3 className="font-extrabold text-lg text-white">{featuredMatch.teamA?.name}</h3>
@@ -275,6 +425,10 @@ export default function App() {
                         src={featuredMatch.teamB?.flag}
                         alt={featuredMatch.teamB?.name}
                         className="w-12 h-8 object-cover rounded shadow border border-slate-700"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = TEAM_FLAG_FALLBACK;
+                        }}
                       />
                       <div>
                         <div className="flex items-center space-x-2">
@@ -330,13 +484,20 @@ export default function App() {
                   {news.slice(0, 4).map(item => (
                     <div
                       key={item._id || item.id}
-                      onClick={() => setActiveTab('news')}
+                      onClick={() => {
+                        setSelectedNewsArticle(item);
+                        setActiveTab('news');
+                      }}
                       className="cursor-pointer group p-3.5 rounded-xl bg-[#142833] hover:bg-[#172e3d] border border-[#203746] hover:border-emerald-500/40 transition space-y-2.5 shadow"
                     >
                       <img
                         src={item.coverImage}
                         alt={item.title}
                         className="w-full h-36 object-cover rounded-lg group-hover:opacity-90 transition"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = NEWS_COVER_FALLBACK;
+                        }}
                       />
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#009270] text-white">
                         {item.category}
@@ -373,14 +534,26 @@ export default function App() {
                     >
                       <div className="flex items-center space-x-3">
                         <img
-                          src={player.image}
+                          src={player.image || getPlayerAvatarFallback(player.name)}
                           alt={player.name}
-                          className="w-10 h-10 rounded-full object-cover border border-slate-700"
+                          className="w-10 h-10 rounded-full object-cover object-top border border-slate-700"
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = getPlayerAvatarFallback(player.name);
+                          }}
                         />
                         <div>
                           <div className="font-bold text-white group-hover:text-emerald-300 transition flex items-center space-x-1.5">
                             <span>{player.name}</span>
-                            <img src={player.countryFlag} alt={player.country} className="w-3.5 h-2.5 rounded" />
+                            <img
+                              src={player.countryFlag}
+                              alt={player.country}
+                              className="w-3.5 h-2.5 rounded"
+                              onError={(e) => {
+                                e.target.onerror = null;
+                                e.target.src = TEAM_FLAG_FALLBACK;
+                              }}
+                            />
                           </div>
                           <span className="text-[11px] text-slate-400">{player.role}</span>
                         </div>
@@ -400,10 +573,22 @@ export default function App() {
         )}
 
         {/* TAB: NEWS */}
-        {activeTab === 'news' && <NewsSection news={news} />}
+        {activeTab === 'news' && (
+          <NewsSection
+            news={news}
+            initialArticle={selectedNewsArticle}
+            onClearInitialArticle={() => setSelectedNewsArticle(null)}
+          />
+        )}
 
         {/* TAB: RANKINGS */}
-        {activeTab === 'rankings' && <RankingsView teams={teams} players={players} />}
+        {activeTab === 'rankings' && (
+          <RankingsView
+            teams={teams}
+            players={players}
+            onSelectPlayer={setSelectedPlayer}
+          />
+        )}
 
         {/* TAB: PLAYERS DIRECTORY */}
         {activeTab === 'players' && (
@@ -414,7 +599,7 @@ export default function App() {
         )}
 
         {/* TAB: ADMIN CONSOLE */}
-        {activeTab === 'admin' && (
+        {activeTab === 'admin' && isAdmin && (
           <AdminDashboard
             matches={matches}
             players={players}
@@ -427,10 +612,48 @@ export default function App() {
             onCreateMatch={handleCreateMatch}
             onDeleteMatch={handleDeleteMatch}
             onCreatePlayer={handleCreatePlayer}
+            onUpdatePlayer={handleUpdatePlayer}
             onDeletePlayer={handleDeletePlayer}
             onCreateNews={handleCreateNews}
             onResetDatabase={handleResetDatabase}
           />
+        )}
+        {activeTab === 'admin' && !isAdmin && (
+          <div className="mx-auto max-w-lg px-4 py-16">
+            <form
+              onSubmit={handleAdminLogin}
+              className="space-y-5 rounded-2xl border border-[#203746] bg-[#142833] p-6 shadow-xl"
+            >
+              <div className="flex items-center gap-3">
+                <ShieldAlert className="h-7 w-7 text-amber-400" />
+                <div>
+                  <h1 className="text-xl font-black text-white">Admin sign in</h1>
+                  <p className="text-xs text-slate-400">This console is restricted to authorized administrators.</p>
+                </div>
+              </div>
+              <label className="block space-y-1.5 text-xs font-semibold text-slate-300" htmlFor="admin-api-key">
+                Admin key
+                <input
+                  id="admin-api-key"
+                  type="password"
+                  autoComplete="current-password"
+                  value={adminKeyInput}
+                  onChange={(event) => setAdminKeyInput(event.target.value)}
+                  className="w-full rounded-lg border border-[#2a4354] bg-[#0e1d25] p-3 text-white focus:border-emerald-500 focus:outline-none"
+                  required
+                />
+              </label>
+              {adminLoginError && (
+                <p role="alert" className="text-sm text-red-300">{adminLoginError}</p>
+              )}
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-500"
+              >
+                Sign in to admin console
+              </button>
+            </form>
+          </div>
         )}
       </main>
 
@@ -439,9 +662,9 @@ export default function App() {
         <MatchCenterModal
           match={selectedMatch}
           onClose={() => setSelectedMatch(null)}
-          onSimulateBall={handleSimulateBall}
+          onSimulateBall={isAdmin ? handleSimulateBall : undefined}
           isSimulating={isSimulating}
-          onToggleSimulation={handleToggleSimulation}
+          onToggleSimulation={isAdmin ? handleToggleSimulation : undefined}
         />
       )}
 
@@ -454,7 +677,10 @@ export default function App() {
       )}
 
       {/* Cricbuzz Footer */}
-      <Footer onOpenAdmin={() => setActiveTab('admin')} />
+      <Footer
+        onOpenAdmin={() => setActiveTab('admin')}
+        onSelectTournament={handleSelectTournament}
+      />
     </div>
   );
 }

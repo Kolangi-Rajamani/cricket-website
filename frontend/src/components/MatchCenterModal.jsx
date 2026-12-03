@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Radio, Sparkles, TrendingUp, Users, Info, Shield, Award, Play } from 'lucide-react';
+import { TEAM_FLAG_FALLBACK } from '../utils/fallbacks.js';
 
 export default function MatchCenterModal({ match, onClose, onSimulateBall, isSimulating, onToggleSimulation }) {
   const [activeTab, setActiveTab] = useState('commentary');
@@ -49,7 +50,7 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
           </div>
 
           <div className="flex items-center space-x-2">
-            {isLive && (
+            {isLive && onToggleSimulation && (
               <button
                 onClick={onToggleSimulation}
                 className={`flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold transition ${
@@ -82,6 +83,10 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                   src={match.teamA?.flag}
                   alt={match.teamA?.name}
                   className="w-10 h-7 object-cover rounded shadow border border-slate-700"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = TEAM_FLAG_FALLBACK;
+                  }}
                 />
                 <div>
                   <h3 className="font-bold text-base text-white">{match.teamA?.name}</h3>
@@ -105,6 +110,10 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                   src={match.teamB?.flag}
                   alt={match.teamB?.name}
                   className="w-10 h-7 object-cover rounded shadow border border-slate-700"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = TEAM_FLAG_FALLBACK;
+                  }}
                 />
                 <div>
                   <div className="flex items-center space-x-2">
@@ -457,8 +466,12 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                     Venue & Officials
                   </h4>
                   <div className="flex justify-between py-1">
-                    <span className="text-slate-400">City / Country:</span>
-                    <span className="font-semibold text-slate-200">Melbourne, Australia</span>
+                    <span className="text-slate-400">Venue:</span>
+                    <span className="font-semibold text-slate-200">{match.venue || 'International Cricket Stadium'}</span>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-slate-400">Format:</span>
+                    <span className="font-semibold text-slate-200">{match.matchFormat}</span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-slate-400">Pitch Condition:</span>

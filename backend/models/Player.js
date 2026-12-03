@@ -21,6 +21,7 @@ const playerSchema = new mongoose.Schema({
   age: { type: Number, default: 28 },
   birthPlace: { type: String, default: '' },
   bio: { type: String, default: '' },
+  statsAvailable: { type: Boolean, default: true },
   
   // ICC Rankings
   iccRank: {

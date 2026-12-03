@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Award, Trophy, Users, Shield } from 'lucide-react';
 
-export default function RankingsView({ teams = [], players = [] }) {
+export default function RankingsView({ teams = [], players = [], onSelectPlayer }) {
   const [selectedFormat, setSelectedFormat] = useState('test');
 
   const sortedTeams = [...teams].sort((a, b) => {
@@ -9,6 +9,15 @@ export default function RankingsView({ teams = [], players = [] }) {
     const rankB = b.ranking?.[selectedFormat]?.rank || 99;
     return rankA - rankB;
   });
+  const playerRankings = [
+    { type: 'Batting', field: `${selectedFormat}Batting` },
+    { type: 'Bowling', field: `${selectedFormat}Bowling` },
+  ].map(category => ({
+    ...category,
+    players: players
+      .filter(player => Number(player.iccRank?.[category.field]) > 0)
+      .sort((a, b) => Number(a.iccRank[category.field]) - Number(b.iccRank[category.field])),
+  }));
 
   return (
     <div className="py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
@@ -107,6 +116,55 @@ export default function RankingsView({ teams = [], players = [] }) {
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {playerRankings.map(category => (
+          <section key={category.type} className="overflow-hidden rounded-2xl border border-[#203746] bg-[#142833] shadow-lg">
+            <div className="border-b border-[#203746] px-5 py-4">
+              <h3 className="flex items-center space-x-2 text-sm font-bold text-white">
+                <Users className="h-4 w-4 text-emerald-400" />
+                <span className="uppercase tracking-wider">ICC Men's {selectedFormat.toUpperCase()} {category.type} Rankings</span>
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-[#203746] bg-[#0e1d25] text-slate-400">
+                  <tr>
+                    <th className="w-16 px-4 py-3 text-center">Rank</th>
+                    <th className="px-4 py-3">Player</th>
+                    <th className="px-4 py-3">Country</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#1e3442]">
+                  {category.players.length > 0 ? category.players.map(player => (
+                    <tr key={player.id} className="hover:bg-[#18313f]">
+                      <td className="px-4 py-3 text-center font-black text-emerald-400">
+                        #{player.iccRank[category.field]}
+                      </td>
+                      <td className="px-4 py-3">
+                        <button
+                          type="button"
+                          onClick={() => onSelectPlayer?.(player)}
+                          className="text-left font-bold text-white hover:text-emerald-300"
+                        >
+                          {player.name}
+                        </button>
+                      </td>
+                      <td className="px-4 py-3 text-slate-300">{player.country}</td>
+                    </tr>
+                  )) : (
+                    <tr>
+                      <td colSpan="3" className="px-4 py-6 text-center text-slate-400">
+                        No {category.type.toLowerCase()} rankings are available for this format.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

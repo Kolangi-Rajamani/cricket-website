@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
 import { Radio, ChevronRight, Clock, Award, Shield } from 'lucide-react';
 
-export default function MatchTicker({ matches = [], onSelectMatch, selectedMatchId }) {
-  const [filter, setFilter] = useState('ALL');
+export default function MatchTicker({ matches = [], onSelectMatch, selectedMatchId, filter: controlledFilter, onFilterChange }) {
+  const [internalFilter, setInternalFilter] = useState('ALL');
+  const filter = controlledFilter ?? internalFilter;
+  const setFilter = (val) => {
+    if (onFilterChange) onFilterChange(val);
+    else setInternalFilter(val);
+  };
 
   const filteredMatches = matches.filter(m => {
     if (filter === 'ALL') return true;

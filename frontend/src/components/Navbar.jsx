@@ -1,13 +1,23 @@
 import React from 'react';
 import { Radio, ShieldAlert, Award, Users, Newspaper, Calendar, Search, Activity, Sparkles } from 'lucide-react';
 
-export default function Navbar({ activeTab, setActiveTab, liveMatchCount = 2, isSimulating, onToggleSimulation }) {
+export default function Navbar({
+  activeTab,
+  setActiveTab,
+  onNavigateHome,
+  liveMatchCount = 2,
+  isSimulating,
+  isAdmin = false,
+  onOpenAdmin,
+  onAdminLogout,
+  onToggleSimulation,
+}) {
   const navItems = [
     { id: 'matches', label: 'Live Scores', icon: Activity, badge: `${liveMatchCount} LIVE` },
     { id: 'news', label: 'News & Stories', icon: Newspaper },
     { id: 'rankings', label: 'ICC Rankings', icon: Award },
     { id: 'players', label: 'Players & Stats', icon: Users },
-    { id: 'admin', label: 'Admin Console', icon: ShieldAlert, highlight: true },
+    ...(isAdmin ? [{ id: 'admin', label: 'Admin Console', icon: ShieldAlert, highlight: true }] : []),
   ];
 
   return (
@@ -25,18 +35,20 @@ export default function Navbar({ activeTab, setActiveTab, liveMatchCount = 2, is
           </div>
 
           <div className="flex items-center space-x-3">
-            <button
-              onClick={onToggleSimulation}
-              className={`flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition ${
-                isSimulating 
-                  ? 'bg-red-500 text-white animate-pulse' 
-                  : 'bg-emerald-900/60 hover:bg-emerald-900 text-white'
-              }`}
-              title="Automatically simulates ball-by-ball commentary and score changes"
-            >
-              <Sparkles className="w-3 h-3" />
-              <span>{isSimulating ? 'Live Sim: Active' : 'Start Live Sim'}</span>
-            </button>
+            {isAdmin && (
+              <button
+                onClick={onToggleSimulation}
+                className={`flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition ${
+                  isSimulating
+                    ? 'bg-red-500 text-white animate-pulse'
+                    : 'bg-emerald-900/60 hover:bg-emerald-900 text-white'
+                }`}
+                title="Automatically simulates ball-by-ball commentary and score changes"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>{isSimulating ? 'Live Sim: Active' : 'Start Live Sim'}</span>
+              </button>
+            )}
             <span className="hidden md:inline text-emerald-200 text-[11px]"></span>
           </div>
         </div>
@@ -48,7 +60,9 @@ export default function Navbar({ activeTab, setActiveTab, liveMatchCount = 2, is
           {/* Brand Logo */}
           <div className="flex items-center space-x-8">
             <button 
-              onClick={() => setActiveTab('matches')}
+              type="button"
+              onClick={onNavigateHome || (() => setActiveTab('matches'))}
+              aria-label="Go to Cricbuzz Cricket Pulse home"
               className="flex items-center space-x-2.5 group text-left"
             >
               <div className="w-9 h-9 rounded-lg bg-[#009270] flex items-center justify-center font-black text-xl text-white shadow-md group-hover:bg-[#00a676] transition">
@@ -97,11 +111,11 @@ export default function Navbar({ activeTab, setActiveTab, liveMatchCount = 2, is
           {/* Right Action Area */}
           <div className="flex items-center space-x-3">
             <button
-              onClick={() => setActiveTab('admin')}
-              className="lg:hidden flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold shadow"
+              onClick={isAdmin ? onAdminLogout : onOpenAdmin}
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold shadow"
             >
               <ShieldAlert className="w-3.5 h-3.5" />
-              <span>Admin</span>
+              <span>{isAdmin ? 'Log out' : 'Admin sign in'}</span>
             </button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Award, Shield, Activity, Calendar, MapPin, Hash } from 'lucide-react';
+import { getPlayerAvatarFallback, TEAM_FLAG_FALLBACK } from '../utils/fallbacks.js';
 
 export default function PlayerProfileModal({ player, onClose }) {
   if (!player) return null;
@@ -32,17 +33,22 @@ export default function PlayerProfileModal({ player, onClose }) {
             {/* Player Avatar */}
             <div className="relative">
               <img
-                src={player.image}
+                src={player.image || getPlayerAvatarFallback(player.name)}
                 alt={player.name}
-                className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-emerald-500 shadow-xl"
+                className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover object-top border-2 border-emerald-500 shadow-xl"
                 onError={(e) => {
-                  e.target.src = 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=500&auto=format&fit=crop&q=80';
+                  e.target.onerror = null;
+                  e.target.src = getPlayerAvatarFallback(player.name);
                 }}
               />
               <img
                 src={player.countryFlag}
                 alt={player.country}
                 className="absolute -bottom-2 -right-2 w-8 h-5 object-cover rounded shadow border border-slate-700"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = TEAM_FLAG_FALLBACK;
+                }}
               />
             </div>
 
@@ -77,21 +83,43 @@ export default function PlayerProfileModal({ player, onClose }) {
           </div>
 
           {/* ICC Rankings Bar */}
-          <div className="mt-4 pt-3 border-t border-[#223947] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="mt-4 pt-3 border-t border-[#223947] space-y-2">
             <span className="text-slate-400 font-bold uppercase text-[11px] flex items-center space-x-1">
               <Award className="w-3.5 h-3.5 text-amber-400" />
-              <span>ICC Rankings:</span>
+              <span>ICC Rankings</span>
             </span>
-            <div className="flex items-center space-x-3 text-slate-300">
-              <span>Test: <strong className="text-emerald-400">#{iccRank.testBatting || iccRank.testBowling || '—'}</strong></span>
-              <span>ODI: <strong className="text-emerald-400">#{iccRank.odiBatting || iccRank.odiBowling || '—'}</strong></span>
-              <span>T20I: <strong className="text-emerald-400">#{iccRank.t20Batting || iccRank.t20Bowling || '—'}</strong></span>
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              {[
+                ['Test', 'test'],
+                ['ODI', 'odi'],
+                ['T20I', 't20'],
+              ].map(([label, format]) => (
+                <div key={format} className="rounded-lg border border-[#223947] bg-[#0e1d25]/70 p-2 text-slate-300">
+                  <strong className="mb-1 block text-white">{label}</strong>
+                  <span className="block">
+                    Batting: <strong className="text-emerald-400">
+                      {iccRank[`${format}Batting`] > 0 ? `#${iccRank[`${format}Batting`]}` : 'Not ranked'}
+                    </strong>
+                  </span>
+                  <span className="block">
+                    Bowling: <strong className="text-emerald-400">
+                      {iccRank[`${format}Bowling`] > 0 ? `#${iccRank[`${format}Bowling`]}` : 'Not ranked'}
+                    </strong>
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Career Statistics Table */}
         <div className="p-5 overflow-y-auto space-y-5">
+          {player.statsAvailable === false ? (
+            <div className="rounded-xl border border-[#203746] bg-[#142833] p-5 text-sm text-slate-300">
+              Verified career statistics are not included for this squad profile yet.
+            </div>
+          ) : (
+            <>
           <div>
             <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2.5 flex items-center space-x-1.5">
               <Activity className="w-4 h-4 text-emerald-400" />
@@ -194,6 +222,8 @@ export default function PlayerProfileModal({ player, onClose }) {
               </table>
             </div>
           </div>
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -30,6 +30,40 @@ export const initializeDatabase = async () => {
         await Match.insertMany(initialMatches);
         await News.insertMany(initialNews);
         console.log('[Database] MongoDB seeded successfully!');
+      } else {
+        // Ensure seeded players have updated local cricketer images and new seed players exist
+        for (const p of initialPlayers) {
+          const existing = await Player.findOne({ id: p.id });
+          if (!existing) {
+            await Player.create({ ...p, _id: p.id });
+          } else if (existing.image?.includes('unsplash.com')) {
+            await Player.updateOne({ id: p.id }, { $set: { image: p.image } });
+          }
+          if (existing && p.iccRank) {
+            const missingRankings = Object.fromEntries(
+              Object.entries(p.iccRank)
+                .filter(([format, rank]) => existing.iccRank?.[format] == null && rank != null)
+                .map(([format, rank]) => [`iccRank.${format}`, rank])
+            );
+            if (Object.keys(missingRankings).length > 0) {
+              await Player.updateOne({ id: p.id }, { $set: missingRankings });
+            }
+          }
+        }
+        const m5Seed = initialMatches.find(m => m._id === 'm5');
+        if (m5Seed) {
+          const m5Doc = await Match.findOne({ _id: 'm5' });
+          if (m5Doc && m5Doc.teamA?.flag?.includes('unsplash.com')) {
+            await Match.updateOne(
+              { _id: 'm5' },
+              { $set: { 'teamA.flag': m5Seed.teamA.flag, 'teamB.flag': m5Seed.teamB.flag } }
+            );
+          }
+        }
+      }
+
+      for (const team of initialTeams) {
+        await Team.updateOne({ id: team.id }, { $set: { squad: team.squad } });
       }
     } catch (err) {
       console.warn('[Database] Error checking/seeding MongoDB:', err.message);

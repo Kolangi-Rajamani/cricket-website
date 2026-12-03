@@ -1,5 +1,27 @@
 import React, { useState } from 'react';
-import { ShieldAlert, Plus, Trash2, Edit3, Sparkles, RefreshCw, Radio, CheckCircle, AlertCircle, Play, Square } from 'lucide-react';
+import { ShieldAlert, Plus, Trash2, Edit3, Sparkles, RefreshCw, Radio, CheckCircle, AlertCircle, Play, Square, Search, X } from 'lucide-react';
+import { getPlayerAvatarFallback, TEAM_FLAG_FALLBACK } from '../utils/fallbacks.js';
+
+const DEFAULT_PLAYER_FORM = {
+  name: '',
+  fullName: '',
+  country: '',
+  countryCode: '',
+  role: '',
+  jerseyNumber: '',
+  battingStyle: '',
+  bowlingStyle: '',
+  born: '',
+  age: '',
+  image: '',
+  bio: '',
+  testBattingRank: '',
+  testBowlingRank: '',
+  odiBattingRank: '',
+  odiBowlingRank: '',
+  t20BattingRank: '',
+  t20BowlingRank: '',
+};
 
 export default function AdminDashboard({
   matches = [],
@@ -13,6 +35,7 @@ export default function AdminDashboard({
   onCreateMatch,
   onDeleteMatch,
   onCreatePlayer,
+  onUpdatePlayer,
   onDeletePlayer,
   onCreateNews,
   onResetDatabase
@@ -20,6 +43,9 @@ export default function AdminDashboard({
   const [activeAdminTab, setActiveAdminTab] = useState('scorer');
   const [selectedMatchId, setSelectedMatchId] = useState(matches[0]?._id || matches[0]?.id || '');
   const [statusMsg, setStatusMsg] = useState({ text: '', type: '' });
+  const [editingPlayerId, setEditingPlayerId] = useState(null);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Scorer state
   const [ballRuns, setBallRuns] = useState(1);
@@ -49,24 +75,7 @@ export default function AdminDashboard({
   });
 
   // New Player Form State
-  const [newPlayer, setNewPlayer] = useState({
-    name: 'Yashasvi Jaiswal',
-    fullName: 'Yashasvi Bhupendra Kumar Jaiswal',
-    country: 'India',
-    countryCode: 'in',
-    role: 'Batter',
-    jerseyNumber: 64,
-    battingStyle: 'Left Handed Bat',
-    bowlingStyle: 'Right-arm legbreak',
-    born: 'Dec 28, 2001 (Age 24)',
-    age: 24,
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=500&auto=format&fit=crop&q=80',
-    bio: 'Dynamic young opening sensation known for fearless attacking strokeplay and double centuries in Test cricket.',
-    testRuns: 1407,
-    testAvg: 56.28,
-    t20Runs: 723,
-    t20SR: 164.3
-  });
+  const [newPlayer, setNewPlayer] = useState({ ...DEFAULT_PLAYER_FORM });
 
   // New News Article State
   const [newArticle, setNewArticle] = useState({
@@ -84,6 +93,25 @@ export default function AdminDashboard({
   };
 
   const currentMatch = matches.find(m => (m._id === selectedMatchId || m.id === selectedMatchId)) || matches[0];
+  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+  const filteredMatches = normalizedSearchQuery
+    ? matches.filter(match => [
+        match.title,
+        match.series,
+        match.status,
+        match.teamA?.name,
+        match.teamA?.shortName,
+        match.teamB?.name,
+        match.teamB?.shortName,
+      ].some(value => value?.toLowerCase().includes(normalizedSearchQuery)))
+    : matches;
+  const filteredPlayers = normalizedSearchQuery
+    ? players.filter(player => [
+        player.name,
+        player.country,
+        player.role,
+      ].some(value => value?.toLowerCase().includes(normalizedSearchQuery)))
+    : players;
 
   const handleScoreSubmit = async (e) => {
     e.preventDefault();
@@ -143,18 +171,64 @@ export default function AdminDashboard({
   const handleCreatePlayerSubmit = async (e) => {
     e.preventDefault();
     try {
-      await onCreatePlayer({
-        ...newPlayer,
+      const {
+        testBattingRank,
+        testBowlingRank,
+        odiBattingRank,
+        odiBowlingRank,
+        t20BattingRank,
+        t20BowlingRank,
+        ...playerFields
+      } = newPlayer;
+      const playerData = {
+        ...playerFields,
+        jerseyNumber: newPlayer.jerseyNumber === '' ? 0 : Number(newPlayer.jerseyNumber),
+        age: newPlayer.age === '' ? null : Number(newPlayer.age),
+        image: newPlayer.image.trim() || getPlayerAvatarFallback(newPlayer.name),
+        statsAvailable: newPlayer.statsAvailable ?? false,
+        iccRank: {
+          testBatting: testBattingRank === '' ? null : Number(testBattingRank),
+          testBowling: testBowlingRank === '' ? null : Number(testBowlingRank),
+          odiBatting: odiBattingRank === '' ? null : Number(odiBattingRank),
+          odiBowling: odiBowlingRank === '' ? null : Number(odiBowlingRank),
+          t20Batting: t20BattingRank === '' ? null : Number(t20BattingRank),
+          t20Bowling: t20BowlingRank === '' ? null : Number(t20BowlingRank),
+        },
         countryFlag: `https://flagcdn.com/w160/${newPlayer.countryCode}.png`,
-        stats: {
-          test: { matches: 15, runs: Number(newPlayer.testRuns), avg: Number(newPlayer.testAvg), centuries: 3, fifties: 5 },
-          t20: { matches: 23, runs: Number(newPlayer.t20Runs), sr: Number(newPlayer.t20SR), centuries: 1, fifties: 5 }
-        }
-      });
-      showFeedback(`Player ${newPlayer.name} added successfully!`);
+      };
+      if (editingPlayerId) {
+        await onUpdatePlayer(editingPlayerId, playerData);
+        showFeedback(`Player ${newPlayer.name} updated successfully!`);
+      } else {
+        await onCreatePlayer(playerData);
+        showFeedback(`Player ${newPlayer.name} added successfully!`);
+      }
+      setEditingPlayerId(null);
+      setNewPlayer({ ...DEFAULT_PLAYER_FORM });
     } catch (err) {
       showFeedback(err.message, 'error');
     }
+  };
+
+  const handleEditPlayer = (player) => {
+    setEditingPlayerId(player.id);
+    setNewPlayer({
+      ...DEFAULT_PLAYER_FORM,
+      ...player,
+      jerseyNumber: player.jerseyNumber ?? '',
+      age: player.age ?? '',
+      testBattingRank: player.iccRank?.testBatting ?? '',
+      testBowlingRank: player.iccRank?.testBowling ?? '',
+      odiBattingRank: player.iccRank?.odiBatting ?? '',
+      odiBowlingRank: player.iccRank?.odiBowling ?? '',
+      t20BattingRank: player.iccRank?.t20Batting ?? '',
+      t20BowlingRank: player.iccRank?.t20Bowling ?? '',
+    });
+  };
+
+  const handleCancelPlayerEdit = () => {
+    setEditingPlayerId(null);
+    setNewPlayer({ ...DEFAULT_PLAYER_FORM });
   };
 
   const handleCreateNewsSubmit = async (e) => {
@@ -189,7 +263,19 @@ export default function AdminDashboard({
         </div>
 
         {/* Global Controls */}
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setIsSearchOpen(open => !open);
+              if (isSearchOpen) setSearchQuery('');
+            }}
+            aria-expanded={isSearchOpen}
+            className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#1b2f3c] hover:bg-[#233c4d] text-slate-200 text-xs font-bold border border-slate-700 transition"
+          >
+            {isSearchOpen ? <X className="w-3.5 h-3.5" /> : <Search className="w-3.5 h-3.5" />}
+            <span>{isSearchOpen ? 'Close Search' : 'Search'}</span>
+          </button>
           <button
             onClick={onToggleSimulation}
             className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold transition shadow ${
@@ -216,6 +302,54 @@ export default function AdminDashboard({
           </button>
         </div>
       </div>
+
+      {isSearchOpen && (
+        <section className="bg-[#142833] p-4 rounded-2xl border border-[#203746] space-y-3" aria-label="Admin search">
+          <label htmlFor="admin-search" className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+            Search matches and cricketers
+          </label>
+          <input
+            id="admin-search"
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by team, series, player name, country, or role..."
+            className="w-full bg-[#0e1d25] border border-[#2a4354] rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+          {normalizedSearchQuery && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <h3 className="text-xs font-bold text-slate-400">Matches ({filteredMatches.length})</h3>
+                {filteredMatches.length ? filteredMatches.map(match => (
+                  <button
+                    key={match._id || match.id}
+                    type="button"
+                    onClick={() => setActiveAdminTab('matches')}
+                    className="block w-full text-left px-3 py-2 rounded-lg bg-[#0e1d25] hover:bg-[#1b2f3c] text-xs text-white transition"
+                  >
+                    <span className="font-semibold">{match.title}</span>
+                    <span className="block text-slate-400 mt-0.5">{match.series || match.status}</span>
+                  </button>
+                )) : <p className="text-xs text-slate-500">No matching matches.</p>}
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-xs font-bold text-slate-400">Cricketers ({filteredPlayers.length})</h3>
+                {filteredPlayers.length ? filteredPlayers.map(player => (
+                  <button
+                    key={player.id}
+                    type="button"
+                    onClick={() => setActiveAdminTab('players')}
+                    className="block w-full text-left px-3 py-2 rounded-lg bg-[#0e1d25] hover:bg-[#1b2f3c] text-xs text-white transition"
+                  >
+                    <span className="font-semibold">{player.name}</span>
+                    <span className="block text-slate-400 mt-0.5">{player.country} · {player.role}</span>
+                  </button>
+                )) : <p className="text-xs text-slate-500">No matching cricketers.</p>}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Status Feedback alert */}
       {statusMsg.text && (
@@ -564,9 +698,11 @@ export default function AdminDashboard({
 
           {/* Matches List */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-bold text-sm text-white">Existing Matches ({matches.length})</h3>
+            <h3 className="font-bold text-sm text-white">
+              Existing Matches ({normalizedSearchQuery ? `${filteredMatches.length} of ${matches.length}` : matches.length})
+            </h3>
             <div className="space-y-2">
-              {matches.map(m => (
+              {filteredMatches.map(m => (
                 <div
                   key={m._id || m.id}
                   className="p-3.5 rounded-xl bg-[#142833] border border-[#203746] flex items-center justify-between text-xs"
@@ -597,6 +733,11 @@ export default function AdminDashboard({
                   </button>
                 </div>
               ))}
+              {filteredMatches.length === 0 && (
+                <p className="text-xs text-slate-500 p-3.5 rounded-xl bg-[#142833] border border-[#203746]">
+                  No matches found.
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -609,7 +750,7 @@ export default function AdminDashboard({
           <div className="lg:col-span-1 bg-[#142833] p-5 rounded-2xl border border-[#203746] space-y-4">
             <h3 className="font-bold text-sm text-white border-b border-[#203746] pb-2 flex items-center space-x-2">
               <Plus className="w-4 h-4 text-emerald-400" />
-              <span>Add International Cricketer</span>
+              <span>{editingPlayerId ? 'Edit Cricketer' : 'Add International Cricketer'}</span>
             </h3>
 
             <form onSubmit={handleCreatePlayerSubmit} className="space-y-3 text-xs">
@@ -629,13 +770,15 @@ export default function AdminDashboard({
                   <label className="text-slate-400 font-semibold block mb-1">Country</label>
                   <select
                     value={newPlayer.country}
+                    required
                     onChange={(e) => {
                       const c = e.target.value;
-                      const codeMap = { India: 'in', Australia: 'au', England: 'gb-eng', Pakistan: 'pk', 'South Africa': 'za', 'New Zealand': 'nz', Afghanistan: 'af' };
+                      const codeMap = { India: 'in', Australia: 'au', England: 'gb-eng', Pakistan: 'pk', 'South Africa': 'za', 'New Zealand': 'nz', Afghanistan: 'af', 'Sri Lanka': 'lk' };
                       setNewPlayer({ ...newPlayer, country: c, countryCode: codeMap[c] || 'in' });
                     }}
                     className="w-full bg-[#0e1d25] border border-[#2a4354] rounded-lg p-2 text-white"
                   >
+                    <option value="">Select country</option>
                     <option value="India">India</option>
                     <option value="Australia">Australia</option>
                     <option value="England">England</option>
@@ -643,6 +786,7 @@ export default function AdminDashboard({
                     <option value="South Africa">South Africa</option>
                     <option value="New Zealand">New Zealand</option>
                     <option value="Afghanistan">Afghanistan</option>
+                    <option value="Sri Lanka">Sri Lanka</option>
                   </select>
                 </div>
 
@@ -650,9 +794,11 @@ export default function AdminDashboard({
                   <label className="text-slate-400 font-semibold block mb-1">Role</label>
                   <select
                     value={newPlayer.role}
+                    required
                     onChange={(e) => setNewPlayer({ ...newPlayer, role: e.target.value })}
                     className="w-full bg-[#0e1d25] border border-[#2a4354] rounded-lg p-2 text-white"
                   >
+                    <option value="">Select role</option>
                     <option value="Batter">Batter</option>
                     <option value="Fast Bowler">Fast Bowler</option>
                     <option value="Spin Bowler">Spin Bowler</option>
@@ -704,51 +850,118 @@ export default function AdminDashboard({
                 />
               </div>
 
+              <fieldset className="space-y-2 rounded-xl border border-[#203746] p-3">
+                <legend className="px-1 text-slate-400 font-semibold">ICC player rankings (optional)</legend>
+                {[
+                  ['Test', 'test'],
+                  ['ODI', 'odi'],
+                  ['T20I', 't20'],
+                ].map(([label, format]) => (
+                  <div key={format} className="grid grid-cols-[3.5rem_1fr_1fr] items-center gap-2">
+                    <span className="text-slate-300">{label}</span>
+                    <input
+                      type="number"
+                      min="1"
+                      placeholder="Batting"
+                      aria-label={`${label} batting rank`}
+                      value={newPlayer[`${format}BattingRank`]}
+                      onChange={(e) => setNewPlayer({ ...newPlayer, [`${format}BattingRank`]: e.target.value })}
+                      className="w-full rounded-lg border border-[#2a4354] bg-[#0e1d25] p-2 text-white placeholder-slate-500"
+                    />
+                    <input
+                      type="number"
+                      min="1"
+                      placeholder="Bowling"
+                      aria-label={`${label} bowling rank`}
+                      value={newPlayer[`${format}BowlingRank`]}
+                      onChange={(e) => setNewPlayer({ ...newPlayer, [`${format}BowlingRank`]: e.target.value })}
+                      className="w-full rounded-lg border border-[#2a4354] bg-[#0e1d25] p-2 text-white placeholder-slate-500"
+                    />
+                  </div>
+                ))}
+              </fieldset>
+
               <button
                 type="submit"
                 className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-white transition mt-2 shadow"
               >
-                Add Cricketer
+                {editingPlayerId ? 'Save Changes' : 'Add Cricketer'}
               </button>
+              {editingPlayerId && (
+                <button
+                  type="button"
+                  onClick={handleCancelPlayerEdit}
+                  className="w-full py-2 rounded-xl bg-[#1b2f3c] hover:bg-[#233c4d] font-bold text-slate-300 transition"
+                >
+                  Cancel Editing
+                </button>
+              )}
             </form>
           </div>
 
           {/* Cricketer List */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-bold text-sm text-white">Registered Cricketers ({players.length})</h3>
+            <h3 className="font-bold text-sm text-white">
+              Registered Cricketers ({normalizedSearchQuery ? `${filteredPlayers.length} of ${players.length}` : players.length})
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[500px] overflow-y-auto pr-1">
-              {players.map(p => (
+              {filteredPlayers.map(p => (
                 <div
                   key={p.id}
                   className="p-3 rounded-xl bg-[#142833] border border-[#203746] flex items-center justify-between text-xs"
                 >
                   <div className="flex items-center space-x-3">
                     <img
-                      src={p.image}
+                      src={p.image || getPlayerAvatarFallback(p.name)}
                       alt={p.name}
-                      className="w-10 h-10 rounded-full object-cover border border-slate-700"
+                      className="w-10 h-10 rounded-full object-cover object-top border border-slate-700"
                       onError={(e) => {
-                        e.target.src = 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=160&auto=format&fit=crop&q=80';
+                        e.target.onerror = null;
+                        e.target.src = getPlayerAvatarFallback(p.name);
                       }}
                     />
                     <div>
                       <div className="font-bold text-white flex items-center space-x-1.5">
                         <span>{p.name}</span>
-                        <img src={p.countryFlag} alt={p.country} className="w-3.5 h-2.5 rounded" />
+                        <img
+                          src={p.countryFlag}
+                          alt={p.country}
+                          className="w-3.5 h-2.5 rounded"
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = TEAM_FLAG_FALLBACK;
+                          }}
+                        />
                       </div>
                       <span className="text-slate-400 text-[11px]">{p.role} • #{p.jerseyNumber}</span>
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => onDeletePlayer(p.id)}
-                    className="p-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-400 transition"
-                    title="Remove Player"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => handleEditPlayer(p)}
+                      className="p-1.5 rounded-lg bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-400 transition"
+                      title="Edit Player"
+                      aria-label={`Edit ${p.name}`}
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => onDeletePlayer(p.id)}
+                      className="p-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-400 transition"
+                      title="Remove Player"
+                      aria-label={`Remove ${p.name}`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               ))}
+              {filteredPlayers.length === 0 && (
+                <p className="col-span-full text-xs text-slate-500 p-3.5 rounded-xl bg-[#142833] border border-[#203746]">
+                  No cricketers found.
+                </p>
+              )}
             </div>
           </div>
         </div>

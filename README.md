@@ -8,6 +8,7 @@ A full-stack, real-time cricket platform inspired by Cricbuzz, built with **Reac
 
 ### 1. 🏏 Real-time Live Scores & Match Center
 - **Live Match Ticker**: Horizontal filterable match cards showing Live (with pulsing red indicator), Upcoming, Finished, T20, Test, and ODI fixtures.
+- **Tab-focused layout**: The match ticker is shown only on Live Scores, with a distinct visual theme for each main section.
 - **Detailed Match Center**:
   - **Live Commentary**: Instant ball-by-ball updates with colored badges (`SIX` in purple, `FOUR` in emerald, `WICKET` in bold red).
   - **Full Professional Scorecards**: Batting tables (R, B, 4s, 6s, SR), Bowling figures (O, M, R, W, Econ), Extras, and Fall of Wickets.
@@ -27,6 +28,7 @@ A full-stack, real-time cricket platform inspired by Cricbuzz, built with **Reac
 
 ### 3. 👤 Authentic Cricketer Profiles & Country Flags
 - Featured stars: **Virat Kohli, Rohit Sharma, Jasprit Bumrah, Hardik Pandya, Pat Cummins, Travis Head, Steve Smith, Babar Azam, Ben Stokes, Jos Buttler, Heinrich Klaasen, Rashid Khan**, and more.
+- Eight international teams each have a complete 11-player squad; unavailable career statistics are clearly marked rather than invented.
 - Official country flags via high-speed CDN (India, Australia, England, South Africa, Pakistan, New Zealand, Afghanistan, Sri Lanka).
 - Full career statistics modals across Test, ODI, and T20 formats.
 
@@ -42,27 +44,37 @@ A full-stack, real-time cricket platform inspired by Cricbuzz, built with **Reac
 - Node.js (v18+)
 - MongoDB (Optional: The backend has an automatic zero-config in-memory fallback, so you can run and test everything immediately without installing or running MongoDB first!)
 
-### 1. Run the Backend (Express + MongoDB)
+### Run the app
+
+From the project root, start the backend and frontend together:
 ```bash
+npm run dev
+```
+The frontend is available at `http://localhost:3000`; the Vite development server proxies `/api` requests to the backend on port 5000. Press `Ctrl+C` to stop both servers.
+
+To run either service separately:
+
+```bash
+# Terminal 1
 cd backend
 npm install
-node server.js
-```
-The backend starts on `http://localhost:5000` with live REST endpoints and SSE streams.
+npm start
 
-To connect your own MongoDB database (Local or MongoDB Atlas), edit `backend/.env`:
-```env
-PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/cricbuzz
-```
-
-### 2. Run the Frontend (React + Vite + Tailwind)
-```bash
+# Terminal 2
 cd frontend
 npm install
 npm run dev
 ```
-The frontend is available at `http://localhost:3000`.
+
+The backend runs at `http://localhost:5000`. MongoDB is optional; the backend uses its in-memory store if it cannot connect.
+To use the admin console locally, set `ADMIN_API_KEY=<long-random-secret>` in `backend/.env.local` (or `backend/.env`). On a deployed server, set it as a server environment variable. There is no default admin key.
+
+To connect your own MongoDB database (local or MongoDB Atlas), configure `backend/.env`:
+```env
+PORT=5000
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/cricbuzz
+```
+The admin console and all `/api/admin` endpoints require this server-side key. Keep it private; the console's sign-in form accepts the same value.
 
 ---
 

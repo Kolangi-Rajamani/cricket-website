@@ -1,8 +1,20 @@
-import React, { useState } from 'react';
-import { Newspaper, Clock, BookOpen, X, Tag } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Newspaper, Clock, BookOpen, X } from 'lucide-react';
+import { NEWS_COVER_FALLBACK } from '../utils/fallbacks.js';
 
-export default function NewsSection({ news = [] }) {
-  const [selectedArticle, setSelectedArticle] = useState(null);
+export default function NewsSection({ news = [], initialArticle = null, onClearInitialArticle }) {
+  const [selectedArticle, setSelectedArticle] = useState(initialArticle);
+
+  useEffect(() => {
+    if (initialArticle) {
+      setSelectedArticle(initialArticle);
+    }
+  }, [initialArticle]);
+
+  const closeArticle = () => {
+    setSelectedArticle(null);
+    onClearInitialArticle?.();
+  };
 
   const featured = news.find(n => n.featured) || news[0];
   const list = news.filter(n => n._id !== featured?._id && n.id !== featured?.id);
@@ -123,7 +135,7 @@ export default function NewsSection({ news = [] }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="bg-[#11222c] border border-[#223947] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl relative">
             <button
-              onClick={() => setSelectedArticle(null)}
+              onClick={closeArticle}
               className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
             >
               <X className="w-5 h-5" />
@@ -147,6 +159,9 @@ export default function NewsSection({ news = [] }) {
               src={selectedArticle.coverImage}
               alt={selectedArticle.title}
               className="w-full h-64 object-cover rounded-xl border border-slate-700 shadow"
+              onError={(e) => {
+                e.target.src = NEWS_COVER_FALLBACK;
+              }}
             />
 
             <div className="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line pt-2">
@@ -155,7 +170,7 @@ export default function NewsSection({ news = [] }) {
 
             <div className="pt-4 border-t border-[#1e3442] flex justify-end">
               <button
-                onClick={() => setSelectedArticle(null)}
+                onClick={closeArticle}
                 className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition"
               >
                 Close
