@@ -20,8 +20,8 @@ export default function NewsSection({ news = [], initialArticle = null, onClearI
   const list = news.filter(n => n._id !== featured?._id && n.id !== featured?.id);
 
   return (
-    <div className="py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="news-page py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div className="news-page-heading flex items-center justify-between">
         <div>
           <h1 className="text-xl font-black text-white flex items-center space-x-2">
             <Newspaper className="w-5 h-5 text-emerald-400" />
@@ -37,7 +37,7 @@ export default function NewsSection({ news = [], initialArticle = null, onClearI
       {featured && (
         <div
           onClick={() => setSelectedArticle(featured)}
-          className="cursor-pointer group relative rounded-2xl overflow-hidden bg-[#142833] border border-[#203746] hover:border-emerald-500/50 shadow-xl transition grid grid-cols-1 md:grid-cols-2"
+          className="news-featured-card cursor-pointer group relative rounded-2xl overflow-hidden bg-[#142833] border border-[#203746] hover:border-emerald-500/50 shadow-xl transition grid grid-cols-1 md:grid-cols-2"
         >
           <div className="h-64 md:h-full relative overflow-hidden">
             <img
@@ -92,7 +92,7 @@ export default function NewsSection({ news = [], initialArticle = null, onClearI
           <div
             key={item._id || item.id}
             onClick={() => setSelectedArticle(item)}
-            className="cursor-pointer group bg-[#142833] hover:bg-[#172e3c] border border-[#203746] hover:border-emerald-500/40 rounded-2xl overflow-hidden shadow transition flex flex-col justify-between"
+            className="news-story-card cursor-pointer group bg-[#142833] hover:bg-[#172e3c] border border-[#203746] hover:border-emerald-500/40 rounded-2xl overflow-hidden shadow transition flex flex-col justify-between"
           >
             <div className="relative h-44 overflow-hidden">
               <img

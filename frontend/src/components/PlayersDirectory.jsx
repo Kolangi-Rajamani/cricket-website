@@ -38,9 +38,9 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
     .filter(group => group.players.length > 0);
 
   return (
-    <div className="py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+    <div className="players-page py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
       {/* Title & Search Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#142833] p-5 rounded-2xl border border-[#203746]">
+      <div className="players-page-heading flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#142833] p-5 rounded-2xl border border-[#203746]">
         <div>
           <h1 className="text-xl font-black text-white flex items-center space-x-2">
             <Users className="w-5 h-5 text-emerald-400" />
@@ -65,7 +65,7 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
       </div>
 
       {/* Filters: Countries and Roles */}
-      <div className="space-y-2.5">
+      <div className="players-filter-panel space-y-2.5">
         {/* Country Pills */}
         <div className="flex items-center space-x-2 overflow-x-auto pb-1 text-xs">
           {countries.map(c => {
@@ -123,7 +123,7 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
         )}
         {playerGroups.map(group => (
           <section key={group.id} className="space-y-3">
-            <header className="flex items-center justify-between rounded-xl border border-[#254353] bg-gradient-to-r from-[#152a35] via-[#122630] to-transparent px-4 py-3">
+            <header className="players-squad-heading flex items-center justify-between rounded-xl border border-[#254353] bg-gradient-to-r from-[#152a35] via-[#122630] to-transparent px-4 py-3">
               <div className="flex items-center gap-3">
                 {group.flag && (
                   <img src={group.flag} alt="" className="h-5 w-7 rounded object-cover shadow" />
@@ -152,7 +152,7 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
                   <div
                     key={player.id}
                     onClick={() => onSelectPlayer(player)}
-                    className="cursor-pointer group relative bg-[#142833] hover:bg-[#172f3d] border border-[#203746] hover:border-emerald-500/50 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-1 shadow-md flex flex-col justify-between"
+                    className="player-profile-card cursor-pointer group relative bg-[#142833] hover:bg-[#172f3d] border border-[#203746] hover:border-emerald-500/50 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-1 shadow-md flex flex-col justify-between"
                   >
               {/* Card Header: Avatar & Country Flag */}
               <div>

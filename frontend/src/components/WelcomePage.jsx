@@ -32,7 +32,7 @@ const features = [
   },
 ];
 
-export default function WelcomePage({ onEnter, onNavigate }) {
+export default function WelcomePage({ onEnter, onNavigate, onNavigateLive }) {
   return (
     <main className="relative isolate flex min-h-screen flex-col overflow-hidden bg-[#07140f] text-white">
       <div
@@ -84,19 +84,29 @@ export default function WelcomePage({ onEnter, onNavigate }) {
               </button>
             ))}
           </nav>
-          <div className="hidden items-center gap-2 rounded-full border border-white/20 bg-black/20 px-4 py-2 text-xs font-bold tracking-wider text-white/90 backdrop-blur lg:flex">
+          <button
+            type="button"
+            onClick={onNavigateLive}
+            aria-label="Live cricket, all in one place"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2 text-[10px] font-bold tracking-wider text-white/90 backdrop-blur transition hover:border-emerald-300/50 hover:bg-emerald-950/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:px-4 sm:text-xs"
+          >
             <span className="h-2 w-2 animate-pulse rounded-full bg-red-400" />
-            LIVE CRICKET, ALL IN ONE PLACE
-          </div>
+            <span className="sm:hidden">LIVE</span>
+            <span className="hidden sm:inline">LIVE CRICKET, ALL IN ONE PLACE</span>
+          </button>
         </div>
       </header>
 
       <section className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-12 pt-8 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-950/40 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-200 backdrop-blur">
+          <button
+            type="button"
+            onClick={onEnter}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-950/40 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-200 backdrop-blur transition hover:border-emerald-300/60 hover:bg-emerald-900/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+          >
             <span className="h-1.5 w-1.5 rounded-full bg-[#21c997]" />
             The game starts here
-          </p>
+          </button>
           <h1 className="text-5xl font-black leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
             Welcome to
             <span className="block text-[#35d5a4]">Cricbuzz Clone.</span>

@@ -20,9 +20,9 @@ export default function RankingsView({ teams = [], players = [], onSelectPlayer 
   }));
 
   return (
-    <div className="py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+    <div className="rankings-page py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
       {/* Header Banner */}
-      <div className="bg-[#142833] p-5 rounded-2xl border border-[#203746] flex flex-wrap items-center justify-between gap-4">
+      <div className="rankings-page-heading bg-[#142833] p-5 rounded-2xl border border-[#203746] flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-black text-white flex items-center space-x-2">
             <Trophy className="w-5 h-5 text-amber-400" />
@@ -52,7 +52,7 @@ export default function RankingsView({ teams = [], players = [], onSelectPlayer 
       </div>
 
       {/* Team Rankings Table */}
-      <div className="bg-[#142833] rounded-2xl border border-[#203746] overflow-hidden shadow-lg">
+      <div className="rankings-team-table bg-[#142833] rounded-2xl border border-[#203746] overflow-hidden shadow-lg">
         <div className="px-5 py-4 border-b border-[#203746] flex items-center justify-between">
           <h3 className="font-bold text-sm text-white flex items-center space-x-2">
             <Award className="w-4 h-4 text-emerald-400" />
@@ -120,7 +120,7 @@ export default function RankingsView({ teams = [], players = [], onSelectPlayer 
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {playerRankings.map(category => (
-          <section key={category.type} className="overflow-hidden rounded-2xl border border-[#203746] bg-[#142833] shadow-lg">
+          <section key={category.type} className="rankings-player-panel overflow-hidden rounded-2xl border border-[#203746] bg-[#142833] shadow-lg">
             <div className="border-b border-[#203746] px-5 py-4">
               <h3 className="flex items-center space-x-2 text-sm font-bold text-white">
                 <Users className="h-4 w-4 text-emerald-400" />

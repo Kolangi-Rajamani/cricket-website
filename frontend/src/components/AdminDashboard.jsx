@@ -242,9 +242,9 @@ export default function AdminDashboard({
   };
 
   return (
-    <div className="py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+    <div className="admin-page py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-[#172c38] to-[#12222b] p-5 rounded-2xl border border-[#223947] flex flex-wrap items-center justify-between gap-4 shadow-lg">
+      <div className="admin-page-heading bg-gradient-to-r from-[#172c38] to-[#12222b] p-5 rounded-2xl border border-[#223947] flex flex-wrap items-center justify-between gap-4 shadow-lg">
         <div className="flex items-center space-x-3.5">
           <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
             <ShieldAlert className="w-6 h-6" />

@@ -21,7 +21,7 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0e1e25] border-b border-[#1b2f3c] shadow-lg">
+    <header className="app-navbar sticky top-0 z-40 bg-[#0e1e25] border-b border-[#1b2f3c] shadow-lg">
       {/* Top Bar with Cricbuzz signature Green accent */}
       <div className="bg-[#009270] text-white px-4 py-1.5 text-xs font-medium flex items-center justify-between">
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between">

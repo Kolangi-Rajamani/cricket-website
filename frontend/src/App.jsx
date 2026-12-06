@@ -4,6 +4,7 @@ import Navbar from './components/Navbar.jsx';
 import MatchTicker from './components/MatchTicker.jsx';
 import MatchCenterModal from './components/MatchCenterModal.jsx';
 import AdminDashboard from './components/AdminDashboard.jsx';
+import WelcomePage from './components/WelcomePage.jsx';
 import PlayersDirectory from './components/PlayersDirectory.jsx';
 import PlayerProfileModal from './components/PlayerProfileModal.jsx';
 import RankingsView from './components/RankingsView.jsx';
@@ -16,8 +17,15 @@ const API_BASE = '/api';
 const APP_TABS = ['matches', 'news', 'rankings', 'players', 'admin'];
 
 const cleanTeamName = (name) => (
-  typeof name === 'string' ? name.replace(/\s+11$/i, '').trim() : name
+  typeof name === 'string' ? name.trim().replace(/\s+(?:11|88)$/i, '') : name
 );
+
+const getMatchId = (match) => match?._id ?? match?.id;
+
+const normalizePlayer = (player) => ({
+  ...player,
+  country: cleanTeamName(player.country),
+});
 
 const normalizeTeam = (team) => (
   team
@@ -54,6 +62,7 @@ const normalizeMatch = (match) => ({
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('matches');
+  const [showWelcomePage, setShowWelcomePage] = useState(true);
   const [tickerFilter, setTickerFilter] = useState('ALL');
   const [matches, setMatches] = useState([]);
   const [players, setPlayers] = useState([]);
@@ -71,10 +80,12 @@ export default function App() {
   const isAdmin = Boolean(adminKey);
 
   const navigateToTab = (tab) => {
-    if (tab !== activeTab) {
+    setShowWelcomePage(false);
+
+    if (tab !== activeTab || showWelcomePage) {
       window.scrollTo(0, 0);
       window.history.pushState(
-        { ...(window.history.state || {}), cricbuzzTab: tab },
+        { ...(window.history.state || {}), cricbuzzTab: tab, cricbuzzWelcome: false },
         '',
         window.location.href
       );
@@ -87,7 +98,7 @@ export default function App() {
 
   useEffect(() => {
     window.history.replaceState(
-      { ...(window.history.state || {}), cricbuzzTab: activeTab },
+      { ...(window.history.state || {}), cricbuzzTab: activeTab, cricbuzzWelcome: true },
       '',
       window.location.href
     );
@@ -95,6 +106,7 @@ export default function App() {
     const handlePopState = (event) => {
       if (APP_TABS.includes(event.state?.cricbuzzTab)) {
         setActiveTab(event.state.cricbuzzTab);
+        setShowWelcomePage(Boolean(event.state.cricbuzzWelcome));
       }
     };
 
@@ -170,9 +182,11 @@ export default function App() {
       setMatches(cleanMatches);
       setSelectedMatch(prev => {
         if (!prev) return null;
-        return cleanMatches.find(m => (m._id === prev._id || m.id === prev.id)) || prev;
+        const selectedId = getMatchId(prev);
+        if (selectedId == null) return prev;
+        return cleanMatches.find(match => getMatchId(match) === selectedId) || prev;
       });
-      if (playersRes.success) setPlayers(playersRes.data);
+      if (playersRes.success) setPlayers(playersRes.data.map(normalizePlayer));
       if (teamsRes.success) setTeams(teamsRes.data.map(normalizeTeam));
       if (newsRes.success) setNews(newsRes.data);
       setDataError('');
@@ -208,7 +222,7 @@ export default function App() {
   }, [fetchData]);
 
   // SSE Stream for instant ball updates
-  const activeStreamMatchId = selectedMatch?._id || selectedMatch?.id || 'm1';
+  const activeStreamMatchId = getMatchId(selectedMatch) || 'm1';
   useEffect(() => {
     let evtSource;
     try {
@@ -223,7 +237,7 @@ export default function App() {
               (m._id || m.id) === updatedMatchId ? updatedMatch : m
             )));
             setSelectedMatch(prev => {
-              if (prev && (prev._id || prev.id) === updatedMatchId) {
+              if (prev && getMatchId(prev) === updatedMatchId) {
                 return updatedMatch;
               }
               return prev;
@@ -377,9 +391,16 @@ export default function App() {
   const featuredMatch = matches.find(m => m.featured) || liveMatches[0] || matches[0];
 
   const handleNavigateHome = () => {
-    navigateToTab('matches');
+    if (!showWelcomePage) {
+      window.history.pushState(
+        { ...(window.history.state || {}), cricbuzzTab: activeTab, cricbuzzWelcome: true },
+        '',
+        window.location.href
+      );
+    }
     setTickerFilter('ALL');
     setSelectedMatch(null);
+    setShowWelcomePage(true);
   };
 
   const handleSelectTournament = (tournamentId) => {
@@ -401,6 +422,22 @@ export default function App() {
     }
   };
 
+  if (showWelcomePage) {
+    return (
+      <WelcomePage
+        onEnter={() => {
+          setTickerFilter('ALL');
+          navigateToTab('matches');
+        }}
+        onNavigate={navigateToTab}
+        onNavigateLive={() => {
+          setTickerFilter('LIVE');
+          navigateToTab('matches');
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0e1e25] text-slate-100 font-sans selection:bg-emerald-500 selection:text-white">
       {/* Signature Cricbuzz Navbar */}
@@ -420,7 +457,7 @@ export default function App() {
         <MatchTicker
           matches={matches}
           onSelectMatch={(m) => setSelectedMatch(m)}
-          selectedMatchId={selectedMatch?._id || selectedMatch?.id}
+          selectedMatchId={getMatchId(selectedMatch)}
           filter={tickerFilter}
           onFilterChange={setTickerFilter}
         />
@@ -447,7 +484,7 @@ export default function App() {
             )}
             {/* Live Featured Match Banner Card */}
             {featuredMatch && (
-              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#172c38] via-[#162e3d] to-[#12242e] border border-[#223947] p-5 sm:p-6 shadow-2xl">
+              <div className="match-featured-card relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#172c38] via-[#162e3d] to-[#12242e] border border-[#223947] p-5 sm:p-6 shadow-2xl">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#223947]">
                   <div className="flex items-center space-x-2">
                     <span className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">

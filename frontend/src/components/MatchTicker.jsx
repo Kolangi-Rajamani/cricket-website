@@ -47,7 +47,7 @@ export default function MatchTicker({ matches = [], onSelectMatch, selectedMatch
   };
 
   return (
-    <div className="bg-[#12232c] border-b border-[#1b2f3c] py-4">
+    <div className="match-ticker bg-[#12232c] border-b border-[#1b2f3c] py-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Ticker Header & Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -93,7 +93,7 @@ export default function MatchTicker({ matches = [], onSelectMatch, selectedMatch
               <div
                 key={match._id || match.id}
                 onClick={() => onSelectMatch(match)}
-                className={`cursor-pointer group relative rounded-xl p-3.5 transition-all duration-200 border ${
+                className={`match-ticker-card ${isSelected ? 'is-selected' : ''} cursor-pointer group relative rounded-xl p-3.5 transition-all duration-200 border ${
                   isSelected
                     ? 'bg-[#18313f] border-emerald-500 shadow-glow'
                     : 'bg-[#152732] hover:bg-[#192f3d] border-[#223947] hover:border-slate-500'
