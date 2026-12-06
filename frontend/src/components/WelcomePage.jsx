@@ -146,3 +146,4 @@ export default function WelcomePage({ onEnter, onNavigate }) {
     </main>
   );
 }
+

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+
 import Navbar from './components/Navbar.jsx';
 import MatchTicker from './components/MatchTicker.jsx';
 import MatchCenterModal from './components/MatchCenterModal.jsx';
@@ -8,14 +9,50 @@ import PlayerProfileModal from './components/PlayerProfileModal.jsx';
 import RankingsView from './components/RankingsView.jsx';
 import NewsSection from './components/NewsSection.jsx';
 import Footer from './components/Footer.jsx';
-import WelcomePage from './components/WelcomePage.jsx';
 import { Activity, Flame, ShieldAlert, Sparkles, TrendingUp } from 'lucide-react';
 import { getPlayerAvatarFallback, TEAM_FLAG_FALLBACK, NEWS_COVER_FALLBACK } from './utils/fallbacks.js';
 
 const API_BASE = '/api';
+const APP_TABS = ['matches', 'news', 'rankings', 'players', 'admin'];
+
+const cleanTeamName = (name) => (
+  typeof name === 'string' ? name.replace(/\s+11$/i, '').trim() : name
+);
+
+const normalizeTeam = (team) => (
+  team
+    ? { ...team, name: cleanTeamName(team.name), shortName: cleanTeamName(team.shortName) }
+    : team
+);
+
+const cleanTeamReferences = (text, teams) => teams.reduce((result, team) => {
+  const name = team?.name;
+  const cleanName = cleanTeamName(name);
+  return typeof result === 'string' && typeof name === 'string' && cleanName !== name
+    ? result.split(name).join(cleanName)
+    : result;
+}, text);
+
+const normalizeMatch = (match) => ({
+  ...match,
+  teamA: normalizeTeam(match.teamA),
+  teamB: normalizeTeam(match.teamB),
+  title: cleanTeamReferences(match.title, [match.teamA, match.teamB]),
+  statusNote: cleanTeamReferences(match.statusNote, [match.teamA, match.teamB]),
+  scorecard: match.scorecard
+    ? {
+        ...match.scorecard,
+        inning1: match.scorecard.inning1
+          ? { ...match.scorecard.inning1, team: cleanTeamName(match.scorecard.inning1.team) }
+          : match.scorecard.inning1,
+        inning2: match.scorecard.inning2
+          ? { ...match.scorecard.inning2, team: cleanTeamName(match.scorecard.inning2.team) }
+          : match.scorecard.inning2,
+      }
+    : match.scorecard,
+});
 
 export default function App() {
-  const [hasEntered, setHasEntered] = useState(false);
   const [activeTab, setActiveTab] = useState('matches');
   const [tickerFilter, setTickerFilter] = useState('ALL');
   const [matches, setMatches] = useState([]);
@@ -27,10 +64,47 @@ export default function App() {
   const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
   const [isSimulating, setIsSimulating] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [dataError, setDataError] = useState('');
   const [adminKey, setAdminKey] = useState('');
   const [adminKeyInput, setAdminKeyInput] = useState('');
   const [adminLoginError, setAdminLoginError] = useState('');
   const isAdmin = Boolean(adminKey);
+
+  const navigateToTab = (tab) => {
+    if (tab !== activeTab) {
+      window.scrollTo(0, 0);
+      window.history.pushState(
+        { ...(window.history.state || {}), cricbuzzTab: tab },
+        '',
+        window.location.href
+      );
+      setActiveTab(tab);
+      return;
+    }
+
+    window.scrollTo(0, 0);
+  };
+
+  useEffect(() => {
+    window.history.replaceState(
+      { ...(window.history.state || {}), cricbuzzTab: activeTab },
+      '',
+      window.location.href
+    );
+
+    const handlePopState = (event) => {
+      if (APP_TABS.includes(event.state?.cricbuzzTab)) {
+        setActiveTab(event.state.cricbuzzTab);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab]);
 
   const adminFetch = (url, options = {}) => fetch(url, {
     ...options,
@@ -70,33 +144,47 @@ export default function App() {
   const fetchData = useCallback(async () => {
     try {
       const [matchesRes, playersRes, teamsRes, newsRes] = await Promise.all([
-        fetch(`${API_BASE}/matches`).then(r => r.json()),
-        fetch(`${API_BASE}/players`).then(r => r.json()),
-        fetch(`${API_BASE}/teams`).then(r => r.json()),
-        fetch(`${API_BASE}/news`).then(r => r.json()),
+        fetch(`${API_BASE}/matches`).then(async (response) => {
+          if (!response.ok) throw new Error(`Matches request failed (${response.status})`);
+          return response.json();
+        }),
+        fetch(`${API_BASE}/players`).then(async (response) => {
+          if (!response.ok) throw new Error(`Players request failed (${response.status})`);
+          return response.json();
+        }),
+        fetch(`${API_BASE}/teams`).then(async (response) => {
+          if (!response.ok) throw new Error(`Teams request failed (${response.status})`);
+          return response.json();
+        }),
+        fetch(`${API_BASE}/news`).then(async (response) => {
+          if (!response.ok) throw new Error(`News request failed (${response.status})`);
+          return response.json();
+        }),
       ]);
 
-      if (matchesRes.success) {
-        setMatches(matchesRes.data);
-        // If a match is currently open in modal, refresh its state
-        setSelectedMatch(prev => {
-          if (!prev) return null;
-          return matchesRes.data.find(m => (m._id === prev._id || m.id === prev.id)) || prev;
-        });
+      if (![matchesRes, playersRes, teamsRes, newsRes].every((response) => response.success)) {
+        throw new Error('The server returned incomplete cricket data.');
       }
+
+      const cleanMatches = matchesRes.data.map(normalizeMatch);
+      setMatches(cleanMatches);
+      setSelectedMatch(prev => {
+        if (!prev) return null;
+        return cleanMatches.find(m => (m._id === prev._id || m.id === prev.id)) || prev;
+      });
       if (playersRes.success) setPlayers(playersRes.data);
-      if (teamsRes.success) setTeams(teamsRes.data);
+      if (teamsRes.success) setTeams(teamsRes.data.map(normalizeTeam));
       if (newsRes.success) setNews(newsRes.data);
+      setDataError('');
     } catch (err) {
       console.error('Error fetching Cricbuzz data:', err);
+      setDataError('Live cricket data is temporarily unavailable. Please try again shortly.');
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    if (!hasEntered) return undefined;
-
     fetchData();
 
     if (!isAdmin) {
@@ -112,19 +200,16 @@ export default function App() {
       .catch(() => {});
 
     return undefined;
-  }, [fetchData, hasEntered, isAdmin, adminKey]);
+  }, [fetchData, isAdmin, adminKey]);
 
   useEffect(() => {
-    if (!hasEntered) return undefined;
     const interval = setInterval(fetchData, 3000);
     return () => clearInterval(interval);
-  }, [fetchData, hasEntered]);
+  }, [fetchData]);
 
   // SSE Stream for instant ball updates
   const activeStreamMatchId = selectedMatch?._id || selectedMatch?.id || 'm1';
   useEffect(() => {
-    if (!hasEntered) return undefined;
-
     let evtSource;
     try {
       evtSource = new EventSource(`${API_BASE}/matches/${activeStreamMatchId}/live-stream`);
@@ -132,10 +217,14 @@ export default function App() {
         try {
           const parsed = JSON.parse(event.data);
           if (parsed?.data) {
-            setMatches(prev => prev.map(m => (m._id === parsed.data._id || m.id === parsed.data._id) ? parsed.data : m));
+            const updatedMatch = normalizeMatch(parsed.data);
+            const updatedMatchId = updatedMatch._id || updatedMatch.id;
+            setMatches(prev => prev.map(m => (
+              (m._id || m.id) === updatedMatchId ? updatedMatch : m
+            )));
             setSelectedMatch(prev => {
-              if (prev && (prev._id === parsed.data._id || prev.id === parsed.data._id)) {
-                return parsed.data;
+              if (prev && (prev._id || prev.id) === updatedMatchId) {
+                return updatedMatch;
               }
               return prev;
             });
@@ -147,7 +236,7 @@ export default function App() {
     return () => {
       if (evtSource) evtSource.close();
     };
-  }, [activeStreamMatchId, hasEntered]);
+  }, [activeStreamMatchId]);
 
   // Admin Actions
   const handleScoreBall = async (matchId, ballData) => {
@@ -281,62 +370,48 @@ export default function App() {
     window.sessionStorage.removeItem('cricbuzz-admin-key');
     setAdminKey('');
     setIsSimulating(false);
-    setActiveTab('matches');
+    navigateToTab('matches');
   };
 
   const liveMatches = matches.filter(m => m.status === 'LIVE');
   const featuredMatch = matches.find(m => m.featured) || liveMatches[0] || matches[0];
 
-  const handleWelcomeNavigation = (tab) => {
-    setActiveTab(tab);
-    setHasEntered(true);
-  };
-
   const handleNavigateHome = () => {
-    setActiveTab('matches');
+    navigateToTab('matches');
     setTickerFilter('ALL');
     setSelectedMatch(null);
   };
 
   const handleSelectTournament = (tournamentId) => {
     if (tournamentId === 'champions-trophy') {
-      setActiveTab('matches');
+      navigateToTab('matches');
       setTickerFilter('ALL');
       const m = matches.find(x => x.series?.toLowerCase().includes('champions trophy')) || matches[0];
       if (m) setSelectedMatch(m);
     } else if (tournamentId === 'ipl') {
-      setActiveTab('matches');
+      navigateToTab('matches');
       setTickerFilter('ALL');
       const m = matches.find(x => x.series?.toLowerCase().includes('premier league')) || matches[0];
       if (m) setSelectedMatch(m);
     } else if (tournamentId === 'wtc') {
-      setActiveTab('rankings');
+      navigateToTab('rankings');
     } else if (tournamentId === 'ashes') {
-      setActiveTab('matches');
+      navigateToTab('matches');
       setTickerFilter('TEST');
     }
   };
-
-  if (!hasEntered) {
-    return (
-      <WelcomePage
-        onEnter={() => handleWelcomeNavigation('matches')}
-        onNavigate={handleWelcomeNavigation}
-      />
-    );
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0e1e25] text-slate-100 font-sans selection:bg-emerald-500 selection:text-white">
       {/* Signature Cricbuzz Navbar */}
       <Navbar
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={navigateToTab}
         onNavigateHome={handleNavigateHome}
         liveMatchCount={liveMatches.length}
         isSimulating={isSimulating}
         isAdmin={isAdmin}
-        onOpenAdmin={() => setActiveTab('admin')}
+        onOpenAdmin={() => navigateToTab('admin')}
         onAdminLogout={handleAdminLogout}
         onToggleSimulation={isAdmin ? handleToggleSimulation : undefined}
       />
@@ -355,6 +430,21 @@ export default function App() {
       <main key={activeTab} className={`app-tab app-tab--${activeTab} flex-1`}>
         {activeTab === 'matches' && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+            {dataError && (
+              <p role="alert" className="rounded-xl border border-red-500/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
+                {dataError}
+              </p>
+            )}
+            {loading && matches.length === 0 && (
+              <p role="status" className="rounded-xl border border-[#203746] bg-[#142833] px-4 py-3 text-sm text-slate-300">
+                Loading live cricket data...
+              </p>
+            )}
+            {!loading && !dataError && matches.length === 0 && (
+              <p role="status" className="rounded-xl border border-[#203746] bg-[#142833] px-4 py-3 text-sm text-slate-300">
+                No match information is available right now.
+              </p>
+            )}
             {/* Live Featured Match Banner Card */}
             {featuredMatch && (
               <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#172c38] via-[#162e3d] to-[#12242e] border border-[#223947] p-5 sm:p-6 shadow-2xl">
@@ -473,7 +563,7 @@ export default function App() {
                     <span>Top Cricket Headlines</span>
                   </h3>
                   <button
-                    onClick={() => setActiveTab('news')}
+                    onClick={() => navigateToTab('news')}
                     className="text-xs font-semibold text-emerald-400 hover:underline"
                   >
                     View All News →
@@ -486,7 +576,7 @@ export default function App() {
                       key={item._id || item.id}
                       onClick={() => {
                         setSelectedNewsArticle(item);
-                        setActiveTab('news');
+                        navigateToTab('news');
                       }}
                       className="cursor-pointer group p-3.5 rounded-xl bg-[#142833] hover:bg-[#172e3d] border border-[#203746] hover:border-emerald-500/40 transition space-y-2.5 shadow"
                     >
@@ -518,7 +608,7 @@ export default function App() {
                     <span>Featured Cricketers</span>
                   </h3>
                   <button
-                    onClick={() => setActiveTab('players')}
+                    onClick={() => navigateToTab('players')}
                     className="text-xs font-semibold text-emerald-400 hover:underline"
                   >
                     See All →
@@ -678,7 +768,7 @@ export default function App() {
 
       {/* Cricbuzz Footer */}
       <Footer
-        onOpenAdmin={() => setActiveTab('admin')}
+        onOpenAdmin={() => navigateToTab('admin')}
         onSelectTournament={handleSelectTournament}
       />
     </div>

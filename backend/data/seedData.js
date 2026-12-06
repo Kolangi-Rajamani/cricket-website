@@ -146,7 +146,7 @@ export const players = [
     age: 36,
     birthPlace: 'Delhi, India',
     bio: 'Widely recognized as one of the greatest all-format batsmen in cricket history. Kohli is the leading run-scorer in T20 World Cups and has recorded 50 ODI centuries, the most ever by any batter.',
-    iccRank: { testBatting: 6, odiBatting: 3, t20Batting: 12 },
+    iccRank: { testBatting: 5, odiBatting: 3, t20Batting: 12 },
     stats: {
       test: { matches: 118, innings: 200, runs: 9040, highest: '254*', avg: 48.9, sr: 55.6, centuries: 29, fifties: 31, wickets: 0, bestBowling: '0/0', economy: 2.8 },
       odi: { matches: 295, innings: 283, runs: 13906, highest: '183', avg: 58.2, sr: 93.5, centuries: 50, fifties: 72, wickets: 5, bestBowling: '1/15', economy: 5.2 },
@@ -169,7 +169,7 @@ export const players = [
     age: 37,
     birthPlace: 'Nagpur, Maharashtra',
     bio: 'India captain and one of the cleanest strikers in modern cricket. Holder of the world record for highest ODI score (264) and 5 centuries in a single World Cup.',
-    iccRank: { testBatting: 8, odiBatting: 2, t20Batting: 10 },
+    iccRank: { testBatting: 7, odiBatting: 2, t20Batting: 10 },
     stats: {
       test: { matches: 64, innings: 111, runs: 4279, highest: '212', avg: 42.4, sr: 56.4, centuries: 12, fifties: 18, wickets: 2, bestBowling: '1/26', economy: 3.1 },
       odi: { matches: 265, innings: 257, runs: 10866, highest: '264', avg: 49.2, sr: 92.4, centuries: 31, fifties: 57, wickets: 9, bestBowling: '2/27', economy: 5.1 },
