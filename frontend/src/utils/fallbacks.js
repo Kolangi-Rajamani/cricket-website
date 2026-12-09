@@ -12,7 +12,7 @@ export const getPlayerAvatarFallback = (name = '') => {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;') || 'PC';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="18" fill="#142833"/><circle cx="64" cy="48" r="34" fill="#009270" fill-opacity=".22"/><text x="64" y="58" fill="#6ee7b7" font-family="Arial,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="middle">${initials}</text><path d="M22 116c3-22 18-34 42-34s39 12 42 34" fill="#009270" fill-opacity=".35"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="18" fill="#142833"/><circle cx="64" cy="48" r="34" fill="#2563eb" fill-opacity=".22"/><text x="64" y="58" fill="#60a5fa" font-family="Arial,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="middle">${initials}</text><path d="M22 116c3-22 18-34 42-34s39 12 42 34" fill="#2563eb" fill-opacity=".35"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };
 

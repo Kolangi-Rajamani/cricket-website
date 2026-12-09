@@ -129,6 +129,135 @@ export const teams = [
   }
 ];
 
+const playerStats = ({ testMatches = 0, testRuns = 0, testAvg = 0, testHighest = '0', testWickets = 0, testBest = '0/0',
+  odiMatches = 0, odiRuns = 0, odiAvg = 0, odiHighest = '0', odiWickets = 0, odiBest = '0/0',
+  t20Matches = 0, t20Runs = 0, t20Avg = 0, t20Highest = '0', t20Wickets = 0, t20Best = '0/0',
+  testInnings = testMatches, odiInnings = odiMatches, t20Innings = t20Matches,
+  testSr = 0, odiSr = 0, t20Sr = 0, testFifties = 0, odiFifties = 0, t20Fifties = 0,
+  testCenturies = 0, odiCenturies = 0, t20Centuries = 0, testEconomy = 0, odiEconomy = 0, t20Economy = 0
+} = {}) => ({
+  test: { matches: testMatches, innings: testInnings, runs: testRuns, highest: testHighest, avg: testAvg, sr: testSr, centuries: testCenturies, fifties: testFifties, wickets: testWickets, bestBowling: testBest, economy: testEconomy },
+  odi: { matches: odiMatches, innings: odiInnings, runs: odiRuns, highest: odiHighest, avg: odiAvg, sr: odiSr, centuries: odiCenturies, fifties: odiFifties, wickets: odiWickets, bestBowling: odiBest, economy: odiEconomy },
+  t20: { matches: t20Matches, innings: t20Innings, runs: t20Runs, highest: t20Highest, avg: t20Avg, sr: t20Sr, centuries: t20Centuries, fifties: t20Fifties, wickets: t20Wickets, bestBowling: t20Best, economy: t20Economy }
+});
+
+const expandedPlayerProfiles = [
+  {
+    id: 'yashasvi-jaiswal', name: 'Yashasvi Jaiswal', fullName: 'Yashasvi Bhupendra Kumar Jaiswal', country: 'India', countryCode: 'in', countryFlag: 'https://flagcdn.com/w160/in.png',
+    image: '/images/players/yashasvi-jaiswal.jpg', role: 'Batter', battingStyle: 'Left Handed Bat', bowlingStyle: 'Right-arm legbreak', jerseyNumber: 64,
+    born: 'Dec 28, 2001', birthPlace: 'Suriyawan, Uttar Pradesh', bio: 'Explosive left-handed opener who has quickly established himself across Test and T20 cricket.',
+    iccRank: { testBatting: 6, t20Batting: 18 }, stats: playerStats({ testMatches: 19, testRuns: 1798, testAvg: 52.9, testHighest: '214*', odiMatches: 1, odiRuns: 15, odiHighest: '15', t20Matches: 21, t20Runs: 721, t20Avg: 36.1, t20Highest: '100', t20Sr: 164.6 })
+  },
+  {
+    id: 'josh-hazlewood', name: 'Josh Hazlewood', fullName: 'Joshua Reginald Hazlewood', country: 'Australia', countryCode: 'au', countryFlag: 'https://flagcdn.com/w160/au.png',
+    image: '/images/players/josh-hazlewood.jpg', role: 'Fast Bowler', battingStyle: 'Left Handed Bat', bowlingStyle: 'Right-arm fast-medium', jerseyNumber: 38,
+    born: 'Jan 08, 1991', birthPlace: 'Tamworth, New South Wales', bio: 'Metronomic Australian pace bowler renowned for accuracy and relentless Test-match pressure.',
+    iccRank: { testBowling: 2, odiBowling: 7, t20Bowling: 12 }, stats: playerStats({ testMatches: 73, testInnings: 136, testRuns: 198, testWickets: 279, testBest: '6/67', testEconomy: 2.7, odiMatches: 94, odiInnings: 93, odiWickets: 138, odiBest: '6/52', odiEconomy: 4.9, t20Matches: 55, t20Innings: 54, t20Wickets: 68, t20Best: '4/12', t20Economy: 7.8 })
+  },
+  {
+    id: 'harry-brook', name: 'Harry Brook', fullName: 'Harry Cherrington Brook', country: 'England', countryCode: 'gb-eng', countryFlag: 'https://flagcdn.com/w160/gb-eng.png',
+    image: '/images/players/harry-brook.jpg', role: 'Batter', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm medium', jerseyNumber: 88,
+    born: 'Feb 22, 1999', birthPlace: 'Keighley, Yorkshire', bio: 'Dynamic England middle-order batter known for fearless stroke play and rapid scoring.',
+    iccRank: { testBatting: 3, odiBatting: 25, t20Batting: 20 }, stats: playerStats({ testMatches: 26, testRuns: 2233, testAvg: 55.8, testHighest: '186', testSr: 91.0, testCenturies: 5, odiMatches: 27, odiRuns: 919, odiAvg: 39.9, odiHighest: '110', odiSr: 99.0, odiCenturies: 2, t20Matches: 44, t20Runs: 1221, t20Avg: 34.9, t20Highest: '81', t20Sr: 150.0 })
+  },
+  {
+    id: 'jofra-archer', name: 'Jofra Archer', fullName: 'Jofra Chioke Archer', country: 'England', countryCode: 'gb-eng', countryFlag: 'https://flagcdn.com/w160/gb-eng.png',
+    image: '/images/players/jofra-archer.jpg', role: 'Fast Bowler', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm fast', jerseyNumber: 22,
+    born: 'Apr 01, 1995', birthPlace: 'Bridgetown, Barbados', bio: 'Express England quick with a lethal bouncer and pinpoint yorker.',
+    iccRank: { testBowling: 35, odiBowling: 24, t20Bowling: 26 }, stats: playerStats({ testMatches: 13, testWickets: 42, testBest: '6/45', testEconomy: 3.0, odiMatches: 24, odiWickets: 42, odiBest: '6/45', odiEconomy: 5.1, t20Matches: 27, t20Wickets: 31, t20Best: '3/20', t20Economy: 8.0 })
+  },
+  {
+    id: 'temba-bavuma', name: 'Temba Bavuma', fullName: 'Temba Bavuma', country: 'South Africa', countryCode: 'za', countryFlag: 'https://flagcdn.com/w160/za.png',
+    image: '/images/players/temba-bavuma.jpg', role: 'Batter', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm medium', jerseyNumber: 14,
+    born: 'May 17, 1990', birthPlace: 'Cape Town, South Africa', bio: 'Technically assured South African captain and ODI World Cup-winning leader.',
+    iccRank: { testBatting: 27, odiBatting: 31 }, stats: playerStats({ testMatches: 61, testRuns: 3276, testAvg: 36.8, testHighest: '172', odiMatches: 43, odiRuns: 1379, odiAvg: 37.3, odiHighest: '144', t20Matches: 36, t20Runs: 670, t20Avg: 25.7, t20Highest: '72' })
+  },
+  {
+    id: 'quinton-de-kock', name: 'Quinton de Kock', fullName: 'Quinton de Kock', country: 'South Africa', countryCode: 'za', countryFlag: 'https://flagcdn.com/w160/za.png',
+    image: '/images/players/quinton-de-kock.jpg', role: 'Wicketkeeper Batter', battingStyle: 'Left Handed Bat', bowlingStyle: 'None', jerseyNumber: 12,
+    born: 'Dec 17, 1992', birthPlace: 'Johannesburg, South Africa', bio: 'Explosive wicketkeeper-opener and one of the modern white-ball game\'s most destructive left-handers.',
+    iccRank: { testBatting: 49, odiBatting: 9, t20Batting: 16 }, stats: playerStats({ testMatches: 54, testRuns: 3300, testAvg: 38.8, testHighest: '141*', odiMatches: 158, odiRuns: 6770, odiAvg: 45.1, odiHighest: '178', odiCenturies: 21, t20Matches: 92, t20Runs: 2584, t20Avg: 31.1, t20Highest: '100', t20Sr: 138.3 })
+  },
+  {
+    id: 'aiden-markram', name: 'Aiden Markram', fullName: 'Aiden Kyle Markram', country: 'South Africa', countryCode: 'za', countryFlag: 'https://flagcdn.com/w160/za.png',
+    image: '/images/players/aiden-markram.jpg', role: 'Batter', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm offbreak', jerseyNumber: 4,
+    born: 'Oct 04, 1994', birthPlace: 'Centurion, South Africa', bio: 'Elegant top-order batter and T20 captain who led South Africa to the 2025 WTC title.',
+    iccRank: { testBatting: 21, odiBatting: 17, t20Batting: 11 }, stats: playerStats({ testMatches: 44, testRuns: 2928, testAvg: 36.1, testHighest: '152', odiMatches: 77, odiRuns: 2827, odiAvg: 38.7, odiHighest: '175', t20Matches: 68, t20Runs: 1782, t20Avg: 29.2, t20Highest: '86', t20Sr: 138.6 })
+  },
+  {
+    id: 'fakhar-zaman', name: 'Fakhar Zaman', fullName: 'Fakhar Zaman', country: 'Pakistan', countryCode: 'pk', countryFlag: 'https://flagcdn.com/w160/pk.png',
+    image: '/images/players/fakhar-zaman.jpg', role: 'Batter', battingStyle: 'Left Handed Bat', bowlingStyle: 'Slow left-arm orthodox', jerseyNumber: 39,
+    born: 'Apr 10, 1990', birthPlace: 'Mardan, Pakistan', bio: 'Attacking Pakistan opener and the first Pakistani batter to score an ODI double century.',
+    iccRank: { odiBatting: 19, t20Batting: 64 }, stats: playerStats({ testMatches: 3, testRuns: 192, testAvg: 32.0, testHighest: '94', odiMatches: 85, odiRuns: 3657, odiAvg: 46.3, odiHighest: '210*', odiCenturies: 11, t20Matches: 82, t20Runs: 1843, t20Avg: 24.9, t20Highest: '91', t20Sr: 134.1 })
+  },
+  {
+    id: 'naseem-shah', name: 'Naseem Shah', fullName: 'Naseem Shah', country: 'Pakistan', countryCode: 'pk', countryFlag: 'https://flagcdn.com/w160/pk.png',
+    image: '/images/players/naseem-shah.jpg', role: 'Fast Bowler', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm fast', jerseyNumber: 71,
+    born: 'Feb 15, 2003', birthPlace: 'Lower Dir, Pakistan', bio: 'Young Pakistan fast bowler whose outswing and steep bounce make him especially effective with the new ball.',
+    iccRank: { testBowling: 48, odiBowling: 38, t20Bowling: 42 }, stats: playerStats({ testMatches: 17, testWickets: 51, testBest: '5/33', testEconomy: 3.0, odiMatches: 17, odiWickets: 32, odiBest: '5/33', odiEconomy: 5.7, t20Matches: 30, t20Wickets: 34, t20Best: '3/20', t20Economy: 8.2 })
+  },
+  {
+    id: 'tim-southee', name: 'Tim Southee', fullName: 'Timothy Grant Southee', country: 'New Zealand', countryCode: 'nz', countryFlag: 'https://flagcdn.com/w160/nz.png',
+    image: '/images/players/tim-southee.jpg', role: 'Fast Bowler', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm fast-medium', jerseyNumber: 38,
+    born: 'Dec 11, 1988', birthPlace: 'Whangarei, New Zealand', bio: 'Veteran New Zealand swing bowler and prolific wicket-taker with more than 700 international wickets.',
+    iccRank: { testBowling: 30, odiBowling: 52, t20Bowling: 40 }, stats: playerStats({ testMatches: 107, testWickets: 391, testBest: '7/64', testEconomy: 3.1, odiMatches: 161, odiWickets: 221, odiBest: '7/33', odiEconomy: 5.7, t20Matches: 126, t20Wickets: 164, t20Best: '5/18', t20Economy: 8.1 })
+  },
+  {
+    id: 'rachin-ravindra', name: 'Rachin Ravindra', fullName: 'Rachin Ravindra', country: 'New Zealand', countryCode: 'nz', countryFlag: 'https://flagcdn.com/w160/nz.png',
+    image: '/images/players/rachin-ravindra.jpg', role: 'All-Rounder', battingStyle: 'Left Handed Bat', bowlingStyle: 'Slow left-arm orthodox', jerseyNumber: 8,
+    born: 'Nov 18, 1999', birthPlace: 'Wellington, New Zealand', bio: 'Left-hand batter and spin all-rounder who starred for New Zealand at the 2023 ODI World Cup.',
+    iccRank: { testBatting: 32, odiBatting: 12, t20Batting: 46 }, stats: playerStats({ testMatches: 13, testRuns: 816, testAvg: 38.9, testHighest: '134', odiMatches: 29, odiRuns: 1207, odiAvg: 46.4, odiHighest: '123*', odiCenturies: 5, t20Matches: 38, t20Runs: 477, t20Avg: 16.5, t20Highest: '68' })
+  },
+  {
+    id: 'mohammad-nabi', name: 'Mohammad Nabi', fullName: 'Mohammad Nabi Eisakhil', country: 'Afghanistan', countryCode: 'af', countryFlag: 'https://flagcdn.com/w160/af.png',
+    image: '/images/players/mohammad-nabi.jpg', role: 'All-Rounder', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm offbreak', jerseyNumber: 7,
+    born: 'Jan 01, 1985', birthPlace: 'Logar, Afghanistan', bio: 'Afghanistan veteran, all-format all-rounder and a central figure in the growth of Afghan cricket.',
+    iccRank: { odiBowling: 23, t20Bowling: 31 }, stats: playerStats({ testMatches: 3, testRuns: 33, testWickets: 8, testBest: '3/56', odiMatches: 156, odiRuns: 3606, odiAvg: 27.7, odiHighest: '136', odiWickets: 171, odiBest: '5/17', odiEconomy: 4.4, t20Matches: 138, t20Runs: 2230, t20Avg: 21.9, t20Highest: '89', t20Wickets: 109, t20Best: '4/10', t20Economy: 7.0 })
+  },
+  {
+    id: 'fazalhaq-farooqi', name: 'Fazalhaq Farooqi', fullName: 'Fazalhaq Farooqi', country: 'Afghanistan', countryCode: 'af', countryFlag: 'https://flagcdn.com/w160/af.png',
+    image: '/images/players/fazalhaq-farooqi.jpg', role: 'Fast Bowler', battingStyle: 'Right Handed Bat', bowlingStyle: 'Left-arm fast-medium', jerseyNumber: 5,
+    born: 'Sep 22, 2000', birthPlace: 'Baghlan, Afghanistan', bio: 'Left-arm Afghanistan new-ball bowler known for dangerous swing in the powerplay.',
+    iccRank: { odiBowling: 35, t20Bowling: 12 }, stats: playerStats({ odiMatches: 23, odiWickets: 37, odiBest: '4/34', odiEconomy: 5.4, t20Matches: 43, t20Wickets: 56, t20Best: '5/9', t20Economy: 7.1 })
+  },
+  {
+    id: 'kusal-mendis', name: 'Kusal Mendis', fullName: 'Balapuwaduge Kusal Gimhan Mendis', country: 'Sri Lanka', countryCode: 'lk', countryFlag: 'https://flagcdn.com/w160/lk.png',
+    image: '/images/players/kusal-mendis.jpg', role: 'Wicketkeeper Batter', battingStyle: 'Right Handed Bat', bowlingStyle: 'None', jerseyNumber: 2,
+    born: 'Feb 02, 1995', birthPlace: 'Moratuwa, Sri Lanka', bio: 'Prolific Sri Lankan top-order batter and wicketkeeper with match-defining ODI and Test centuries.',
+    iccRank: { testBatting: 28, odiBatting: 18, t20Batting: 38 }, stats: playerStats({ testMatches: 68, testRuns: 4535, testAvg: 36.9, testHighest: '195', odiMatches: 137, odiRuns: 4219, odiAvg: 33.2, odiHighest: '143', t20Matches: 70, t20Runs: 1764, t20Avg: 27.6, t20Highest: '86', t20Sr: 137.2 })
+  },
+  {
+    id: 'angelo-mathews', name: 'Angelo Mathews', fullName: 'Angelo Davis Mathews', country: 'Sri Lanka', countryCode: 'lk', countryFlag: 'https://flagcdn.com/w160/lk.png',
+    image: '/images/players/angelo-mathews.jpg', role: 'All-Rounder', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm medium', jerseyNumber: 69,
+    born: 'Jun 02, 1987', birthPlace: 'Colombo, Sri Lanka', bio: 'Veteran Sri Lanka all-rounder and former captain with outstanding Test and ODI records.',
+    iccRank: { testBatting: 40, odiBatting: 65 }, stats: playerStats({ testMatches: 116, testRuns: 8169, testAvg: 44.6, testHighest: '200*', testCenturies: 16, testWickets: 33, odiMatches: 218, odiRuns: 5916, odiAvg: 41.1, odiHighest: '139*', odiCenturies: 3, odiWickets: 122, odiBest: '6/20', t20Matches: 78, t20Runs: 1144, t20Avg: 25.0, t20Highest: '81', t20Wickets: 38 })
+  },
+  {
+    id: 'dimuth-karunaratne', name: 'Dimuth Karunaratne', fullName: 'Frank Dimuth Madushanka Karunaratne', country: 'Sri Lanka', countryCode: 'lk', countryFlag: 'https://flagcdn.com/w160/lk.png',
+    image: '/images/players/dimuth-karunaratne.jpg', role: 'Batter', battingStyle: 'Left Handed Bat', bowlingStyle: 'Right-arm medium', jerseyNumber: 14,
+    born: 'Apr 21, 1988', birthPlace: 'Colombo, Sri Lanka', bio: 'Long-serving Sri Lanka Test opener and former captain known for patience and technical discipline.',
+    iccRank: { testBatting: 38 }, stats: playerStats({ testMatches: 96, testRuns: 6777, testAvg: 39.8, testHighest: '244', testCenturies: 16, odiMatches: 50, odiRuns: 1387, odiAvg: 29.5, odiHighest: '133', t20Matches: 1, t20Runs: 2, t20Highest: '2' })
+  },
+  {
+    id: 'dinesh-chandimal', name: 'Dinesh Chandimal', fullName: 'Lokuge Dinesh Chandimal', country: 'Sri Lanka', countryCode: 'lk', countryFlag: 'https://flagcdn.com/w160/lk.png',
+    image: '/images/players/dinesh-chandimal.jpg', role: 'Wicketkeeper Batter', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm offbreak', jerseyNumber: 56,
+    born: 'Nov 18, 1989', birthPlace: 'Balapitiya, Sri Lanka', bio: 'Experienced Sri Lanka wicketkeeper-batter with a strong Test middle-order record.',
+    iccRank: { testBatting: 34, odiBatting: 74 }, stats: playerStats({ testMatches: 82, testRuns: 5203, testAvg: 42.3, testHighest: '206', testCenturies: 14, odiMatches: 157, odiRuns: 3771, odiAvg: 32.2, odiHighest: '111', odiCenturies: 4, t20Matches: 68, t20Runs: 1062, t20Avg: 20.0, t20Highest: '66*' })
+  },
+  {
+    id: 'martin-guptill', name: 'Martin Guptill', fullName: 'Martin James Guptill', country: 'New Zealand', countryCode: 'nz', countryFlag: 'https://flagcdn.com/w160/nz.png',
+    image: '/images/players/martin-guptill.jpg', role: 'Batter', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm offbreak', jerseyNumber: 31,
+    born: 'Sep 30, 1986', birthPlace: 'Auckland, New Zealand', bio: 'Former New Zealand opening batter and one of the most prolific ODI run-scorers in the country\'s history.',
+    iccRank: { odiBatting: 48, t20Batting: 52 }, stats: playerStats({ testMatches: 47, testRuns: 2586, testAvg: 29.1, testHighest: '189', odiMatches: 198, odiRuns: 7633, odiAvg: 42.4, odiHighest: '237*', odiCenturies: 18, t20Matches: 122, t20Runs: 3531, t20Avg: 31.8, t20Highest: '105', t20Sr: 135.7 })
+  },
+  {
+    id: 'lasith-malinga', name: 'Lasith Malinga', fullName: 'Separamadu Lasith Malinga', country: 'Sri Lanka', countryCode: 'lk', countryFlag: 'https://flagcdn.com/w160/lk.png',
+    image: '/images/players/lasith-malinga.jpg', role: 'Fast Bowler', battingStyle: 'Right Handed Bat', bowlingStyle: 'Right-arm fast', jerseyNumber: 99,
+    born: 'Aug 28, 1983', birthPlace: 'Galle, Southern Province', bio: 'Sri Lanka legend famous for a unique slingy action, toe-crushing yorkers and memorable T20 spells.',
+    iccRank: { odiBowling: 55, t20Bowling: 58 }, stats: playerStats({ testMatches: 30, testWickets: 101, testBest: '5/50', testEconomy: 3.4, odiMatches: 226, odiWickets: 338, odiBest: '6/38', odiEconomy: 5.4, t20Matches: 84, t20Wickets: 107, t20Best: '5/6', t20Economy: 7.1 })
+  }
+];
+
 export const players = [
   {
     id: 'virat-kohli',
@@ -727,7 +856,8 @@ export const players = [
       odi: { matches: 60, innings: 59, runs: 2354, highest: '210*', avg: 43.6, sr: 90.4, centuries: 6, fifties: 14, wickets: 0, bestBowling: '0/0', economy: 0 },
       t20: { matches: 59, innings: 58, runs: 1621, highest: '90', avg: 29.5, sr: 121.8, centuries: 0, fifties: 13, wickets: 0, bestBowling: '0/0', economy: 0 }
     }
-  }
+  },
+  ...expandedPlayerProfiles
 ];
 
 const squadLineups = {
@@ -808,6 +938,7 @@ const squadLineups = {
     ['lockie-ferguson', 'Lockie Ferguson', 'Fast Bowler'],
     ['tom-latham', 'Tom Latham', 'Wicketkeeper Batter'],
     ['finn-allen', 'Finn Allen', 'Batter'],
+    ['martin-guptill', 'Martin Guptill', 'Batter'],
   ],
   afg: [
     ['rashid-khan', 'Rashid Khan', 'Spin Bowler'],
@@ -834,8 +965,11 @@ const squadLineups = {
     ['angelo-mathews', 'Angelo Mathews', 'All-Rounder'],
     ['dimuth-karunaratne', 'Dimuth Karunaratne', 'Batter'],
     ['dinesh-chandimal', 'Dinesh Chandimal', 'Wicketkeeper Batter'],
+    ['lasith-malinga', 'Lasith Malinga', 'Fast Bowler'],
   ],
 };
+
+const playerImageExtensions = new Set(['shadab-khan']);
 
 for (const team of teams) {
   const lineup = squadLineups[team.id];
@@ -849,7 +983,7 @@ for (const team of teams) {
         country: team.name,
         countryCode: team.code,
         countryFlag: team.flag,
-        image: `/images/players/${id}.jpg`,
+        image: `/images/players/${id}.${playerImageExtensions.has(id) ? 'png' : 'jpg'}`,
         role,
         battingStyle: '—',
         bowlingStyle: '—',
@@ -868,11 +1002,14 @@ for (const team of teams) {
   });
 }
 
+const matchDataYear = new Date().getFullYear();
+
 export const matches = [
   {
     _id: 'm1',
-    title: 'India vs Australia, Final',
-    series: 'ICC Champions Trophy 2025',
+    title: 'India vs Australia, T20 Demo',
+    series: `International T20 Demo ${matchDataYear}`,
+    isDemo: true,
     matchFormat: 'T20',
     status: 'LIVE',
     statusNote: 'India need 14 runs in 9 balls to win',
@@ -1083,8 +1220,9 @@ export const matches = [
   },
   {
     _id: 'm2',
-    title: 'England vs South Africa, 3rd Test',
-    series: 'South Africa tour of England 2025',
+    title: 'England vs South Africa, Test Demo',
+    series: `International Test Demo ${matchDataYear}`,
+    isDemo: true,
     matchFormat: 'TEST',
     status: 'LIVE',
     statusNote: 'Day 3 - Session 2: South Africa trail by 38 runs',
@@ -1132,8 +1270,9 @@ export const matches = [
   },
   {
     _id: 'm3',
-    title: 'India vs England, 1st T20I',
-    series: 'England tour of India 2025',
+    title: 'India vs England, T20 Demo',
+    series: `International T20 Demo ${matchDataYear}`,
+    isDemo: true,
     matchFormat: 'T20',
     status: 'UPCOMING',
     statusNote: 'Match starts at 7:00 PM IST (13:30 GMT)',
@@ -1164,8 +1303,9 @@ export const matches = [
   },
   {
     _id: 'm4',
-    title: 'Pakistan vs New Zealand, 2nd ODI',
-    series: 'New Zealand tour of Pakistan 2025',
+    title: 'Pakistan vs New Zealand, ODI Demo',
+    series: `International ODI Demo ${matchDataYear}`,
+    isDemo: true,
     matchFormat: 'ODI',
     status: 'UPCOMING',
     statusNote: 'Pakistan lead 3-match series 1-0',
@@ -1194,8 +1334,9 @@ export const matches = [
   },
   {
     _id: 'm5',
-    title: 'CSK vs KKR, Final',
-    series: 'Indian Premier League 2025',
+    title: 'CSK vs KKR, T20 Demo',
+    series: `Domestic T20 Demo ${matchDataYear}`,
+    isDemo: true,
     matchFormat: 'T20',
     status: 'COMPLETED',
     statusNote: 'CSK won by 5 wickets (with 2 balls remaining)',
@@ -1226,12 +1367,63 @@ export const matches = [
       inning1: {
         team: 'Kolkata Knight Riders',
         total: '180/7 (20.0 Ov)',
-        extras: '9'
+        overs: '20.0',
+        extras: '9 (w 6, nb 1, b 1, lb 1)',
+        batting: [
+          { id: 'venkatesh-iyer', name: 'Venkatesh Iyer', runs: 42, balls: 28, fours: 4, sixes: 2, sr: 150.0, outStatus: 'c Jadeja b Chahar' },
+          { id: 'rahmanullah-gurbaz', name: 'Rahmanullah Gurbaz (wk)', runs: 18, balls: 13, fours: 2, sixes: 1, sr: 138.46, outStatus: 'b Theekshana' },
+          { id: 'shreyas-iyer', name: 'Shreyas Iyer (c)', runs: 31, balls: 22, fours: 3, sixes: 1, sr: 140.91, outStatus: 'c Gaikwad b Jadeja' },
+          { id: 'rinku-singh', name: 'Rinku Singh', runs: 22, balls: 15, fours: 1, sixes: 1, sr: 146.67, outStatus: 'c Dhoni b Bravo' },
+          { id: 'andre-russell', name: 'Andre Russell', runs: 34, balls: 19, fours: 2, sixes: 2, sr: 178.95, outStatus: 'c Dube b Chahar' },
+          { id: 'nitish-rana', name: 'Nitish Rana', runs: 12, balls: 9, fours: 1, sixes: 0, sr: 133.33, outStatus: 'b Jadeja' },
+          { id: 'ramandeep-singh', name: 'Ramandeep Singh', runs: 4, balls: 3, fours: 0, sixes: 0, sr: 133.33, outStatus: 'run out (Gaikwad/Dhoni)' },
+          { id: 'sunil-narine', name: 'Sunil Narine', runs: 8, balls: 5, fours: 1, sixes: 0, sr: 160.0, outStatus: 'not out' }
+        ],
+        bowling: [
+          { id: 'deepak-chahar', name: 'Deepak Chahar', overs: 4.0, maidens: 0, runs: 35, wickets: 2, economy: 8.75 },
+          { id: 'tushar-deshpande', name: 'Tushar Deshpande', overs: 4.0, maidens: 0, runs: 29, wickets: 0, economy: 7.25 },
+          { id: 'ravindra-jadeja', name: 'Ravindra Jadeja', overs: 4.0, maidens: 0, runs: 31, wickets: 2, economy: 7.75 },
+          { id: 'dwayne-bravo', name: 'Dwayne Bravo', overs: 4.0, maidens: 0, runs: 40, wickets: 1, economy: 10.0 },
+          { id: 'maheesh-theekshana', name: 'Maheesh Theekshana', overs: 4.0, maidens: 0, runs: 36, wickets: 1, economy: 9.0 }
+        ],
+        fallOfWickets: [
+          { score: '46/1', over: '5.1', player: 'Rahmanullah Gurbaz' },
+          { score: '78/2', over: '9.2', player: 'Shreyas Iyer' },
+          { score: '104/3', over: '12.4', player: 'Rinku Singh' },
+          { score: '139/4', over: '16.1', player: 'Venkatesh Iyer' },
+          { score: '151/5', over: '17.3', player: 'Nitish Rana' },
+          { score: '168/6', over: '19.0', player: 'Andre Russell' },
+          { score: '172/7', over: '19.3', player: 'Ramandeep Singh' }
+        ]
       },
       inning2: {
         team: 'Chennai Super Kings',
         total: '184/5 (19.4 Ov)',
-        extras: '12'
+        overs: '19.4',
+        extras: '12 (w 7, nb 1, b 1, lb 3)',
+        batting: [
+          { id: 'ruturaj-gaikwad', name: 'Ruturaj Gaikwad (c)', runs: 52, balls: 36, fours: 5, sixes: 2, sr: 144.44, outStatus: 'c Russell b Narine' },
+          { id: 'devon-conway', name: 'Devon Conway', runs: 37, balls: 25, fours: 4, sixes: 1, sr: 148.0, outStatus: 'c Iyer b Rana' },
+          { id: 'ajinkya-rahane', name: 'Ajinkya Rahane', runs: 24, balls: 17, fours: 2, sixes: 1, sr: 141.18, outStatus: 'b Varun' },
+          { id: 'shivam-dube', name: 'Shivam Dube', runs: 41, balls: 20, fours: 2, sixes: 3, sr: 205.0, outStatus: 'c Rinku b Russell' },
+          { id: 'ravindra-jadeja', name: 'Ravindra Jadeja', runs: 6, balls: 7, fours: 0, sixes: 0, sr: 85.71, outStatus: 'c Gurbaz b Harshit' },
+          { id: 'ms-dhoni', name: 'MS Dhoni (wk)', runs: 7, balls: 4, fours: 0, sixes: 1, sr: 175.0, outStatus: 'not out' },
+          { id: 'ambati-rayudu', name: 'Ambati Rayudu', runs: 5, balls: 3, fours: 1, sixes: 0, sr: 166.67, outStatus: 'not out' }
+        ],
+        bowling: [
+          { id: 'sunil-narine', name: 'Sunil Narine', overs: 4.0, maidens: 0, runs: 37, wickets: 1, economy: 9.25 },
+          { id: 'harshit-rana', name: 'Harshit Rana', overs: 4.0, maidens: 0, runs: 40, wickets: 1, economy: 10.0 },
+          { id: 'varun-chakravarthy', name: 'Varun Chakravarthy', overs: 4.0, maidens: 0, runs: 33, wickets: 1, economy: 8.25 },
+          { id: 'andre-russell', name: 'Andre Russell', overs: 4.0, maidens: 0, runs: 32, wickets: 1, economy: 8.0 },
+          { id: 'vaibhav-arora', name: 'Vaibhav Arora', overs: 3.4, maidens: 0, runs: 30, wickets: 1, economy: 8.18 }
+        ],
+        fallOfWickets: [
+          { score: '63/1', over: '6.2', player: 'Devon Conway' },
+          { score: '102/2', over: '11.1', player: 'Ajinkya Rahane' },
+          { score: '129/3', over: '14.0', player: 'Ruturaj Gaikwad' },
+          { score: '162/4', over: '17.2', player: 'Shivam Dube' },
+          { score: '167/5', over: '18.5', player: 'Ravindra Jadeja' }
+        ]
       }
     },
     commentary: [
@@ -1292,5 +1484,291 @@ export const newsArticles = [
     publishedAt: new Date(Date.now() - 3600000 * 24),
     tags: ['Jasprit Bumrah', 'Fast Bowling', 'Biomechanics'],
     content: `Jasprit Bumrah's hyperextended arm and unique release point make picking the slower ball almost impossible for batters. Even the world's most aggressive hitters have routinely failed to detect the 20km/h speed difference.`
+  },
+  {
+    _id: 'n5',
+    title: "Rohit Sharma Calls for More Balanced T20 Batting Templates",
+    subtitle: 'India captain discusses strike rotation, middle-overs intent and role clarity ahead of the next global tournament.',
+    category: 'Exclusive',
+    coverImage: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&auto=format&fit=crop&q=80',
+    author: 'Kunal Shah',
+    readTime: '4 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 30),
+    tags: ['Rohit Sharma', 'India', 'T20 Cricket'],
+    content: `Rohit Sharma believes modern T20 batting is no longer just about clearing the ropes. "The best teams know when to rotate, when to reset and when to attack," he said. The India captain highlighted the importance of specialist roles across powerplay, middle overs and the closing phase.`
+  },
+  {
+    _id: 'n6',
+    title: "Five Young Fast Bowlers Ready to Make a Global Impact",
+    subtitle: 'Raw pace, sharp skills and fearless performances put a new generation in the spotlight.',
+    category: 'Features',
+    coverImage: 'https://images.unsplash.com/photo-1593766788306-28561086694e?w=800&auto=format&fit=crop&q=80',
+    author: 'Neha Kapoor',
+    readTime: '5 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 38),
+    tags: ['Fast Bowling', 'Emerging Players', 'World Cricket'],
+    content: `A fresh group of fast bowlers is combining express speed with increasingly mature control. From the new ball to the death overs, these emerging players are developing a complete range of cutters, bouncers and change-ups while performing under significant international pressure.`
+  },
+  {
+    _id: 'n7',
+    title: "England Reveal Plans for a More Flexible Test XI",
+    subtitle: 'The selectors discuss batting depth and specialist roles as the red-ball calendar gets more demanding.',
+    category: 'News',
+    coverImage: 'https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=800&auto=format&fit=crop&q=80',
+    author: 'Oliver Grant',
+    readTime: '3 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 44),
+    tags: ['England', 'Test Cricket', 'Selection'],
+    content: `England's team management has outlined a more adaptable selection strategy for the coming Test cycle. The approach will allow the side to tailor its batting and bowling combinations for conditions while still maintaining depth in the lower middle order.`
+  },
+  {
+    _id: 'n8',
+    title: "Why Spin in the Middle Overs Is Becoming Match-Deciding",
+    subtitle: 'Finger spin and wrist spin are creating control while elite fields compress scoring options.',
+    category: 'Analysis',
+    coverImage: 'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800&auto=format&fit=crop&q=80',
+    author: 'Maya Raman',
+    readTime: '6 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 50),
+    tags: ['Spin Bowling', 'Tactics', 'T20 Cricket'],
+    content: `The most effective spinners are now controlling the middle overs rather than merely containing runs. Teams that vary angles, speeds and field placements can force opponents into risky sweeps and over-the-top shots before the final-overs specialists return.`
+  },
+  {
+    _id: 'n9',
+    title: "New Zealand's Next Generation Begins a Crucial ODI Cycle",
+    subtitle: 'A blend of experienced campaigners and emerging all-rounders takes shape for a competitive season.',
+    category: 'Preview',
+    coverImage: 'https://images.unsplash.com/photo-1547347298-4074fc3086f0?w=800&auto=format&fit=crop&q=80',
+    author: 'Aarav Mehta',
+    readTime: '4 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 58),
+    tags: ['New Zealand', 'ODI', 'Preview'],
+    content: `New Zealand enter a busy ODI period with a clear opportunity to deepen their squad. Several all-round options are challenging for places, while experienced batters remain central to the team's efforts to build momentum through the middle overs.`
+  },
+  {
+    _id: 'n10',
+    title: "The Art of the Perfect Chasing Partnership",
+    subtitle: 'How strike rotation and shared pacing turn difficult totals into manageable pursuits.',
+    category: 'Analysis',
+    coverImage: 'https://images.unsplash.com/photo-1528148530003-8c37f3bdcefc?w=800&auto=format&fit=crop&q=80',
+    author: 'Sarah Collins',
+    readTime: '5 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 66),
+    tags: ['Run Chase', 'Partnership', 'ODI Cricket'],
+    content: `Successful chases are built on communication, situational awareness and trust between partners. The strongest pairs constantly reassess required run rate, attacking matchups and the next two or three bowling plans instead of chasing every ball.`
+  },
+  {
+    _id: 'n11',
+    title: "Women's Cricket Calendar Promises a Blockbuster Season",
+    subtitle: 'A packed schedule brings domestic standouts and international stars into one major showcase.',
+    category: 'News',
+    coverImage: 'https://images.unsplash.com/photo-1600679472829-3044539ce8ed?w=800&auto=format&fit=crop&q=80',
+    author: 'Priya Nair',
+    readTime: '3 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 72),
+    tags: ['Womens Cricket', 'International', 'Calendar'],
+    content: `The women's cricket calendar is set to feature high-profile international series alongside expanding domestic competitions. The schedule will give established stars and emerging talent more regular opportunities to compete in a variety of formats and conditions.`
+  },
+  {
+    _id: 'n12',
+    title: "How Data Has Changed the Modern Cricket Field",
+    subtitle: 'Placement models and batter heat maps are reshaping defensive and attacking fields.',
+    category: 'Features',
+    coverImage: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=800&auto=format&fit=crop&q=80',
+    author: 'Dev Patel',
+    readTime: '7 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 80),
+    tags: ['Data', 'Fielding', 'Tactics'],
+    content: `Captains are increasingly using wagon wheels and dismissal patterns before setting their fields. Dynamic placement now considers batter preference, match situation and bowler strengths, reducing the value of fixed field names and encouraging in-the-moment adjustments.`
+  },
+  {
+    _id: 'n13',
+    title: "South Africa Find Strength in a Fearless Top Order",
+    subtitle: "An aggressive opening philosophy is reshaping the Proteas' approach across formats.",
+    category: 'Match Report',
+    coverImage: 'https://images.unsplash.com/photo-1531685250784-7569952593d2?w=800&auto=format&fit=crop&q=80',
+    author: 'Liam van Dyk',
+    readTime: '4 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 88),
+    tags: ['South Africa', 'Top Order', 'Batting'],
+    content: `South Africa's top order has embraced positive intent from the opening overs. By targeting the first few bowlers and refusing to allow opposition plans to settle, the Proteas are creating larger windows in which their middle order can operate freely.`
+  },
+  {
+    _id: 'n14',
+    title: "Domestic Cricket Watch: Stars Poised for a Breakthrough",
+    subtitle: 'Five prolific performances underline the depth waiting just below the international level.',
+    category: 'Features',
+    coverImage: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?w=800&auto=format&fit=crop&q=80',
+    author: 'Anika Bose',
+    readTime: '5 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 96),
+    tags: ['Domestic Cricket', 'Emerging Talent', 'Watchlist'],
+    content: `Consistency in domestic cricket continues to be the clearest route to higher honours. A group of batters, seamers and all-rounders has combined volume with adaptability, making their performances difficult for national selectors to overlook.`
+  },
+  {
+    _id: 'n15',
+    title: "Stadium Atmosphere: Why the Crowd Changes a Cricket Match",
+    subtitle: 'Home support can alter pace, pressure and momentum at crucial moments.',
+    category: 'Features',
+    coverImage: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=800&auto=format&fit=crop&q=80',
+    author: 'Cricbuzz Editorial Team',
+    readTime: '4 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 104),
+    tags: ['Fans', 'Stadium', 'Match Atmosphere'],
+    content: `Cricket stadiums can shift the rhythm of a match. From slowing down a walk to the crease to lifting a bowler after a difficult over, the crowd adds pressure and emotion that no scorecard can fully record.`
+  },
+  {
+    _id: 'n16',
+    title: "Bumrah Named in India's Squad for the High-Stakes Showdown",
+    subtitle: 'The pace spearhead returns to the frame as India fine-tune combinations for a demanding series.',
+    category: 'News',
+    coverImage: 'https://images.unsplash.com/photo-1624880357913-a8539238245b?w=800&auto=format&fit=crop&q=80',
+    author: 'Cricbuzz Editorial Team',
+    readTime: '3 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 2),
+    tags: ['India', 'Jasprit Bumrah', 'Team News'],
+    content: `India have received a timely boost with Jasprit Bumrah in contention for the upcoming high-profile assignment. Team management are expected to manage his workload carefully, with the fast bowler likely to play a central role in both the new-ball and death phases.`
+  },
+  {
+    _id: 'n17',
+    title: "The T20 Powerplay Reset: Three Decisions Teams Must Get Right",
+    subtitle: 'Opening intent, bowling matchups and fielding plans can decide the first six overs.',
+    category: 'Analysis',
+    coverImage: 'https://images.unsplash.com/photo-1594470117722-de4b9a02ebed?w=800&auto=format&fit=crop&q=80',
+    author: 'Maya Raman',
+    readTime: '6 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 8),
+    tags: ['T20', 'Powerplay', 'Match Tactics'],
+    content: `The modern T20 powerplay is a short, intense tactical battle. Batting sides must balance ball-one intent with the risk of losing a key opener, while bowling captains are increasingly matching left-right combinations and field placements with specialist new-ball plans.`
+  },
+  {
+    _id: 'n18',
+    title: "Shaheen Afridi's New-Ball Blueprint Keeps Pakistan in Contention",
+    subtitle: 'Swing, seam and an aggressive in-out field have made Pakistan more threatening in the opening overs.',
+    category: 'Match Report',
+    coverImage: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&auto=format&fit=crop&q=80',
+    author: 'Hamza Qureshi',
+    readTime: '4 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 18),
+    tags: ['Pakistan', 'Shaheen Afridi', 'Fast Bowling'],
+    content: `Shaheen Afridi combined traditional left-arm angle with sharper changes of pace to keep batters uncertain through the opening spell. His ability to swing the ball both ways, followed by a hard length at the stumps, remains Pakistan's clearest route to early breakthroughs.`
+  },
+  {
+    _id: 'n19',
+    title: "Inside the Nets: Gill Works on a Broader Range of Shots",
+    subtitle: "India's young batter is refining his movement against spin before a demanding away series.",
+    category: 'Exclusive',
+    coverImage: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=800&auto=format&fit=crop&q=80',
+    author: 'Kunal Shah',
+    readTime: '5 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 28),
+    tags: ['Shubman Gill', 'Training', 'Batting'],
+    content: `Shubman Gill spent an extended session in the nets refining his footwork against slower bowlers. The focus was on accessing all sides of the wicket, using the crease and finding singles in gaps before selecting the moments to accelerate.`
+  },
+  {
+    _id: 'n20',
+    title: "Australia's All-Round Depth Gives the XI a Fresh Dimension",
+    subtitle: 'Multiple seam and batting options are allowing the selectors to adapt to conditions.',
+    category: 'Preview',
+    coverImage: 'https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=800&auto=format&fit=crop&q=80',
+    author: 'Oliver Grant',
+    readTime: '4 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 36),
+    tags: ['Australia', 'All-Rounders', 'Selection'],
+    content: `Australia's growing all-rounder depth creates options without forcing specialists out of the side. The balance allows the team to strengthen the lower order, add batting depth or bring an extra seam-bowling option depending on venue and opposition.`
+  },
+  {
+    _id: 'n21',
+    title: "The Return of the Leg-Spinning Wrist Spinner",
+    subtitle: 'A new wave of attacking wrist spinners is forcing captains to rethink the middle overs.',
+    category: 'Features',
+    coverImage: 'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800&auto=format&fit=crop&q=80',
+    author: 'Dev Patel',
+    readTime: '7 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 48),
+    tags: ['Leg Spin', 'Rashid Khan', 'T20 Cricket'],
+    content: `Wrist spinners have returned to a position of influence in modern cricket. Their ability to attack the stumps, use the wrong'un and bowl at multiple stages of an innings makes them especially valuable when batters are trying to force a tempo change.`
+  },
+  {
+    _id: 'n22',
+    title: "New Zealand Announce Rotation Policy Across a Packed Season",
+    subtitle: 'The selectors will protect workload while giving emerging players meaningful opportunities.',
+    category: 'News',
+    coverImage: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800&auto=format&fit=crop&q=80',
+    author: 'Aarav Mehta',
+    readTime: '3 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 62),
+    tags: ['New Zealand', 'Squad Rotation', 'Schedule'],
+    content: `New Zealand will rotate players strategically through the coming international schedule. The policy is designed to limit workload for fast bowlers and give squad members direct experience across formats before the major events.`
+  },
+  {
+    _id: 'n23',
+    title: "The Most Complete ODI Batter: Five Traits That Separate the Elite",
+    subtitle: 'Scoring zones, adaptability and strike rotation remain the fundamentals of 50-over excellence.',
+    category: 'Analysis',
+    coverImage: 'https://images.unsplash.com/photo-1531685250784-7569952593d2?w=800&auto=format&fit=crop&q=80',
+    author: 'Sarah Collins',
+    readTime: '6 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 76),
+    tags: ['ODI Cricket', 'Batting', 'Analysis'],
+    content: `The best ODI batters combine balance across all phases rather than specializing in one stage of the innings. Elite players can absorb pressure, rotate strike, identify matchups and accelerate sharply without relying on repeated high-risk shots.`
+  },
+  {
+    _id: 'n24',
+    title: 'The Last Ten Overs: Where Great Captains Win the Quiet Battle',
+    subtitle: 'Field changes, matchups and nerve turn the closing overs into a contest of decisions.',
+    category: 'Analysis',
+    coverImage: 'https://images.unsplash.com/photo-1593766788306-28561086694e?w=800&auto=format&fit=crop&q=80',
+    author: 'Cricbuzz Editorial Team',
+    readTime: '6 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 5),
+    tags: ['Captaincy', 'Death Overs', 'Tactics'],
+    content: `The final ten overs are often described as a test of execution. They are also a test of how quickly a captain can read the game. A batter's preferred scoring arc, the wind across the ground and a bowler's best variation can all change the safest option from one delivery to the next.\n\nThe strongest plans are flexible. Captains protect the boundary without giving away easy singles, keep a second option ready when the first misses, and use short conversations between overs to reset the field. At the other end, batters are asking the same questions: which boundary is shorter, where is the pace coming from, and can the strike be turned over before the specialist bowler returns?\n\nIn those small choices, the last ten overs become a match within the match.`
+  },
+  {
+    _id: 'n25',
+    title: 'The Fifth-Day Spell: Why Test Cricket Rewards Patience',
+    subtitle: 'A wearing pitch changes the geometry of the game—and makes every over feel like a new chapter.',
+    category: 'Features',
+    coverImage: 'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800&auto=format&fit=crop&q=80',
+    author: 'Sarah Collins',
+    readTime: '7 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 9),
+    tags: ['Test Cricket', 'Bowling', 'Long Read'],
+    content: `On the fifth morning, a good-length ball can become a question with no comfortable answer. The surface may grip, the rough outside a batter's off stump grows more important, and even a defensive shot asks for complete concentration. That uncertainty is what makes a final-day spell feel different from any other passage of play.\n\nFor bowlers, patience is an active skill. They build pressure with repeated areas, make small adjustments to angle and pace, and wait for a batter to reach for a ball that was not quite there. For the batting side, survival is not simply blocking: choosing which deliveries to leave, when to rotate strike and how to keep a partner settled all matter.\n\nThe scoreboard records runs and wickets. It cannot quite capture the slow accumulation of doubt that turns a quiet session into a defining one.`
+  },
+  {
+    _id: 'n26',
+    title: 'From Club Ground to Centre Stage: The Value of the Long Route',
+    subtitle: 'Domestic cricket is where players learn to adapt when conditions, roles and expectations change.',
+    category: 'Features',
+    coverImage: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=800&auto=format&fit=crop&q=80',
+    author: 'Anika Bose',
+    readTime: '5 min read',
+    featured: false,
+    publishedAt: new Date(Date.now() - 3600000 * 14),
+    tags: ['Domestic Cricket', 'Player Development', 'Features'],
+    content: `A breakthrough rarely begins with a spotlight. It begins with long journeys, changing roles and the challenge of performing on grounds where the conditions are never quite the same twice. Domestic cricket gives players the space to meet those demands over a full season, not just in one memorable innings.\n\nA batter might learn to value a hard-earned thirty on a difficult surface. A fast bowler can discover how to create pressure when the ball is no longer new. An all-rounder has to contribute even when the match does not follow a preferred script. Those experiences build a kind of adaptability that a highlight reel cannot show.\n\nWhen a player finally steps onto the biggest stage, the journey is already part of the performance. The habits formed away from the cameras are often what make the moment look effortless.`
   }
 ];

@@ -58,7 +58,7 @@ export default function AdminDashboard({
   // New Match Form State
   const [newMatch, setNewMatch] = useState({
     title: 'India vs Pakistan, Super 4',
-    series: 'Asia Cup 2025',
+    series: `International Demo ${new Date().getFullYear()}`,
     matchFormat: 'T20',
     venue: 'Dubai International Cricket Stadium',
     date: 'Today',
@@ -387,7 +387,7 @@ export default function AdminDashboard({
 
       {/* TAB 1: LIVE MATCH SCORER */}
       {activeAdminTab === 'scorer' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="admin-scorer grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left: Scorer Control Console */}
           <div className="lg:col-span-2 space-y-5 bg-[#142833] p-5 rounded-2xl border border-[#203746]">
             {/* Select Match to Score */}

@@ -4,6 +4,7 @@ import { NEWS_COVER_FALLBACK } from '../utils/fallbacks.js';
 
 export default function NewsSection({ news = [], initialArticle = null, onClearInitialArticle }) {
   const [selectedArticle, setSelectedArticle] = useState(initialArticle);
+  const [activeCategory, setActiveCategory] = useState('All');
 
   useEffect(() => {
     if (initialArticle) {
@@ -16,8 +17,16 @@ export default function NewsSection({ news = [], initialArticle = null, onClearI
     onClearInitialArticle?.();
   };
 
-  const featured = news.find(n => n.featured) || news[0];
-  const list = news.filter(n => n._id !== featured?._id && n.id !== featured?.id);
+  const categories = ['All', ...new Set(news.map(item => item.category).filter(Boolean))];
+  const visibleNews = activeCategory === 'All'
+    ? news
+    : news.filter(item => item.category === activeCategory);
+  const featured = visibleNews.find(n => n.featured) || visibleNews[0];
+  const list = visibleNews.filter(n => n._id !== featured?._id && n.id !== featured?.id);
+  const categoryCounts = news.reduce((counts, item) => {
+    if (item.category) counts[item.category] = (counts[item.category] || 0) + 1;
+    return counts;
+  }, {});
 
   return (
     <div className="news-page py-6 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
@@ -25,18 +34,62 @@ export default function NewsSection({ news = [], initialArticle = null, onClearI
         <div>
           <h1 className="text-xl font-black text-white flex items-center space-x-2">
             <Newspaper className="w-5 h-5 text-emerald-400" />
-            <span>Cricket News, Match Reports & Exclusive Analysis</span>
+            <span>Cricket News & Stories</span>
           </h1>
           <p className="text-xs text-slate-400 mt-0.5">
-            Real-time coverage from around the global cricketing world.
+            Match reports, expert analysis and the stories behind the game.
           </p>
         </div>
+        <span className="hidden sm:inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+          {news.length} {news.length === 1 ? 'story' : 'stories'}
+        </span>
       </div>
+
+      <div className="flex items-center gap-2 overflow-x-auto pb-1" aria-label="Filter news by category">
+        {categories.map(category => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => setActiveCategory(category)}
+            aria-pressed={activeCategory === category}
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold border transition ${
+              activeCategory === category
+                ? 'bg-emerald-500/15 border-emerald-400/60 text-emerald-300'
+                : 'bg-[#142833] border-[#203746] text-slate-400 hover:border-slate-500 hover:text-white'
+            }`}
+          >
+            <span>{category}</span>
+            <span className="ml-1.5 opacity-70">
+              {category === 'All' ? news.length : categoryCounts[category]}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {visibleNews.length > 0 && (
+        <div className="flex items-center justify-between border-b border-[#203746] pb-2">
+          <h2 className="text-sm font-black uppercase tracking-wider text-slate-700">
+            {activeCategory === 'All' ? 'All stories' : `${activeCategory} stories`}
+          </h2>
+          <span className="text-xs font-semibold text-slate-500">
+            Showing {visibleNews.length} {visibleNews.length === 1 ? 'story' : 'stories'}
+          </span>
+        </div>
+      )}
 
       {/* Featured Hero Story */}
       {featured && (
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => setSelectedArticle(featured)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              setSelectedArticle(featured);
+            }
+          }}
+          aria-label={`Read featured story: ${featured.title}`}
           className="news-featured-card cursor-pointer group relative rounded-2xl overflow-hidden bg-[#142833] border border-[#203746] hover:border-emerald-500/50 shadow-xl transition grid grid-cols-1 md:grid-cols-2"
         >
           <div className="h-64 md:h-full relative overflow-hidden">
@@ -91,7 +144,16 @@ export default function NewsSection({ news = [], initialArticle = null, onClearI
         {list.map(item => (
           <div
             key={item._id || item.id}
+            role="button"
+            tabIndex={0}
             onClick={() => setSelectedArticle(item)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setSelectedArticle(item);
+              }
+            }}
+            aria-label={`Read story: ${item.title}`}
             className="news-story-card cursor-pointer group bg-[#142833] hover:bg-[#172e3c] border border-[#203746] hover:border-emerald-500/40 rounded-2xl overflow-hidden shadow transition flex flex-col justify-between"
           >
             <div className="relative h-44 overflow-hidden">
@@ -130,9 +192,17 @@ export default function NewsSection({ news = [], initialArticle = null, onClearI
         ))}
       </div>
 
+      {visibleNews.length === 0 && (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+          <Newspaper className="mx-auto mb-3 h-8 w-8 text-emerald-600" />
+          <h2 className="text-lg font-bold text-slate-800">No stories in this category yet</h2>
+          <p className="mt-1 text-sm text-slate-500">Choose All to browse every cricket story.</p>
+        </div>
+      )}
+
       {/* Article Reader Modal */}
       {selectedArticle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="news-article-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="bg-[#11222c] border border-[#223947] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl relative">
             <button
               onClick={closeArticle}

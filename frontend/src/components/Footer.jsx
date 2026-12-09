@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ExternalLink, X, Tv, Crown } from 'lucide-react';
 
-export default function Footer({ onOpenAdmin, onSelectTournament }) {
+export default function Footer({ onOpenAdmin, onSelectTournament, onNavigateTab }) {
   const [infoModal, setInfoModal] = useState(null);
+  const currentYear = new Date().getFullYear();
 
   const mobileAppLinks = [
     {
@@ -45,7 +46,7 @@ export default function Footer({ onOpenAdmin, onSelectTournament }) {
   ];
 
   const tournaments = [
-    { id: 'champions-trophy', label: 'ICC Champions Trophy 2025' },
+    { id: 'champions-trophy', label: `International Cricket Demo ${currentYear}` },
     { id: 'ipl', label: 'Indian Premier League (IPL)' },
     { id: 'wtc', label: 'World Test Championship (WTC)' },
     { id: 'ashes', label: 'The Ashes Series' },
@@ -55,14 +56,14 @@ export default function Footer({ onOpenAdmin, onSelectTournament }) {
     <>
       <footer className="bg-[#0b1820] border-t border-[#1b2f3c] text-xs text-slate-400 mt-12 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-8 mb-8">
             <div>
               <div className="flex items-center space-x-2 mb-3">
                 <div className="w-7 h-7 rounded bg-[#009270] flex items-center justify-center font-black text-sm text-white">
                   cb
                 </div>
                 <span className="text-lg font-black text-white">
-                  cric<span className="text-[#009270]">buzz</span>
+                  cric<span className="text-[#60a5fa]">buzz</span>
                 </span>
               </div>
               <p className="text-slate-400 text-xs leading-relaxed">
@@ -95,6 +96,38 @@ export default function Footer({ onOpenAdmin, onSelectTournament }) {
                     >
                       {item.label}
                     </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-3">Explore Cricket</h4>
+              <ul className="space-y-2">
+                {[
+                  ['matches', 'Live scores'],
+                  ['fixtures', 'Match fixtures'],
+                  ['schedule', 'Match schedule'],
+                  ['series', 'Series & tournaments'],
+                  ['news', 'Latest news'],
+                  ['rankings', 'ICC rankings'],
+                  ['players', 'Players & stats'],
+                ].map(([tab, label]) => (
+                  <li key={tab}>
+                    <a
+                      href={`/${tab}`}
+                      onClick={(event) => {
+                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                        if (onNavigateTab) {
+                          event.preventDefault();
+                          onNavigateTab(tab);
+                        }
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="hover:text-emerald-400 transition text-left"
+                    >
+                      {label}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -142,7 +175,7 @@ export default function Footer({ onOpenAdmin, onSelectTournament }) {
           </div>
 
           <div className="pt-6 border-t border-[#162732] flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-2">
-            <span>© 2025-2026 Cricbuzz Clone. Built with React, Tailwind CSS, Express & MongoDB.</span>
+            <span>© {currentYear} Cricbuzz Clone. Built with React, Tailwind CSS, Express & MongoDB.</span>
             <span className="flex items-center space-x-1">
               <span>Powered by</span>
               <span className="text-emerald-400 font-bold">Node.js Live Engine</span>
@@ -152,7 +185,7 @@ export default function Footer({ onOpenAdmin, onSelectTournament }) {
       </footer>
 
       {infoModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="footer-info-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="bg-[#11222c] border border-[#223947] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
             <button
               type="button"

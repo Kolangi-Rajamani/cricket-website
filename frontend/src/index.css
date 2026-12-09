@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  body {
+  body.antialiased {
     @apply bg-[#0e1e25] text-slate-100 font-sans;
   }
 }
@@ -46,6 +46,26 @@
     background:
       radial-gradient(ellipse at 50% 0, rgba(0, 190, 139, 0.3), transparent 62%),
       linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent 48%);
+  }
+
+  .app-tab--schedule {
+    --tab-accent: #38bdf8;
+  }
+
+  .app-tab--schedule::before {
+    background:
+      radial-gradient(ellipse at 12% 0, rgba(14, 165, 233, 0.26), transparent 58%),
+      linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent 54%);
+  }
+
+  .app-tab--series {
+    --tab-accent: #fbbf24;
+  }
+
+  .app-tab--series::before {
+    background:
+      radial-gradient(ellipse at 86% 0, rgba(245, 158, 11, 0.24), transparent 58%),
+      linear-gradient(135deg, rgba(180, 83, 9, 0.08), transparent 54%);
   }
 
   .app-tab--news {
@@ -133,10 +153,82 @@
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28), 0 0 42px rgba(16, 185, 129, 0.08);
   }
 
+  .cricket-hub-hero {
+    box-shadow: 0 24px 64px rgba(2, 12, 17, 0.32);
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-hero {
+    border-color: rgba(56, 189, 248, 0.34);
+    box-shadow: 0 24px 64px rgba(2, 12, 17, 0.32), 0 0 44px rgba(14, 165, 233, 0.08);
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2) {
+    background-image: linear-gradient(90deg, rgba(5, 20, 35, 0.97), rgba(7, 28, 46, 0.86) 55%, rgba(12, 44, 63, 0.32));
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-hero > .relative > span {
+    border-color: rgba(125, 211, 252, 0.35);
+    background-color: rgba(7, 41, 66, 0.72);
+    color: #bae6fd;
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-stat {
+    border-color: rgba(125, 211, 252, 0.2);
+  }
+
+  .cricket-match-card {
+    border-color: rgba(56, 189, 248, 0.18);
+    background: linear-gradient(140deg, rgba(16, 42, 59, 0.98), rgba(15, 32, 43, 0.98));
+    box-shadow: 0 12px 30px rgba(2, 12, 17, 0.2);
+  }
+
+  .cricket-match-card:hover {
+    border-color: rgba(56, 189, 248, 0.62);
+    box-shadow: 0 16px 36px rgba(14, 116, 144, 0.14);
+  }
+
+  .cricket-hub-page--series .cricket-hub-hero {
+    border-color: rgba(251, 191, 36, 0.34);
+    box-shadow: 0 24px 64px rgba(2, 12, 17, 0.32), 0 0 44px rgba(245, 158, 11, 0.08);
+  }
+
+  .cricket-hub-page--series .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2) {
+    background-image: linear-gradient(90deg, rgba(35, 22, 7, 0.97), rgba(51, 32, 9, 0.86) 55%, rgba(74, 47, 13, 0.32));
+  }
+
+  .cricket-hub-page--series .cricket-hub-hero > .relative > span {
+    border-color: rgba(252, 211, 77, 0.35);
+    background-color: rgba(69, 39, 8, 0.72);
+    color: #fde68a;
+  }
+
+  .cricket-hub-page--series .cricket-hub-stat {
+    border-color: rgba(252, 211, 77, 0.2);
+  }
+
+  .cricket-series-card {
+    background: linear-gradient(145deg, rgba(54, 39, 20, 0.72), rgba(20, 40, 51, 0.98) 62%);
+    border-color: rgba(251, 191, 36, 0.2);
+    box-shadow: 0 16px 38px rgba(2, 12, 17, 0.24);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .cricket-series-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow: 0 20px 42px rgba(120, 75, 12, 0.14);
+  }
+
   .news-page-heading {
     border-left: 3px solid #fbbf24;
     padding-left: 1rem;
     min-height: 3.25rem;
+  }
+
+  .news-page > div[aria-label="Filter news by category"] button[aria-pressed="true"] {
+    border-color: rgba(251, 191, 36, 0.65);
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #fcd34d;
   }
 
   .news-featured-card {
@@ -176,6 +268,10 @@
     background-color: rgba(139, 92, 246, 0.1);
   }
 
+  .rankings-page-heading [aria-pressed="true"] {
+    background-color: #7c3aed;
+  }
+
   .rankings-page-heading {
     position: relative;
     overflow: hidden;
@@ -205,6 +301,12 @@
     border: 1px solid rgba(103, 232, 249, 0.16);
     border-radius: 1rem;
     background: linear-gradient(135deg, rgba(13, 39, 49, 0.92), rgba(15, 31, 40, 0.72));
+  }
+
+  .players-filter-panel [aria-pressed="true"] {
+    border-color: rgba(103, 232, 249, 0.65);
+    background-color: rgba(8, 145, 178, 0.3);
+    color: #cffafe;
   }
 
   .players-squad-heading {
@@ -237,6 +339,14 @@
     box-shadow: 0 18px 46px rgba(3, 10, 22, 0.28);
   }
 
+  .admin-login-panel {
+    border-color: rgba(251, 113, 133, 0.26);
+    background:
+      radial-gradient(ellipse at 100% 0, rgba(244, 63, 94, 0.12), transparent 45%),
+      linear-gradient(145deg, rgba(58, 31, 41, 0.82), rgba(18, 34, 43, 0.98) 72%);
+    box-shadow: 0 24px 60px rgba(3, 10, 22, 0.36);
+  }
+
   .admin-page input:focus-visible,
   .admin-page select:focus-visible,
   .admin-page textarea:focus-visible,
@@ -260,6 +370,518 @@
     .app-tab {
       animation: none;
     }
+  }
+
+  /* Shared editorial system: cricket blue, warm neutrals, and clear score typography. */
+  :root {
+    color-scheme: light;
+    --surface-page: #f3f6f4;
+    --surface-card: #ffffff;
+    --surface-subtle: #f6f9f7;
+    --ink-primary: #172923;
+    --ink-secondary: #53645d;
+    --ink-muted: #74837c;
+    --line-subtle: #dfe7e2;
+    --brand-primary: #2563eb;
+    --brand-deep: #1d4ed8;
+    --brand-soft: #eaf1ff;
+    --brand-highlight: #93c5fd;
+  }
+
+  body {
+    background: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-feature-settings: 'ss01' on;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .app-navbar span.text-2xl {
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: #b7ead5;
+    color: #12392d;
+  }
+
+  #root > .min-h-screen:not(.welcome-page) {
+    background: var(--surface-page);
+    color: var(--ink-primary);
+  }
+
+  .app-tab {
+    color: var(--ink-primary);
+    background: linear-gradient(180deg, #f8faf9, var(--surface-page) 34rem);
+  }
+
+  .app-tab::before {
+    opacity: 0.08;
+  }
+
+  .app-tab--schedule,
+  .app-tab--series,
+  .app-tab--news,
+  .app-tab--rankings,
+  .app-tab--players,
+  .app-tab--admin,
+  .app-tab--matches {
+    --tab-accent: var(--brand-primary);
+  }
+
+  .app-navbar {
+    color: var(--ink-primary);
+    background: rgba(255, 255, 255, 0.97);
+    border-color: var(--line-subtle);
+    box-shadow: 0 2px 8px rgba(24, 53, 41, 0.08);
+  }
+
+  .app-navbar-content {
+    background: var(--surface-card);
+  }
+
+  .app-navbar .app-primary-nav-link,
+  .app-navbar .text-slate-300,
+  .app-navbar .text-slate-400 {
+    color: var(--ink-secondary);
+  }
+
+  .app-navbar .app-primary-nav-link[aria-current="page"] {
+    color: var(--brand-deep);
+    background: var(--brand-soft);
+    border-color: var(--brand-primary);
+  }
+
+  .app-navbar .app-primary-nav-link:not([aria-current="page"]):hover {
+    color: var(--ink-primary);
+    background: var(--surface-subtle);
+  }
+
+  .app-navbar span.text-2xl {
+    color: var(--ink-primary);
+    font-weight: 800;
+  }
+
+  .app-navbar [class~="text-[#60a5fa]"] {
+    color: var(--brand-primary);
+  }
+
+  .app-navbar .lg\:hidden {
+    border-color: var(--line-subtle);
+  }
+
+  .app-navbar .lg\:hidden a:not([aria-current="page"]) {
+    color: var(--ink-secondary);
+    background: var(--surface-subtle);
+  }
+
+  .app-quick-nav {
+    background: linear-gradient(90deg, #f8fbf9, #fff 50%, #f8fbf9);
+    border-color: #edf1ef;
+  }
+
+  .app-quick-nav-link {
+    color: var(--ink-secondary);
+    background: #f0f5f2;
+  }
+
+  .app-quick-nav-link:hover,
+  .app-quick-nav-link[aria-pressed="true"] {
+    color: var(--brand-deep);
+    background: var(--brand-soft);
+  }
+
+  .app-quick-nav-count {
+    color: var(--brand-deep);
+    background: rgba(0, 130, 99, 0.11);
+  }
+
+  .match-ticker {
+    color: var(--ink-primary);
+    background: #e9efec;
+    border-color: #d8e3dd;
+    box-shadow: none;
+  }
+
+  .match-ticker-card,
+  .matches-page .match-featured-card,
+  .cricket-hub-page .cricket-match-card,
+  .cricket-hub-page .cricket-series-card,
+  .news-page .news-featured-card,
+  .news-page .news-story-card,
+  .rankings-team-table,
+  .rankings-player-panel,
+  .players-page .player-profile-card,
+  .players-filter-panel,
+  .admin-login-panel {
+    color: var(--ink-primary);
+    background: var(--surface-card);
+    border-color: var(--line-subtle);
+    box-shadow: 0 4px 14px rgba(25, 55, 42, 0.06);
+  }
+
+  .match-ticker-card:hover,
+  .match-ticker-card.is-selected,
+  .matches-page .match-featured-card:hover,
+  .cricket-hub-page .cricket-match-card:hover,
+  .cricket-hub-page .cricket-series-card:hover,
+  .news-page .news-story-card:hover,
+  .players-page .player-profile-card:hover {
+    background: #f8fbf9;
+    border-color: #8dcab1;
+    box-shadow: 0 9px 22px rgba(20, 98, 70, 0.1);
+  }
+
+  .match-ticker-card .text-slate-100,
+  .match-ticker-card .text-slate-200,
+  .match-ticker-card .text-slate-300,
+  .matches-page .match-featured-card .text-white,
+  .matches-page .match-featured-card h3,
+  .matches-page .match-featured-card h4,
+  .cricket-hub-page .cricket-match-card .text-white,
+  .cricket-hub-page .cricket-series-card .text-white,
+  .news-page .news-featured-card h2,
+  .news-page .news-story-card h3,
+  .players-page .player-profile-card h3 {
+    color: var(--ink-primary);
+  }
+
+  .match-ticker-card .text-slate-400,
+  .matches-page .text-slate-200,
+  .matches-page .text-slate-300,
+  .matches-page .text-slate-400,
+  .cricket-hub-page p.text-slate-300,
+  .cricket-hub-page p.text-slate-400,
+  .news-page .text-slate-300,
+  .news-page .text-slate-400,
+  .rankings-page .text-slate-300,
+  .rankings-page .text-slate-400,
+  .players-page .text-slate-300,
+  .players-page .text-slate-400,
+  .admin-page .text-slate-300,
+  .admin-page .text-slate-400 {
+    color: var(--ink-muted);
+  }
+
+  .app-tab .text-emerald-300,
+  .app-tab .text-emerald-400,
+  .app-tab .text-emerald-500,
+  .app-tab .hover\:text-emerald-300:hover,
+  .app-tab .hover\:text-emerald-400:hover,
+  .matches-page .text-emerald-300,
+  .matches-page .text-emerald-400,
+  .cricket-hub-page .text-emerald-300,
+  .cricket-hub-page .text-emerald-400,
+  .news-page .text-emerald-300,
+  .news-page .text-emerald-400,
+  .players-page .text-emerald-300,
+  .players-page .text-emerald-400 {
+    color: var(--brand-primary);
+  }
+
+  .news-page-heading,
+  .rankings-page-heading,
+  .players-page-heading,
+  .admin-page-heading {
+    min-height: 4rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line-subtle);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: 0.75rem;
+    background: var(--surface-card);
+    box-shadow: 0 4px 14px rgba(25, 55, 42, 0.05);
+  }
+
+  .news-page-heading h1,
+  .rankings-page-heading h1,
+  .players-page-heading h1,
+  .admin-page-heading h1,
+  .news-page-heading h2,
+  .rankings-page-heading h2,
+  .players-page-heading h2,
+  .admin-page-heading h2,
+  .news-page-heading p,
+  .rankings-page-heading p,
+  .players-page-heading p,
+  .admin-page-heading p {
+    color: var(--ink-primary);
+  }
+
+  .news-page-heading [class*="text-"],
+  .rankings-page-heading [class*="text-"],
+  .players-page-heading [class*="text-"],
+  .admin-page-heading [class*="text-"] {
+    color: var(--brand-primary);
+  }
+
+  .news-page > div[aria-label="Filter news by category"] button:not([aria-pressed="true"]),
+  .players-page .players-filter-panel button:not([aria-pressed="true"]) {
+    color: var(--ink-secondary);
+    background: var(--surface-subtle);
+    border-color: var(--line-subtle);
+  }
+
+  .news-page > div[aria-label="Filter news by category"] button[aria-pressed="true"],
+  .players-page .players-filter-panel button[aria-pressed="true"] {
+    color: #fff;
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+  }
+
+  .news-page .news-featured-card p,
+  .news-page .news-story-card p {
+    color: var(--ink-secondary);
+  }
+
+  .rankings-page-heading {
+    border-left: 4px solid var(--brand-primary);
+    background: linear-gradient(115deg, #075943, #008263 68%, #169b75);
+    box-shadow: 0 12px 28px rgba(0, 94, 70, 0.16);
+  }
+
+  .rankings-page-heading h1,
+  .rankings-page-heading p,
+  .rankings-page-heading a {
+    color: #fff;
+  }
+
+  .rankings-page-heading p {
+    color: #d9eee5;
+  }
+
+  .rankings-page-heading [aria-pressed="true"] {
+    color: #075943;
+    background: #d9f3e7;
+    box-shadow: none;
+  }
+
+  .rankings-summary-card,
+  .rankings-about,
+  .rankings-team-table > div:first-child,
+  .rankings-player-panel > div:first-child {
+    background: var(--surface-subtle);
+    border-color: var(--line-subtle);
+  }
+
+  .rankings-about h3,
+  .rankings-team-table > div:first-child h3,
+  .rankings-player-panel > div:first-child h3 {
+    color: var(--ink-primary);
+  }
+
+  .rankings-about p,
+  .rankings-page table tbody {
+    color: var(--ink-secondary);
+  }
+
+  .rankings-page table thead {
+    color: var(--ink-muted);
+    background: #eef4f0;
+  }
+
+  .rankings-page table tbody tr:hover {
+    background: #f1f8f4;
+    box-shadow: inset 3px 0 0 var(--brand-primary);
+  }
+
+  .rankings-summary-card .text-emerald-400,
+  .rankings-page table .text-emerald-400 {
+    color: var(--brand-primary);
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-hero,
+  .cricket-hub-page--series .cricket-hub-hero {
+    border-color: rgba(145, 226, 194, 0.36);
+    background: linear-gradient(120deg, #073d30, #08795e 62%, #0c8b6a);
+    box-shadow: 0 16px 38px rgba(10, 78, 58, 0.16);
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2),
+  .cricket-hub-page--series .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2) {
+    background-image: linear-gradient(90deg, rgba(5, 37, 28, 0.95), rgba(7, 75, 55, 0.76) 58%, rgba(12, 82, 61, 0.24));
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-hero h1,
+  .cricket-hub-page--series .cricket-hub-hero h1 {
+    color: #fff;
+  }
+
+  .cricket-hub-page--schedule .cricket-hub-hero p,
+  .cricket-hub-page--series .cricket-hub-hero p {
+    color: #e0f2e9;
+  }
+
+  .cricket-hub-page--schedule .cricket-match-card,
+  .cricket-hub-page--series .cricket-series-card {
+    border: 1px solid var(--line-subtle);
+    border-left: 3px solid var(--brand-primary);
+    border-top: 1px solid var(--line-subtle);
+    background: var(--surface-card);
+    box-shadow: 0 4px 14px rgba(25, 55, 42, 0.06);
+  }
+
+  .cricket-hub-page--schedule .cricket-match-card:hover,
+  .cricket-hub-page--series .cricket-series-card:hover {
+    border-color: #8dcab1;
+    border-left-color: var(--brand-primary);
+    background: #f8fbf9;
+  }
+
+  .cricket-hub-page--schedule .cricket-match-card .text-white,
+  .cricket-hub-page--series .cricket-series-card .text-white {
+    color: var(--ink-primary);
+  }
+
+  .cricket-hub-page--schedule .cricket-match-card .text-sky-300,
+  .cricket-hub-page--schedule .cricket-match-card .text-sky-200,
+  .cricket-hub-page--schedule .cricket-match-card .text-emerald-300,
+  .cricket-hub-page--schedule .cricket-match-card .text-emerald-400,
+  .cricket-hub-page--series .cricket-series-card .text-amber-200,
+  .cricket-hub-page--series .cricket-series-card .text-emerald-300 {
+    color: var(--brand-primary);
+  }
+
+  .players-page-heading {
+    border-left-color: var(--brand-primary);
+    background: var(--surface-card);
+  }
+
+  .players-page .players-squad-heading {
+    border-color: var(--line-subtle);
+    background: var(--brand-soft);
+    box-shadow: inset 3px 0 0 var(--brand-primary);
+  }
+
+  .players-page .player-profile-card {
+    background: var(--surface-card);
+  }
+
+  .admin-login-panel {
+    background: var(--surface-card);
+    border-color: var(--line-subtle);
+  }
+
+  .admin-page input,
+  .admin-page select,
+  .admin-page textarea,
+  .admin-login-panel input {
+    color: var(--ink-primary);
+    background: #fff;
+    border-color: #cbd8d1;
+  }
+
+  .admin-page input::placeholder,
+  .admin-page textarea::placeholder,
+  .admin-login-panel input::placeholder {
+    color: #839189;
+  }
+
+  .match-center-modal > div,
+  .player-profile-modal > div,
+  .news-article-modal > div,
+  .footer-info-modal > div {
+    color: var(--ink-primary);
+    background: var(--surface-card);
+    border-color: var(--line-subtle);
+  }
+
+  footer:not(.welcome-page footer) {
+    color: var(--ink-muted);
+    background: #fff;
+    border-color: var(--line-subtle);
+  }
+
+  footer:not(.welcome-page footer) h4,
+  footer:not(.welcome-page footer) .text-white {
+    color: var(--ink-primary);
+  }
+
+  .welcome-page h1 span,
+  .welcome-page [class~="text-[#60a5fa]"] {
+    color: var(--brand-highlight);
+  }
+
+  .welcome-banner--schedule,
+  .welcome-banner--rankings {
+    background: #075943;
+  }
+
+  .welcome-banner--schedule::before,
+  .welcome-banner--rankings::before {
+    background:
+      radial-gradient(ellipse at 90% 15%, rgba(145, 226, 194, 0.25), transparent 42%),
+      linear-gradient(115deg, rgba(5, 49, 37, 0.98), rgba(7, 117, 86, 0.9));
+  }
+
+  .welcome-banner .text-sky-200,
+  .welcome-banner .text-amber-200,
+  .welcome-feature-card .text-emerald-300,
+  .welcome-feature-card .text-emerald-400 {
+    color: var(--brand-highlight);
+  }
+
+  @media (max-width: 640px) {
+    .news-page-heading,
+    .rankings-page-heading,
+    .players-page-heading,
+    .admin-page-heading {
+      padding: 0.9rem 1rem;
+    }
+  }
+
+  /* Keep cricket-green accents consistent across shared components. */
+  .text-emerald-100 {
+    color: #d1fae5 !important;
+  }
+
+  .text-emerald-200 {
+    color: #a7f3d0 !important;
+  }
+
+  .text-emerald-300 {
+    color: #6ee7b7 !important;
+  }
+
+  .text-emerald-400 {
+    color: #34d399 !important;
+  }
+
+  .text-emerald-500 {
+    color: #10b981 !important;
+  }
+
+  .text-emerald-600 {
+    color: #059669 !important;
+  }
+
+  .text-emerald-100\/70 {
+    color: rgba(167, 243, 208, 0.7) !important;
+  }
+
+  .hover\:text-emerald-300:hover,
+  .group-hover\:text-emerald-300,
+  .hover\:text-emerald-400:hover,
+  .group-hover\:text-emerald-400,
+  .hover\:text-emerald-500:hover {
+    color: #34d399 !important;
+  }
+
+  .matches-page .text-emerald-400,
+  .matches-page .text-emerald-300,
+  .admin-scorer .text-emerald-300,
+  .admin-scorer .text-emerald-400,
+  .rankings-summary-card .text-emerald-400,
+  .rankings-page table .text-emerald-400,
+  .cricket-hub-page--schedule .cricket-match-card .text-emerald-300,
+  .cricket-hub-page--schedule .cricket-match-card .text-emerald-400,
+  .cricket-hub-page--series .cricket-series-card .text-emerald-300 {
+    color: #008263 !important;
   }
 
 /* Custom scrollbars */
@@ -307,4 +929,1700 @@
 
 .score-flash {
   animation: flashGreen 1s ease-out;
+}
+
+/* Cricbuzz-inspired light editorial layout for the site pages. */
+body {
+  background: #f1f3f3;
+  color: #263238;
+}
+
+#root > .min-h-screen:not(.welcome-page) {
+  background: #f1f3f3;
+  color: #263238;
+}
+
+.app-navbar {
+  background: #fff;
+  border-color: #d9e0de;
+  box-shadow: 0 2px 6px rgba(30, 48, 43, 0.08);
+  color: #263238;
+}
+
+.app-navbar > div:first-child {
+  background: linear-gradient(90deg, #007b60, #009270 52%, #00a27b);
+}
+
+.app-navbar-content {
+  background: #fff;
+}
+
+.app-navbar nav button {
+  color: #52615e;
+}
+
+.app-navbar .app-primary-nav-link {
+  color: #52615e;
+}
+
+.app-navbar .app-primary-nav-link[aria-current="page"] {
+  background: #e8f4f0;
+  color: #007b60;
+  border-color: #009270;
+}
+
+.app-navbar .app-primary-nav-link:not([aria-current="page"]):hover {
+  background: #f1f6f4;
+  color: #1d3830;
+}
+
+.app-navbar nav button[class*="bg-[#1b2f3c]"] {
+  background: #e8f4f0;
+  color: #007b60;
+  border-color: #009270;
+}
+
+.app-navbar nav button[class*="bg-amber-500"] {
+  color: #694500;
+}
+
+.app-navbar span.text-2xl {
+  color: #20302d;
+}
+
+.app-navbar .text-slate-400,
+.app-navbar .text-slate-300 {
+  color: #66736f;
+}
+
+.app-navbar .lg\:hidden {
+  border-color: #e2e8e6;
+}
+
+.app-navbar .lg\:hidden button[class*="bg-[#152530]"] {
+  background: #f1f5f4;
+  color: #52615e;
+}
+
+.app-navbar .lg\:hidden button[class*="bg-[#009270]"] {
+  background: #009270;
+  color: #fff;
+}
+
+.app-quick-nav {
+  background: linear-gradient(90deg, #f8fbf9, #fff 50%, #f8fbf9);
+  border-color: #edf1ef;
+}
+
+.app-quick-nav-link {
+  background: #f1f5f3;
+  color: #52615d;
+}
+
+.app-quick-nav-link:hover {
+  background: #e6f2ed;
+  color: #007b60;
+}
+
+.app-quick-nav-link[aria-pressed="true"] {
+  background: #e0f2eb;
+  color: #007b60;
+  box-shadow: inset 0 0 0 1px rgba(0, 146, 112, 0.22);
+}
+
+.app-quick-nav-count {
+  background: rgba(0, 146, 112, 0.1);
+  color: #007b60;
+}
+
+.app-quick-nav-link[aria-pressed="true"] .app-quick-nav-count {
+  background: rgba(0, 146, 112, 0.16);
+}
+
+.app-tab {
+  color: #34413e;
+  background: linear-gradient(180deg, #f8f9f9, #f1f3f3 30rem);
+}
+
+.app-tab::before {
+  opacity: 0.12;
+}
+
+.match-ticker {
+  background: #e8eeec;
+  border-color: #d6dfdc;
+  box-shadow: none;
+}
+
+.match-ticker-card {
+  background: #fff;
+  border-color: #d9e2df;
+  box-shadow: 0 2px 8px rgba(34, 57, 49, 0.06);
+}
+
+.match-ticker-card:hover,
+.match-ticker-card.is-selected {
+  background: #f3fbf8;
+  border-color: #009270;
+  box-shadow: 0 4px 14px rgba(0, 146, 112, 0.12);
+}
+
+.match-ticker-card .text-slate-100,
+.match-ticker-card .text-slate-300 {
+  color: #263631;
+}
+
+.match-ticker-card .text-slate-400 {
+  color: #71807b;
+}
+
+.match-ticker-card [class*="border-[#203746]"] {
+  border-color: #e7ecea;
+}
+
+.match-ticker button[class*="bg-[#182c38]"] {
+  background: #fff;
+  border: 1px solid #d8e1de;
+  color: #52615d;
+}
+
+.match-ticker-card span[class*="bg-slate-800"] {
+  background: #edf2f0;
+  color: #52615d;
+}
+
+.match-ticker .text-slate-300 {
+  color: #46534f;
+}
+
+.match-ticker .text-slate-400 {
+  color: #71807b;
+}
+
+.match-ticker > div > div:first-child > div:first-child {
+  color: #46534f;
+}
+
+.matches-page {
+  color: #34413e;
+}
+
+.matches-page .match-featured-card {
+  background: #fff;
+  border-color: #d7e1dd;
+  box-shadow: 0 4px 16px rgba(34, 57, 49, 0.08);
+}
+
+.home-news-spotlight {
+  box-shadow: 0 18px 44px rgba(34, 57, 49, 0.14);
+}
+
+.home-news-spotlight:hover {
+  border-color: rgba(0, 146, 112, 0.45);
+  box-shadow: 0 22px 50px rgba(34, 57, 49, 0.2);
+}
+
+.matches-page .match-featured-card [class*="border-[#223947]"],
+.matches-page .match-featured-card [class*="border-[#203746]"] {
+  border-color: #e2e9e6;
+}
+
+.matches-page .match-featured-card [class*="bg-[#0e1d25]"],
+.matches-page .match-featured-card [class*="bg-emerald-950"] {
+  background: #f2f7f5;
+  border-color: #dfe8e4;
+}
+
+.matches-page [class*="bg-[#142833]"],
+.matches-page [class*="bg-[#152732]"],
+.matches-page [class*="bg-[#0e1d25]"] {
+  background: #f3f6f5;
+}
+
+.matches-page [class*="border-[#203746]"],
+.matches-page [class*="border-[#1e3442]"] {
+  border-color: #e2e9e6;
+}
+
+.matches-page .match-featured-card .text-white,
+.matches-page h3,
+.matches-page h4 {
+  color: #263631;
+}
+
+.matches-page .text-slate-200,
+.matches-page .text-slate-300 {
+  color: #52615d;
+}
+
+.matches-page .text-slate-400 {
+  color: #75827e;
+}
+
+.matches-page .text-emerald-400,
+.matches-page .text-emerald-300 {
+  color: #008263;
+}
+
+.cricket-hub-page {
+  color: #34413e;
+}
+
+.cricket-hub-page h2,
+.cricket-hub-page h3 {
+  color: #263631;
+}
+
+.cricket-hub-page p.text-slate-400,
+.cricket-hub-page p.text-slate-300 {
+  color: #71807b;
+}
+
+.cricket-hub-page .cricket-match-card,
+.cricket-hub-page .cricket-series-card {
+  background: #fff;
+  border-color: #d9e2df;
+  box-shadow: 0 3px 12px rgba(34, 57, 49, 0.06);
+}
+
+.cricket-hub-page .cricket-match-card:hover,
+.cricket-hub-page .cricket-series-card:hover {
+  background: #f7fbf9;
+  border-color: #009270;
+  box-shadow: 0 5px 16px rgba(0, 146, 112, 0.1);
+}
+
+.cricket-hub-page .cricket-match-card .text-white,
+.cricket-hub-page .cricket-series-card .text-white {
+  color: #263631;
+}
+
+.cricket-hub-page .cricket-match-card .text-slate-400,
+.cricket-hub-page .cricket-series-card .text-slate-400 {
+  color: #71807b;
+}
+
+.cricket-hub-page .cricket-hub-list > p {
+  border-color: #d9e2df;
+  background: #fff;
+  color: #52615d;
+}
+
+.news-page,
+.rankings-page,
+.players-page,
+.admin-page {
+  color: #34413e;
+}
+
+.news-page h1,
+.news-page h2,
+.news-page h3,
+.rankings-page h1,
+.rankings-page h3,
+.players-page h1,
+.players-page h2,
+.players-page h3,
+.admin-page h1,
+.admin-page h2,
+.admin-page h3 {
+  color: #263631;
+}
+
+.news-page .text-slate-300,
+.news-page .text-slate-400,
+.rankings-page .text-slate-300,
+.rankings-page .text-slate-400,
+.players-page .text-slate-300,
+.players-page .text-slate-400,
+.admin-page .text-slate-300,
+.admin-page .text-slate-400 {
+  color: #71807b;
+}
+
+.news-page-heading,
+.rankings-page-heading,
+.players-page-heading,
+.admin-page-heading {
+  background: #fff;
+  border-color: #dce4e1;
+  box-shadow: 0 3px 12px rgba(34, 57, 49, 0.06);
+}
+
+.news-page .news-featured-card,
+.news-page .news-story-card,
+.rankings-team-table,
+.rankings-player-panel,
+.players-filter-panel,
+.players-page .player-profile-card {
+  background: #fff;
+  border-color: #dce4e1;
+  box-shadow: 0 3px 12px rgba(34, 57, 49, 0.06);
+}
+
+.news-page .news-featured-card h2,
+.news-page .news-story-card h3,
+.players-page .player-profile-card h3 {
+  color: #263631;
+}
+
+.news-page .news-featured-card p,
+.news-page .news-story-card p {
+  color: #52615d;
+}
+
+.news-page [class*="border-[#1e3442]"],
+.rankings-page [class*="border-[#203746]"],
+.players-page [class*="border-[#1e3442]"],
+.admin-page [class*="border-[#203746]"] {
+  border-color: #e2e9e6;
+}
+
+.news-page > div[aria-label="Filter news by category"] button:not([aria-pressed="true"]),
+.players-filter-panel button:not([aria-pressed="true"]) {
+  background: #f3f6f5;
+  border-color: #dce4e1;
+  color: #52615d;
+}
+
+.rankings-page table thead {
+  background: #f2f6f4;
+  color: #63716c;
+}
+
+.rankings-page table tbody {
+  color: #46534f;
+}
+
+.rankings-page table tbody tr:hover {
+  background: #f1f8f5;
+}
+
+.rankings-page table .text-white,
+.rankings-page table .text-slate-200 {
+  color: #263631;
+}
+
+.players-page .players-filter-panel {
+  background: #fff;
+}
+
+.players-page .players-squad-heading {
+  background: #e9f4f0;
+  border-color: #d4e5de;
+}
+
+.players-page .player-profile-card [class*="bg-[#0e1d25]"],
+.players-page .player-profile-card [class*="bg-[#142833]"] {
+  background: #f3f6f5;
+}
+
+.admin-page input,
+.admin-page select,
+.admin-page textarea,
+.admin-login-panel input {
+  background: #fff;
+  border-color: #cfdad6;
+  color: #263631;
+}
+
+.admin-page [class*="bg-[#142833]"],
+.admin-page [class*="bg-[#0e1d25]"],
+.admin-page [class*="bg-[#12222b]"] {
+  background: #fff;
+}
+
+.admin-page [class*="border-[#203746]"],
+.admin-page [class*="border-[#223947]"] {
+  border-color: #dce4e1;
+}
+
+.admin-page label,
+.admin-page .text-white,
+.admin-login-panel h1 {
+  color: #263631;
+}
+
+.admin-scorer .text-slate-200,
+.admin-scorer .text-slate-300 {
+  color: #52615d;
+}
+
+.admin-scorer .text-slate-400,
+.admin-scorer .text-slate-500 {
+  color: #66736e;
+}
+
+.admin-scorer .text-emerald-300,
+.admin-scorer .text-emerald-400 {
+  color: #087f5b;
+}
+
+.admin-scorer .text-red-300 {
+  color: #b42318;
+}
+
+.admin-login-panel {
+  background: #fff;
+  border-color: #dce4e1;
+  box-shadow: 0 8px 26px rgba(34, 57, 49, 0.1);
+}
+
+footer:not(.welcome-page footer) {
+  background: #fff;
+  border-color: #dce4e1;
+  color: #687671;
+}
+
+footer:not(.welcome-page footer) h4,
+footer:not(.welcome-page footer) .text-white {
+  color: #33413c;
+}
+
+.match-center-modal > div,
+.player-profile-modal > div,
+.news-article-modal > div,
+.footer-info-modal > div {
+  background: #fff;
+  border-color: #d9e2df;
+  color: #34413e;
+}
+
+.match-center-modal [class*="bg-gradient-to-r"],
+.player-profile-modal [class*="bg-gradient-to-r"] {
+  background: #eef5f2;
+}
+
+.match-center-modal > div > div:first-child,
+.player-profile-modal > div > div:first-child {
+  background: #f3f6f5;
+  border-color: #dce4e1;
+}
+
+.match-center-modal [class*="bg-[#142833]"],
+.match-center-modal [class*="bg-[#0e1d25]"],
+.match-center-modal [class*="bg-[#0c1a22]"],
+.match-center-modal [class*="bg-[#132631]"],
+.player-profile-modal [class*="bg-[#142833]"],
+.player-profile-modal [class*="bg-[#0e1d25]"] {
+  background: #f3f6f5;
+}
+
+.match-center-modal .text-white,
+.player-profile-modal .text-white {
+  color: #263631;
+}
+
+.match-center-modal .text-slate-100,
+.match-center-modal .text-slate-200,
+.match-center-modal .text-slate-300,
+.player-profile-modal .text-slate-100,
+.player-profile-modal .text-slate-200,
+.player-profile-modal .text-slate-300,
+.news-article-modal .text-slate-100,
+.news-article-modal .text-slate-200,
+.news-article-modal .text-slate-300,
+.footer-info-modal .text-slate-100,
+.footer-info-modal .text-slate-200,
+.footer-info-modal .text-slate-300 {
+  color: #46534f;
+}
+
+.match-center-modal [class*="border-[#203746]"],
+.match-center-modal [class*="border-[#223947]"],
+.player-profile-modal [class*="border-[#203746]"],
+.player-profile-modal [class*="border-[#223947]"] {
+  border-color: #dce4e1;
+}
+
+.news-article-modal [class*="bg-[#11222c]"],
+.news-article-modal [class*="bg-[#0e1d25]"],
+.footer-info-modal [class*="bg-[#11222c]"],
+.footer-info-modal [class*="bg-[#0e1d25]"] {
+  background: #f3f6f5;
+}
+
+.news-article-modal .text-white,
+.footer-info-modal .text-white {
+  color: #263631;
+}
+
+.welcome-page button[class*="bg-[#07140f]"] {
+  background: rgba(8, 35, 26, 0.72);
+}
+
+@media (max-width: 640px) {
+  .matches-page .match-featured-card {
+    padding: 1rem;
+  }
+
+  .news-page-heading {
+    align-items: flex-start;
+  }
+}
+
+.app-navbar .lg\:hidden,
+.match-ticker .overflow-x-auto {
+  scrollbar-width: none;
+}
+
+.app-navbar .lg\:hidden::-webkit-scrollbar,
+.app-quick-nav::-webkit-scrollbar,
+.match-ticker .overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
+.app-quick-nav,
+.app-navbar .lg\:hidden {
+  scrollbar-width: none;
+}
+
+/* ICC rankings use a premium championship palette, distinct from the main feed. */
+.rankings-page-heading {
+  border-color: #d9c7ff;
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(196, 181, 253, 0.2), transparent 34%),
+    linear-gradient(115deg, #21183f, #382267 58%, #183b3a);
+  box-shadow: 0 16px 38px rgba(48, 33, 82, 0.2);
+}
+
+.rankings-page-heading h1,
+.rankings-page-heading p,
+.rankings-page-heading a {
+  color: #fff;
+}
+
+.rankings-page-heading p {
+  color: #d9d2ec;
+}
+
+.rankings-page-heading a {
+  color: #8bf0cf;
+}
+
+.rankings-page-heading [aria-pressed="true"] {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.rankings-summary-card {
+  border-color: #e4dcf5;
+  background: linear-gradient(140deg, #fff, #f8f5ff);
+  box-shadow: 0 8px 22px rgba(50, 37, 83, 0.07);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.rankings-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(50, 37, 83, 0.12);
+}
+
+.rankings-summary-card .bg-emerald-400\/10 {
+  background: #eee8ff;
+  color: #7444c7;
+}
+
+.rankings-summary-card .text-white {
+  color: #2b2140;
+}
+
+.rankings-summary-card .text-emerald-400 {
+  color: #008263;
+}
+
+.rankings-about {
+  border-color: #e5dcf4;
+  background: linear-gradient(110deg, #f5f1ff, #fff 70%);
+}
+
+.rankings-about h3 {
+  color: #342653;
+}
+
+.rankings-about p {
+  color: #675e76;
+}
+
+.rankings-team-table,
+.rankings-player-panel {
+  border-color: #ddd2f1;
+  box-shadow: 0 10px 28px rgba(50, 37, 83, 0.08);
+}
+
+.rankings-team-table > div:first-child,
+.rankings-player-panel > div:first-child {
+  background: linear-gradient(90deg, #f5f1ff, #fff);
+}
+
+.rankings-team-table > div:first-child h3,
+.rankings-player-panel > div:first-child h3 {
+  color: #342653;
+}
+
+.rankings-page table thead {
+  background: #f3effb;
+  color: #66577d;
+}
+
+.rankings-page table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.rankings-page table tbody tr:hover {
+  background: #f8f5ff;
+}
+
+.rankings-page table .text-emerald-400 {
+  color: #008263;
+}
+
+.rankings-team-table tbody tr:first-child {
+  background: linear-gradient(90deg, rgba(255, 247, 220, 0.72), transparent 55%);
+}
+
+/* Schedule fixtures get a cool stadium-blue treatment. */
+.cricket-hub-page--schedule .cricket-hub-hero {
+  min-height: 15rem;
+  border-color: #aadcf3;
+  background: linear-gradient(120deg, #092b43, #0b4562 58%, #087d82);
+  box-shadow: 0 18px 42px rgba(15, 73, 101, 0.18);
+}
+
+.cricket-hub-page--schedule .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2) {
+  background-image: linear-gradient(90deg, rgba(5, 25, 43, 0.94), rgba(7, 42, 64, 0.78) 58%, rgba(10, 78, 93, 0.32));
+}
+
+.cricket-hub-page--schedule .cricket-hub-hero h1 {
+  color: #fff;
+  letter-spacing: -0.035em;
+}
+
+.cricket-hub-page--schedule .cricket-hub-hero p {
+  color: #d5eaf2;
+}
+
+.cricket-hub-page--schedule .cricket-hub-stat {
+  border-color: rgba(186, 230, 253, 0.28);
+  background: rgba(3, 25, 42, 0.55);
+}
+
+.cricket-hub-page--schedule .cricket-hub-list > div:first-child {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #d6e5ec;
+}
+
+.cricket-hub-page--schedule .cricket-hub-list h2 {
+  color: #12394b;
+}
+
+.cricket-hub-page--schedule .cricket-match-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #cfe3ed;
+  border-left: 3px solid #2999c4;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(56, 189, 248, 0.09), transparent 42%),
+    linear-gradient(145deg, #fff, #f7fbfd);
+  box-shadow: 0 7px 20px rgba(28, 79, 101, 0.08);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cricket-hub-page--schedule .cricket-match-card:hover {
+  transform: translateY(-2px);
+  border-color: #73c5e7;
+  border-left-color: #087da5;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(56, 189, 248, 0.13), transparent 42%),
+    linear-gradient(145deg, #fff, #f1f9fc);
+  box-shadow: 0 12px 28px rgba(28, 79, 101, 0.14);
+}
+
+.cricket-hub-page--schedule .cricket-match-card .text-white {
+  color: #183746;
+}
+
+.cricket-hub-page--schedule .cricket-match-card .text-slate-400 {
+  color: #647d89;
+}
+
+.cricket-hub-page--schedule .cricket-match-card .text-emerald-300,
+.cricket-hub-page--schedule .cricket-match-card .text-emerald-400 {
+  color: #087da5;
+}
+
+.cricket-hub-page--schedule .cricket-match-card .border-\[\#203746\] {
+  border-color: #dceaf0;
+}
+
+.welcome-banners {
+  margin-top: 3rem;
+}
+
+.welcome-banner {
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+  isolation: isolate;
+}
+
+.welcome-banner::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  opacity: 0.95;
+  transition: transform 300ms ease;
+}
+
+.welcome-banner::after {
+  position: absolute;
+  right: -2.5rem;
+  bottom: -5rem;
+  width: 14rem;
+  height: 14rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  content: '';
+  box-shadow: 0 0 0 1.5rem rgba(255, 255, 255, 0.035), 0 0 0 3rem rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+}
+
+.welcome-banner:hover::before {
+  transform: scale(1.04);
+}
+
+.welcome-banner--schedule {
+  background: #08283b;
+}
+
+.welcome-banner--schedule::before {
+  background:
+    radial-gradient(ellipse at 90% 15%, rgba(56, 189, 248, 0.33), transparent 42%),
+    linear-gradient(115deg, rgba(7, 30, 48, 0.98), rgba(8, 77, 100, 0.88));
+}
+
+.welcome-banner--rankings {
+  background: #342149;
+}
+
+.welcome-banner--rankings::before {
+  background:
+    radial-gradient(ellipse at 90% 15%, rgba(251, 191, 36, 0.27), transparent 42%),
+    linear-gradient(115deg, rgba(41, 28, 66, 0.98), rgba(107, 67, 25, 0.82));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rankings-summary-card,
+  .cricket-hub-page--schedule .cricket-match-card,
+  .welcome-banner::before {
+    transition: none;
+  }
+}
+
+.welcome-backdrop {
+  transform: scale(1.05);
+  animation: welcome-stadium-drift 24s ease-in-out infinite alternate;
+}
+
+.welcome-header {
+  animation: welcome-rise 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.welcome-hero-badge,
+.welcome-hero-title,
+.welcome-hero-copy,
+.welcome-hero-cta {
+  animation: welcome-rise 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.welcome-hero-title {
+  animation-delay: 100ms;
+}
+
+.welcome-hero-copy {
+  animation-delay: 190ms;
+}
+
+.welcome-hero-cta {
+  animation-delay: 280ms;
+}
+
+.welcome-banners {
+  animation: welcome-rise 800ms 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.welcome-feature-card {
+  animation: welcome-rise 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.welcome-feature-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.welcome-feature-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.welcome-feature-card:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.welcome-feature-card:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.welcome-feature-card:nth-child(6) {
+  animation-delay: 350ms;
+}
+
+.welcome-banner,
+.welcome-feature-card {
+  will-change: transform;
+}
+
+.cricket-hub-page--series .cricket-hub-list > div:first-child {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #eadfca;
+}
+
+.cricket-hub-page--series .cricket-hub-list h2 {
+  color: #493615;
+}
+
+.cricket-hub-page--series .cricket-series-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #ead9b5;
+  border-top: 3px solid #d59a28;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(246, 204, 112, 0.18), transparent 44%),
+    linear-gradient(145deg, #fffefa, #f8f4eb);
+  box-shadow: 0 8px 24px rgba(79, 57, 19, 0.08);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.cricket-hub-page--series .cricket-series-card::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0 0 0 100%;
+  background: linear-gradient(135deg, rgba(246, 204, 112, 0.22), transparent 72%);
+  content: '';
+  pointer-events: none;
+}
+
+.cricket-hub-page--series .cricket-series-card:hover {
+  transform: translateY(-4px);
+  border-color: #d7ad60;
+  border-top-color: #b9780c;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(246, 204, 112, 0.25), transparent 44%),
+    linear-gradient(145deg, #fffefa, #fbf5e8);
+  box-shadow: 0 16px 34px rgba(112, 78, 20, 0.14);
+}
+
+.cricket-hub-page--series .cricket-series-card .text-emerald-300,
+.cricket-hub-page--series .cricket-series-card button {
+  color: #087c61;
+}
+
+.cricket-hub-page--series .cricket-series-card button:hover {
+  color: #005d49;
+}
+
+.players-page-heading {
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid #089b7a;
+  background:
+    radial-gradient(ellipse at 96% 0, rgba(34, 197, 154, 0.13), transparent 36%),
+    linear-gradient(115deg, #f0faf6, #fff 65%);
+  box-shadow: 0 10px 28px rgba(15, 85, 67, 0.08);
+}
+
+.players-page-heading::after {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid rgba(8, 153, 120, 0.1);
+  border-radius: 50%;
+  content: '';
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 0.75rem rgba(8, 153, 120, 0.035), 0 0 0 1.5rem rgba(8, 153, 120, 0.025);
+  pointer-events: none;
+}
+
+.players-filter-panel {
+  border-color: #d8e9e2;
+  background: linear-gradient(135deg, #f9fcfa, #f0f7f4);
+  box-shadow: 0 5px 16px rgba(34, 57, 49, 0.04);
+}
+
+.players-page .players-filter-panel button {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.players-page .players-filter-panel button[aria-pressed="true"] {
+  border-color: #009270;
+  background: linear-gradient(135deg, #008b6d, #00a27c);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 130, 99, 0.18);
+}
+
+.players-page .players-squad-heading {
+  background: linear-gradient(100deg, #e5f4ed, #f4faf7 70%, #fff);
+  box-shadow: inset 3px 0 0 #13a17b;
+}
+
+.players-page .player-profile-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #d8e8e1;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(47, 184, 141, 0.09), transparent 45%),
+    linear-gradient(145deg, #fff, #f6faf8);
+  box-shadow: 0 8px 22px rgba(31, 72, 57, 0.07);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.players-page .player-profile-card:hover {
+  transform: translateY(-5px);
+  border-color: #7bc8ad;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(47, 184, 141, 0.14), transparent 45%),
+    linear-gradient(145deg, #fff, #f0faf5);
+  box-shadow: 0 16px 30px rgba(16, 110, 82, 0.13);
+}
+
+.players-page .player-profile-card img:first-child {
+  border-color: #d5e5de;
+  box-shadow: 0 5px 14px rgba(35, 72, 58, 0.12);
+  transition: border-color 180ms ease, transform 220ms ease;
+}
+
+.players-page .player-profile-card:hover img:first-child {
+  transform: scale(1.035);
+  border-color: #48ae8c;
+}
+
+.players-page .player-profile-card [class*="bg-[#0e1d25]"],
+.players-page .player-profile-card [class*="bg-[#142833]"] {
+  border: 1px solid #e4ede8;
+  background: rgba(242, 248, 245, 0.9);
+}
+
+.rankings-summary-card {
+  border-color: #e2d9f3;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(167, 139, 250, 0.12), transparent 42%),
+    linear-gradient(145deg, #fff, #f9f7fe);
+}
+
+.rankings-team-table,
+.rankings-player-panel {
+  border-color: #ded4ef;
+  box-shadow: 0 12px 30px rgba(50, 37, 83, 0.09);
+}
+
+.rankings-team-table > div:first-child,
+.rankings-player-panel > div:first-child {
+  background: linear-gradient(100deg, #f1ecfa, #fff 72%);
+}
+
+.rankings-page table tbody tr {
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.rankings-page table tbody tr:hover {
+  background: #f5f1fc;
+  box-shadow: inset 3px 0 0 #8b5cf6;
+}
+
+.player-profile-modal > div {
+  background: #fff;
+  border-color: #d6e5de;
+  box-shadow: 0 24px 70px rgba(21, 54, 42, 0.2);
+}
+
+.player-profile-modal > div > div:first-child {
+  background: linear-gradient(100deg, #eff7f3, #fff);
+  border-color: #e0e9e5;
+}
+
+.player-profile-modal > div > div:nth-child(2) {
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(36, 166, 125, 0.16), transparent 42%),
+    linear-gradient(115deg, #e7f4ee, #f6faf8 62%, #fff);
+  border-color: #dce9e3;
+}
+
+.player-profile-modal > div > div:nth-child(2) h2,
+.player-profile-modal > div > div:nth-child(2) .text-white {
+  color: #213d33;
+}
+
+.player-profile-modal > div > div:nth-child(2) .text-slate-300,
+.player-profile-modal > div > div:nth-child(2) .text-slate-400 {
+  color: #63776f;
+}
+
+.player-profile-modal > div > div:nth-child(3) {
+  background: #fff;
+}
+
+.player-profile-modal [class*="bg-[#142833]"],
+.player-profile-modal [class*="bg-[#0e1d25]"] {
+  border-color: #dce9e3;
+  background: #f3f8f5;
+}
+
+.player-profile-modal .text-slate-200,
+.player-profile-modal .text-slate-300,
+.player-profile-modal .text-slate-400 {
+  color: #63776f;
+}
+
+.player-profile-modal table .text-white {
+  color: #263d33;
+}
+
+.player-profile-modal table thead {
+  background: #edf5f1;
+  color: #63776f;
+}
+
+.player-profile-modal table tbody {
+  color: #465951;
+}
+
+.player-profile-modal table tbody tr:hover {
+  background: #f0f8f4;
+}
+
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcome-stadium-drift {
+  from {
+    transform: scale(1.05) translate3d(-0.4%, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(0.4%, -0.5%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-backdrop,
+  .welcome-header,
+  .welcome-hero-badge,
+  .welcome-hero-title,
+  .welcome-hero-copy,
+  .welcome-hero-cta,
+  .welcome-banners,
+  .welcome-feature-card {
+    animation: none;
+  }
+
+  .welcome-backdrop {
+    transform: none;
+  }
+
+  .welcome-banner,
+  .welcome-feature-card,
+  .cricket-hub-page--series .cricket-series-card,
+  .players-page .player-profile-card,
+  .players-page .player-profile-card img:first-child,
+  .players-page .players-filter-panel button,
+  .rankings-page table tbody tr {
+    transition: none;
+  }
+}
+
+/* Keep older page-specific utility overrides aligned with the shared theme. */
+.app-navbar .app-navbar-content span.text-2xl {
+  color: #172923;
+}
+
+.app-navbar [class~="text-[#60a5fa]"],
+.app-navbar button[aria-label*="Go to Cricbuzz"] [class~="group-hover:text-emerald-400"] {
+  color: #008263 !important;
+}
+
+.app-navbar .app-navbar-content button[class*="bg-amber-500"],
+.app-navbar .app-navbar-content .app-primary-nav-link[class*="bg-amber-500"] {
+  color: #fff;
+  background: #008263;
+  border-color: #008263;
+}
+
+.app-navbar .app-navbar-content button[class*="bg-amber-500"]:hover,
+.app-navbar .app-navbar-content .app-primary-nav-link[class*="bg-amber-500"]:hover {
+  background: #00684f;
+}
+
+.app-tab .rankings-page-heading {
+  border-color: #cce5d8;
+  border-left: 4px solid #008263;
+  background: linear-gradient(115deg, #075943, #008263 68%, #169b75);
+  box-shadow: 0 12px 28px rgba(0, 94, 70, 0.16);
+}
+
+.app-tab .rankings-page-heading h1,
+.app-tab .rankings-page-heading p,
+.app-tab .rankings-page-heading a {
+  color: #fff;
+}
+
+.app-tab .rankings-page-heading p {
+  color: #d9eee5;
+}
+
+.app-tab .rankings-page-heading [aria-pressed="true"] {
+  color: #075943;
+  background: #d9f3e7;
+  box-shadow: none;
+}
+
+.app-tab .rankings-summary-card,
+.app-tab .rankings-about,
+.app-tab .rankings-team-table,
+.app-tab .rankings-player-panel {
+  border-color: #dfe7e2;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(25, 55, 42, 0.06);
+}
+
+.app-tab .rankings-team-table > div:first-child,
+.app-tab .rankings-player-panel > div:first-child {
+  background: #f6f9f7;
+}
+
+.app-tab .rankings-page table thead {
+  color: #74837c;
+  background: #eef4f0;
+}
+
+.app-tab .rankings-page table tbody tr:hover {
+  background: #f1f8f4;
+  box-shadow: inset 3px 0 0 #008263;
+}
+
+.app-tab .cricket-hub-page--schedule .cricket-hub-hero,
+.app-tab .cricket-hub-page--series .cricket-hub-hero {
+  border-color: rgba(145, 226, 194, 0.36);
+  background: linear-gradient(120deg, #073d30, #08795e 62%, #0c8b6a);
+}
+
+.app-tab .cricket-hub-page--schedule .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2),
+.app-tab .cricket-hub-page--series .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2) {
+  background-image: linear-gradient(90deg, rgba(5, 37, 28, 0.95), rgba(7, 75, 55, 0.76) 58%, rgba(12, 82, 61, 0.24));
+}
+
+.app-tab .cricket-hub-page--schedule .cricket-match-card,
+.app-tab .cricket-hub-page--series .cricket-series-card {
+  border-color: #dfe7e2;
+  border-left: 3px solid #008263;
+  border-top: 1px solid #dfe7e2;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(25, 55, 42, 0.06);
+}
+
+.app-tab .cricket-hub-page--schedule .cricket-match-card:hover,
+.app-tab .cricket-hub-page--series .cricket-series-card:hover {
+  border-color: #8dcab1;
+  border-left-color: #008263;
+  background: #f8fbf9;
+}
+
+.app-tab .cricket-hub-page--schedule .cricket-match-card .text-sky-200,
+.app-tab .cricket-hub-page--schedule .cricket-match-card .text-sky-300,
+.app-tab .cricket-hub-page--series .cricket-series-card .text-amber-200,
+.app-tab .cricket-hub-page--schedule .cricket-hub-list h2,
+.app-tab .cricket-hub-page--series .cricket-hub-list h2 {
+  color: #008263;
+}
+
+.welcome-page .welcome-banner--schedule,
+.welcome-page .welcome-banner--rankings {
+  background: #075943;
+}
+
+.welcome-page .welcome-banner--schedule::before,
+.welcome-page .welcome-banner--rankings::before {
+  background:
+    radial-gradient(ellipse at 90% 15%, rgba(145, 226, 194, 0.25), transparent 42%),
+    linear-gradient(115deg, rgba(5, 49, 37, 0.98), rgba(7, 117, 86, 0.9));
+}
+
+.welcome-page .welcome-banner .text-sky-200,
+.welcome-page .welcome-banner .text-amber-200 {
+  color: #91e2c2;
+}
+
+.app-tab .text-emerald-300,
+.app-tab .text-emerald-400,
+.app-tab .text-emerald-500 {
+  color: #008263 !important;
+}
+
+.app-tab .cricket-hub-hero .relative > span {
+  color: #c7f0dc !important;
+  background: rgba(4, 53, 39, 0.6);
+  border-color: rgba(199, 240, 220, 0.28);
+}
+
+.app-tab .rankings-page-heading a[class*="text-"] {
+  color: #bdebd7 !important;
+}
+
+.app-tab .news-page-heading,
+.app-tab .players-page-heading,
+.app-tab .admin-page-heading {
+  border-left: 4px solid #008263;
+}
+
+.app-tab .news-page > div[aria-label="Filter news by category"] button[aria-pressed="true"] {
+  color: #fff;
+  background: #008263;
+  border-color: #008263;
+}
+
+.app-tab .news-page > div[aria-label="Filter news by category"] button:not([aria-pressed="true"]) {
+  color: #53645d;
+  background: #f6f9f7;
+  border-color: #dfe7e2;
+}
+
+.welcome-page .text-emerald-200,
+.welcome-page .text-emerald-300,
+.welcome-page .text-emerald-400,
+.welcome-page .text-sky-200,
+.welcome-page .text-amber-200,
+.welcome-page .text-amber-300 {
+  color: #91e2c2 !important;
+}
+
+.welcome-page h1 span {
+  color: #91e2c2;
+}
+
+.welcome-header {
+  background: linear-gradient(110deg, rgba(5, 28, 21, 0.96), rgba(7, 37, 27, 0.84));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.welcome-backdrop {
+  background-image:
+    radial-gradient(ellipse at 76% 18%, rgba(14, 177, 129, 0.28), transparent 42%),
+    linear-gradient(130deg, rgba(4, 22, 17, 0.24), transparent 62%),
+    url("/images/welcome/schedule-stadium.jpg");
+  background-position: center, center, center 45%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(1.16) contrast(1.06);
+}
+
+/* Players & Stats page background */
+.app-tab--players {
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(47, 184, 141, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 88% 24%, rgba(56, 189, 248, 0.1), transparent 28rem),
+    linear-gradient(180deg, #edf7f3 0, #f7faf8 28rem, #eef4f1 100%);
+}
+
+.app-tab--players::before {
+  background:
+    radial-gradient(ellipse at 18% 0, rgba(16, 185, 129, 0.16), transparent 58%),
+    linear-gradient(135deg, rgba(8, 145, 178, 0.07), transparent 54%);
+  opacity: 0.9;
+}
+
+.app-tab--players .players-page {
+  min-height: 70vh;
+}
+
+/* The side banners share a grid row with the page content, so they grow with it. */
+.app-content-layout {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-content-main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.app-side-rail {
+  display: none;
+}
+
+.app-side-banner {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 20rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 176, 0.24);
+  border-radius: 1.1rem;
+  padding: 1rem;
+  color: #eafff5;
+  text-decoration: none;
+  isolation: isolate;
+  background:
+    linear-gradient(155deg, rgba(8, 54, 42, 0.96), rgba(10, 31, 38, 0.98)),
+    #102932;
+  box-shadow:
+    0 18px 45px rgba(5, 29, 22, 0.22),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.app-side-banner::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  content: '';
+  background:
+    linear-gradient(125deg, transparent 58%, rgba(95, 224, 180, 0.08) 58%),
+    repeating-linear-gradient(90deg, transparent 0 13px, rgba(180, 232, 211, 0.025) 13px 14px);
+  pointer-events: none;
+}
+
+.app-side-banner--right {
+  border-color: rgba(251, 191, 36, 0.24);
+  background:
+    linear-gradient(155deg, rgba(74, 57, 22, 0.96), rgba(15, 37, 44, 0.98)),
+    #102932;
+}
+
+.app-side-banner__glow {
+  position: absolute;
+  right: -3.5rem;
+  top: -3.5rem;
+  z-index: -1;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: rgba(53, 211, 157, 0.16);
+  filter: blur(4px);
+}
+
+.app-side-banner--right .app-side-banner__glow {
+  background: rgba(251, 191, 36, 0.13);
+}
+
+.app-side-banner__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #a7dcca;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.app-side-banner--right .app-side-banner__topline {
+  color: #f3df9d;
+}
+
+.app-side-banner__pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.app-side-banner__pulse > span {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: 0 0 auto;
+  border-radius: 9999px;
+  background: #ef4444;
+  box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.12);
+  animation: sideBannerPulse 1.8s ease-in-out infinite;
+}
+
+.app-side-banner__content {
+  margin-top: 1.15rem;
+}
+
+.app-side-banner__content h2 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.app-side-banner__content p {
+  margin: 0.55rem 0 0;
+  color: #abc4bd;
+  font-size: 0.66rem;
+  line-height: 1.55;
+}
+
+.app-side-banner__match {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  border: 1px solid rgba(199, 240, 220, 0.12);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.4rem;
+  background: rgba(3, 20, 20, 0.28);
+  text-align: center;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.app-side-banner__match strong {
+  color: #65d6ae;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+}
+
+.app-side-banner__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.1rem;
+  border: 1px solid rgba(199, 240, 220, 0.12);
+  border-radius: 0.65rem;
+  background: rgba(3, 20, 20, 0.28);
+}
+
+.app-side-banner__stats div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  padding: 0.55rem 0.15rem;
+  text-align: center;
+}
+
+.app-side-banner__stats div + div {
+  border-left: 1px solid rgba(199, 240, 220, 0.1);
+}
+
+.app-side-banner__stats strong {
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.app-side-banner__stats span {
+  color: #b7c9c3;
+  font-size: 0.48rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.app-side-banner__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(199, 240, 220, 0.12);
+  padding-top: 0.75rem;
+  color: #83dfbd;
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+
+.app-side-banner--right .app-side-banner__action {
+  color: #f1cf74;
+}
+
+.app-side-banner:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 211, 176, 0.48);
+  box-shadow:
+    0 22px 54px rgba(5, 29, 22, 0.28),
+    inset 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.app-side-banner:hover .app-side-banner__action svg {
+  transform: translateX(3px);
+}
+
+.app-side-banner__action svg {
+  transition: transform 180ms ease;
+}
+
+@keyframes sideBannerPulse {
+  50% {
+    box-shadow: 0 0 0 0.35rem rgba(239, 68, 68, 0.06);
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-content-layout {
+    display: grid;
+    width: min(100%, 1800px);
+    grid-template-columns: minmax(9rem, 10.5rem) minmax(0, 1fr) minmax(9rem, 10.5rem);
+    align-items: stretch;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+  }
+
+  .app-side-rail {
+    display: flex;
+    min-width: 0;
+    align-self: stretch;
+  }
+
+  .app-side-banner {
+    height: 100%;
+    min-height: 22rem;
+    flex: 1;
+  }
+}
+
+/* Give buttons a consistent finish and keep text contrast tied to each action. */
+#root button {
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    filter 180ms ease,
+    transform 180ms ease;
+}
+
+#root button:not(:disabled):hover {
+  filter: saturate(1.08);
+  transform: translateY(-1px);
+}
+
+#root button:active {
+  transform: translateY(0);
+}
+
+#root button:focus-visible {
+  outline: 3px solid rgba(0, 130, 99, 0.38);
+  outline-offset: 2px;
+}
+
+#root button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+#root button[class~="bg-emerald-600"],
+#root button[class~="bg-emerald-500"],
+#root button[class~="bg-green-600"],
+#root button[class~="bg-[#009270]"] {
+  border-color: #00785b;
+  background: linear-gradient(135deg, #007d60, #00a27b);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 105, 78, 0.18);
+}
+
+#root button[class~="bg-emerald-600"]:hover,
+#root button[class~="bg-emerald-500"]:hover,
+#root button[class~="bg-green-600"]:hover,
+#root button[class~="bg-[#009270]"]:hover {
+  background: linear-gradient(135deg, #006b52, #008d6b);
+  box-shadow: 0 6px 16px rgba(0, 105, 78, 0.24);
+}
+
+#root button[class~="bg-red-600"],
+#root button[class~="bg-red-500"] {
+  border-color: #b42318;
+  background: linear-gradient(135deg, #c62828, #e3483f);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(180, 35, 24, 0.16);
+}
+
+#root button[class~="bg-amber-500"] {
+  border-color: #d49a20;
+  background: linear-gradient(135deg, #f8d878, #f2b93c);
+  color: #49320b;
+  box-shadow: 0 4px 12px rgba(132, 87, 11, 0.14);
+}
+
+#root button[class~="bg-blue-600"],
+#root button[class~="bg-purple-600"] {
+  border-color: #43318a;
+  background: linear-gradient(135deg, #5142a8, #7358d5);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(67, 49, 138, 0.17);
+}
+
+#root button[class~="bg-slate-800"],
+#root button[class~="bg-slate-700"],
+#root button[class*="bg-[#1b2f3c]"],
+#root button[class*="bg-[#152530]"],
+#root button[class*="bg-[#142833]"],
+#root button[class*="bg-[#0e1d25]"],
+#root button[class*="bg-[#12222b]"] {
+  border-color: #d7e3dd;
+  background: linear-gradient(135deg, #f8fbf9, #eaf2ee);
+  color: #34413e;
+}
+
+#root button[class~="bg-slate-800"]:hover,
+#root button[class~="bg-slate-700"]:hover,
+#root button[class*="bg-[#1b2f3c]"]:hover,
+#root button[class*="bg-[#152530]"]:hover,
+#root button[class*="bg-[#142833]"]:hover,
+#root button[class*="bg-[#0e1d25]"]:hover,
+#root button[class*="bg-[#12222b]"]:hover {
+  border-color: #a9cdbd;
+  background: linear-gradient(135deg, #edf7f2, #dcefe6);
+  color: #075943;
+}
+
+/* Emerald/green text utilities represent the cricket accent throughout the
+   application. Map them to blue consistently across every page and modal. */
+html body [class*="text-emerald-"],
+html body [class*="text-green-"] {
+  color: #2563eb !important;
+}
+
+html body :is(
+  .app-tab,
+  .welcome-page,
+  .matches-page,
+  .cricket-hub-page,
+  .news-page,
+  .rankings-page,
+  .players-page,
+  .admin-page
+) [class*="text-emerald-"],
+html body :is(
+  .app-tab,
+  .welcome-page,
+  .matches-page,
+  .cricket-hub-page,
+  .news-page,
+  .rankings-page,
+  .players-page,
+  .admin-page
+) [class*="text-green-"],
+html body .welcome-page h1 span {
+  color: #2563eb !important;
 }

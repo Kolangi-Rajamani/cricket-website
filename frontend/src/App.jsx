@@ -10,11 +10,17 @@ import PlayerProfileModal from './components/PlayerProfileModal.jsx';
 import RankingsView from './components/RankingsView.jsx';
 import NewsSection from './components/NewsSection.jsx';
 import Footer from './components/Footer.jsx';
-import { Activity, Flame, ShieldAlert, Sparkles, TrendingUp } from 'lucide-react';
+import CricketHub from './components/CricketHub.jsx';
+import SideRailBanners from './components/SideRailBanners.jsx';
+import { Activity, ArrowRight, Flame, ShieldAlert, Sparkles, TrendingUp } from 'lucide-react';
 import { getPlayerAvatarFallback, TEAM_FLAG_FALLBACK, NEWS_COVER_FALLBACK } from './utils/fallbacks.js';
 
 const API_BASE = '/api';
-const APP_TABS = ['matches', 'news', 'rankings', 'players', 'admin'];
+const APP_TABS = ['matches', 'fixtures', 'schedule', 'series', 'news', 'rankings', 'players', 'admin'];
+const getTabFromPath = (pathname) => {
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  return APP_TABS.find((tab) => normalizedPath === `/${tab}`) || null;
+};
 
 const cleanTeamName = (name) => (
   typeof name === 'string' ? name.trim().replace(/\s+(?:11|88)$/i, '') : name
@@ -61,8 +67,8 @@ const normalizeMatch = (match) => ({
 });
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('matches');
-  const [showWelcomePage, setShowWelcomePage] = useState(true);
+  const [activeTab, setActiveTab] = useState(() => getTabFromPath(window.location.pathname) || 'matches');
+  const [showWelcomePage, setShowWelcomePage] = useState(() => window.location.pathname === '/');
   const [tickerFilter, setTickerFilter] = useState('ALL');
   const [matches, setMatches] = useState([]);
   const [players, setPlayers] = useState([]);
@@ -71,13 +77,25 @@ export default function App() {
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
-  const [isSimulating, setIsSimulating] = useState(false);
+  const [simulationStatus, setSimulationStatus] = useState({});
+  const [simulationError, setSimulationError] = useState('');
   const [loading, setLoading] = useState(true);
   const [dataError, setDataError] = useState('');
   const [adminKey, setAdminKey] = useState('');
   const [adminKeyInput, setAdminKeyInput] = useState('');
   const [adminLoginError, setAdminLoginError] = useState('');
   const isAdmin = Boolean(adminKey);
+  const liveMatches = matches.filter(match => match.status === 'LIVE');
+  const featuredMatch = liveMatches.find(match => match.featured)
+    || liveMatches[0]
+    || matches.find(match => match.featured)
+    || matches[0];
+  const demoLiveMatchIds = matches
+    .filter(match => match.isDemo && match.status === 'LIVE')
+    .map(getMatchId)
+    .filter(Boolean)
+    .join(',');
+  const isMatchSimulating = (match) => Boolean(simulationStatus[getMatchId(match)]);
 
   const navigateToTab = (tab) => {
     setShowWelcomePage(false);
@@ -87,7 +105,7 @@ export default function App() {
       window.history.pushState(
         { ...(window.history.state || {}), cricbuzzTab: tab, cricbuzzWelcome: false },
         '',
-        window.location.href
+        `/${tab}`
       );
       setActiveTab(tab);
       return;
@@ -97,17 +115,18 @@ export default function App() {
   };
 
   useEffect(() => {
+    const isWelcomePage = window.location.pathname === '/';
+    const initialTab = getTabFromPath(window.location.pathname) || 'matches';
     window.history.replaceState(
-      { ...(window.history.state || {}), cricbuzzTab: activeTab, cricbuzzWelcome: true },
+      { ...(window.history.state || {}), cricbuzzTab: initialTab, cricbuzzWelcome: isWelcomePage },
       '',
       window.location.href
     );
 
-    const handlePopState = (event) => {
-      if (APP_TABS.includes(event.state?.cricbuzzTab)) {
-        setActiveTab(event.state.cricbuzzTab);
-        setShowWelcomePage(Boolean(event.state.cricbuzzWelcome));
-      }
+    const handlePopState = () => {
+      const tab = getTabFromPath(window.location.pathname);
+      setActiveTab(tab || 'matches');
+      setShowWelcomePage(window.location.pathname === '/');
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -200,21 +219,40 @@ export default function App() {
 
   useEffect(() => {
     fetchData();
+  }, [fetchData]);
 
-    if (!isAdmin) {
-      setIsSimulating(false);
-      return undefined;
+  useEffect(() => {
+    let active = true;
+    if (!demoLiveMatchIds) {
+      setSimulationStatus({});
+      return () => {
+        active = false;
+      };
     }
 
-    fetch(`${API_BASE}/admin/matches/m1/simulation-status`, {
-      headers: { 'X-Admin-Key': adminKey },
-    })
-      .then(r => r.json())
-      .then(d => setIsSimulating(Boolean(d.isSimulating)))
-      .catch(() => {});
+    Promise.all(demoLiveMatchIds.split(',').map(async (matchId) => {
+      const response = await fetch(`${API_BASE}/matches/${matchId}/simulation-status`);
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `Simulation status request failed (${response.status})`);
+      }
+      return [matchId, Boolean(result.isSimulating)];
+    }))
+      .then((statuses) => {
+        if (active) {
+          setSimulationStatus(Object.fromEntries(statuses));
+          setSimulationError('');
+        }
+      })
+      .catch((error) => {
+        console.error('Error fetching simulation status:', error);
+        if (active) setSimulationError('Unable to load demo simulation status.');
+      });
 
-    return undefined;
-  }, [fetchData, isAdmin, adminKey]);
+    return () => {
+      active = false;
+    };
+  }, [demoLiveMatchIds]);
 
   useEffect(() => {
     const interval = setInterval(fetchData, 3000);
@@ -265,25 +303,45 @@ export default function App() {
     return data;
   };
 
-  const handleSimulateBall = async () => {
-    const matchId = selectedMatch?._id || selectedMatch?.id || 'm1';
-    const res = await adminFetch(`${API_BASE}/admin/matches/${matchId}/simulate-ball`, {
-      method: 'POST'
-    });
-    const data = await res.json();
-    if (data.success) await fetchData();
-    return data;
+  const handleSimulateBall = async (match = selectedMatch || featuredMatch) => {
+    const matchId = getMatchId(match);
+    if (!matchId) return { success: false, message: 'Select a live match first.' };
+
+    try {
+      const request = match.isDemo
+        ? fetch(`${API_BASE}/matches/${matchId}/simulate-ball`, { method: 'POST' })
+        : adminFetch(`${API_BASE}/admin/matches/${matchId}/simulate-ball`, { method: 'POST' });
+      const response = await request;
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || 'Unable to simulate a ball.');
+      setSimulationError('');
+      await fetchData();
+      return data;
+    } catch (error) {
+      setSimulationError(error.message);
+      return { success: false, message: error.message };
+    }
   };
 
-  const handleToggleSimulation = async () => {
-    const matchId = selectedMatch?._id || selectedMatch?.id || 'm1';
-    const res = await adminFetch(`${API_BASE}/admin/matches/${matchId}/toggle-simulation`, {
-      method: 'POST'
-    });
-    const data = await res.json();
-    if (data.success) {
-      setIsSimulating(data.isSimulating);
+  const handleToggleSimulation = async (match = selectedMatch || featuredMatch) => {
+    const matchId = getMatchId(match);
+    if (!matchId) {
+      setSimulationError('Select a live match before starting the simulation.');
+      return;
+    }
+
+    try {
+      const request = match.isDemo
+        ? fetch(`${API_BASE}/matches/${matchId}/simulation`, { method: 'POST' })
+        : adminFetch(`${API_BASE}/admin/matches/${matchId}/toggle-simulation`, { method: 'POST' });
+      const response = await request;
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || 'Unable to toggle the simulation.');
+      setSimulationStatus(previous => ({ ...previous, [matchId]: Boolean(data.isSimulating) }));
+      setSimulationError('');
       await fetchData();
+    } catch (error) {
+      setSimulationError(error.message);
     }
   };
 
@@ -353,7 +411,7 @@ export default function App() {
     const res = await adminFetch(`${API_BASE}/admin/reset`, { method: 'POST' });
     const data = await res.json();
     if (!data.success) throw new Error(data.message);
-    setIsSimulating(false);
+    setSimulationStatus({});
     await fetchData();
   };
 
@@ -383,19 +441,15 @@ export default function App() {
   const handleAdminLogout = () => {
     window.sessionStorage.removeItem('cricbuzz-admin-key');
     setAdminKey('');
-    setIsSimulating(false);
     navigateToTab('matches');
   };
-
-  const liveMatches = matches.filter(m => m.status === 'LIVE');
-  const featuredMatch = matches.find(m => m.featured) || liveMatches[0] || matches[0];
 
   const handleNavigateHome = () => {
     if (!showWelcomePage) {
       window.history.pushState(
         { ...(window.history.state || {}), cricbuzzTab: activeTab, cricbuzzWelcome: true },
         '',
-        window.location.href
+        '/'
       );
     }
     setTickerFilter('ALL');
@@ -422,54 +476,78 @@ export default function App() {
     }
   };
 
+  const navbar = (
+    <Navbar
+      activeTab={activeTab}
+      setActiveTab={navigateToTab}
+      onNavigateHome={handleNavigateHome}
+      liveMatchCount={liveMatches.length}
+      upcomingMatchCount={matches.filter((match) => match.status === 'UPCOMING').length}
+      matchCount={matches.length}
+      featuredMatch={featuredMatch}
+      matchFilter={tickerFilter}
+      onMatchFilterChange={(filter) => {
+        setTickerFilter(filter);
+        if (activeTab !== 'matches' || showWelcomePage) navigateToTab('matches');
+      }}
+      isSimulating={isMatchSimulating(featuredMatch)}
+      isAdmin={isAdmin}
+      onOpenAdmin={() => navigateToTab('admin')}
+      onAdminLogout={handleAdminLogout}
+      onToggleSimulation={featuredMatch?.isDemo
+        ? () => handleToggleSimulation(featuredMatch)
+        : undefined}
+    />
+  );
+
   if (showWelcomePage) {
     return (
-      <WelcomePage
-        onEnter={() => {
-          setTickerFilter('ALL');
-          navigateToTab('matches');
-        }}
-        onNavigate={navigateToTab}
-        onNavigateLive={() => {
-          setTickerFilter('LIVE');
-          navigateToTab('matches');
-        }}
-      />
+      <div className="min-h-screen flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+        {navbar}
+        <WelcomePage
+          onEnter={() => {
+            setTickerFilter('ALL');
+            navigateToTab('matches');
+          }}
+          onNavigate={navigateToTab}
+        />
+      </div>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0e1e25] text-slate-100 font-sans selection:bg-emerald-500 selection:text-white">
-      {/* Signature Cricbuzz Navbar */}
-      <Navbar
+      {navbar}
+      <SideRailBanners
         activeTab={activeTab}
-        setActiveTab={navigateToTab}
-        onNavigateHome={handleNavigateHome}
         liveMatchCount={liveMatches.length}
-        isSimulating={isSimulating}
-        isAdmin={isAdmin}
-        onOpenAdmin={() => navigateToTab('admin')}
-        onAdminLogout={handleAdminLogout}
-        onToggleSimulation={isAdmin ? handleToggleSimulation : undefined}
-      />
-
-      {activeTab === 'matches' && (
-        <MatchTicker
-          matches={matches}
-          onSelectMatch={(m) => setSelectedMatch(m)}
-          selectedMatchId={getMatchId(selectedMatch)}
-          filter={tickerFilter}
-          onFilterChange={setTickerFilter}
-        />
-      )}
-
-      {/* Main View Area */}
-      <main key={activeTab} className={`app-tab app-tab--${activeTab} flex-1`}>
+        upcomingMatchCount={matches.filter((match) => match.status === 'UPCOMING').length}
+        seriesCount={new Set(matches.map((match) => match.series).filter(Boolean)).size}
+        featuredMatch={featuredMatch}
+        onNavigate={navigateToTab}
+      >
         {activeTab === 'matches' && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+          <MatchTicker
+            matches={matches}
+            onSelectMatch={(m) => setSelectedMatch(m)}
+            selectedMatchId={getMatchId(selectedMatch)}
+            filter={tickerFilter}
+            onFilterChange={setTickerFilter}
+          />
+        )}
+
+        {/* Main View Area */}
+        <main key={activeTab} className={`app-tab app-tab--${activeTab} flex-1`}>
+        {activeTab === 'matches' && (
+          <div className="matches-page max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
             {dataError && (
               <p role="alert" className="rounded-xl border border-red-500/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
                 {dataError}
+              </p>
+            )}
+            {simulationError && (
+              <p role="alert" className="rounded-xl border border-amber-500/30 bg-amber-950/30 px-4 py-3 text-sm text-amber-200">
+                {simulationError}
               </p>
             )}
             {loading && matches.length === 0 && (
@@ -489,23 +567,23 @@ export default function App() {
                   <div className="flex items-center space-x-2">
                     <span className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">
                       <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-                      <span>FEATURED LIVE MATCH</span>
+                      <span>{featuredMatch.isDemo ? 'FEATURED DEMO MATCH' : 'FEATURED LIVE MATCH'}</span>
                     </span>
                     <span className="text-slate-400 text-xs font-semibold">{featuredMatch.series}</span>
                   </div>
 
                   <div className="flex items-center space-x-2">
-                    {isAdmin && (
+                    {featuredMatch.isDemo && (
                       <button
-                        onClick={handleToggleSimulation}
+                        onClick={() => handleToggleSimulation(featuredMatch)}
                         className={`flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-bold transition ${
-                          isSimulating
+                          isMatchSimulating(featuredMatch)
                             ? 'bg-red-500 text-white animate-pulse'
                             : 'bg-emerald-600/30 text-emerald-300 hover:bg-emerald-600/50 border border-emerald-500/30'
                         }`}
                       >
                         <Sparkles className="w-3.5 h-3.5" />
-                        <span>{isSimulating ? 'Stop Auto-Sim' : 'Auto-Simulate Balls'}</span>
+                        <span>{isMatchSimulating(featuredMatch) ? 'Stop Demo Sim' : 'Start Demo Sim'}</span>
                       </button>
                     )}
 
@@ -590,6 +668,74 @@ export default function App() {
               </div>
             )}
 
+            <section className="relative isolate overflow-hidden rounded-2xl border border-amber-300/20 bg-[#172a31] px-5 py-6 sm:px-8 sm:py-7">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-20 bg-cover bg-center opacity-35"
+                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1800&q=85')" }}
+              />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0a1c22] via-[#0a1c22]/90 to-[#0a1c22]/30" />
+              <div className="max-w-2xl">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-300">Your cricket, your way</span>
+                <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">The next big match is closer than you think.</h2>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-slate-200">Explore upcoming fixtures, follow your favourite series, and get the context behind every score.</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <a href="/schedule" onClick={(event) => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    navigateToTab('schedule');
+                  }} className="rounded-lg bg-[#009270] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#00a676]">
+                    Explore schedule <TrendingUp className="ml-1 inline h-3.5 w-3.5" />
+                  </a>
+                  <a href="/series" onClick={(event) => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    navigateToTab('series');
+                  }} className="rounded-lg border border-white/25 bg-black/20 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/10">
+                    Browse series
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            {news[0] && (
+              <a
+                href="/news"
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  setSelectedNewsArticle(news[0]);
+                  navigateToTab('news');
+                }}
+                aria-label={`Read story: ${news[0].title}`}
+                className="home-news-spotlight group relative isolate flex min-h-56 items-end overflow-hidden rounded-2xl border border-emerald-900/10 p-5 shadow-lg transition sm:min-h-64 sm:p-8"
+              >
+                <img
+                  src={news[0].coverImage || NEWS_COVER_FALLBACK}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = NEWS_COVER_FALLBACK;
+                  }}
+                />
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071a14]/95 via-[#071a14]/75 to-[#071a14]/15" />
+                <div className="max-w-2xl">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/30 bg-emerald-950/60 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-emerald-100">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
+                    {news[0].category || 'Latest story'}
+                  </span>
+                  <h2 className="mt-3 text-2xl font-black leading-tight text-white sm:text-3xl">
+                    {news[0].title}
+                  </h2>
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-emerald-200 transition group-hover:text-white">
+                    Read the full story <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </a>
+            )}
+
             {/* Quick Grid Sections: Recent News & Top Players */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Left 2 Cols: News preview */}
@@ -599,12 +745,17 @@ export default function App() {
                     <TrendingUp className="w-4 h-4 text-emerald-400" />
                     <span>Top Cricket Headlines</span>
                   </h3>
-                  <button
-                    onClick={() => navigateToTab('news')}
+                  <a
+                    href="/news"
+                    onClick={(event) => {
+                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      navigateToTab('news');
+                    }}
                     className="text-xs font-semibold text-emerald-400 hover:underline"
                   >
                     View All News →
-                  </button>
+                  </a>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -644,12 +795,17 @@ export default function App() {
                     <Activity className="w-4 h-4 text-emerald-400" />
                     <span>Featured Cricketers</span>
                   </h3>
-                  <button
-                    onClick={() => navigateToTab('players')}
+                  <a
+                    href="/players"
+                    onClick={(event) => {
+                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      navigateToTab('players');
+                    }}
                     className="text-xs font-semibold text-emerald-400 hover:underline"
                   >
                     See All →
-                  </button>
+                  </a>
                 </div>
 
                 <div className="space-y-2.5">
@@ -699,6 +855,19 @@ export default function App() {
           </div>
         )}
 
+        {(activeTab === 'fixtures' || activeTab === 'schedule' || activeTab === 'series') && (
+          <CricketHub
+            view={activeTab === 'fixtures' ? 'schedule' : activeTab}
+            matches={matches}
+            onSelectMatch={setSelectedMatch}
+            onNavigate={navigateToTab}
+            onNavigateLive={() => {
+              setTickerFilter('LIVE');
+              navigateToTab('matches');
+            }}
+          />
+        )}
+
         {/* TAB: NEWS */}
         {activeTab === 'news' && (
           <NewsSection
@@ -734,8 +903,8 @@ export default function App() {
             news={news}
             onScoreBall={handleScoreBall}
             onSimulateBall={handleSimulateBall}
-            isSimulating={isSimulating}
-            onToggleSimulation={handleToggleSimulation}
+            isSimulating={isMatchSimulating(selectedMatch || featuredMatch)}
+            onToggleSimulation={() => handleToggleSimulation(selectedMatch || featuredMatch)}
             onCreateMatch={handleCreateMatch}
             onDeleteMatch={handleDeleteMatch}
             onCreatePlayer={handleCreatePlayer}
@@ -749,7 +918,7 @@ export default function App() {
           <div className="mx-auto max-w-lg px-4 py-16">
             <form
               onSubmit={handleAdminLogin}
-              className="space-y-5 rounded-2xl border border-[#203746] bg-[#142833] p-6 shadow-xl"
+              className="admin-login-panel space-y-5 rounded-2xl border border-[#203746] bg-[#142833] p-6 shadow-xl"
             >
               <div className="flex items-center gap-3">
                 <ShieldAlert className="h-7 w-7 text-amber-400" />
@@ -782,16 +951,23 @@ export default function App() {
             </form>
           </div>
         )}
-      </main>
+        </main>
+      </SideRailBanners>
 
       {/* Match Center Modal Popup */}
       {selectedMatch && (
         <MatchCenterModal
           match={selectedMatch}
           onClose={() => setSelectedMatch(null)}
-          onSimulateBall={isAdmin ? handleSimulateBall : undefined}
-          isSimulating={isSimulating}
-          onToggleSimulation={isAdmin ? handleToggleSimulation : undefined}
+          onSimulateBall={selectedMatch.isDemo
+            ? () => handleSimulateBall(selectedMatch)
+            : isAdmin
+              ? () => handleSimulateBall(selectedMatch)
+              : undefined}
+          isSimulating={isMatchSimulating(selectedMatch)}
+          onToggleSimulation={selectedMatch.isDemo || isAdmin
+            ? () => handleToggleSimulation(selectedMatch)
+            : undefined}
         />
       )}
 
@@ -807,6 +983,7 @@ export default function App() {
       <Footer
         onOpenAdmin={() => navigateToTab('admin')}
         onSelectTournament={handleSelectTournament}
+        onNavigateTab={navigateToTab}
       />
     </div>
   );

@@ -55,6 +55,7 @@ const matchSchema = new mongoose.Schema({
   date: { type: String, required: true },
   time: { type: String, default: '19:00 IST' },
   toss: { type: String, default: '' },
+  isDemo: { type: Boolean, default: false },
   
   teamA: {
     id: { type: String, required: true },

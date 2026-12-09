@@ -12,7 +12,7 @@ export default function PlayerProfileModal({ player, onClose }) {
   const iccRank = player.iccRank || {};
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div className="player-profile-modal fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
       <div className="relative w-full max-w-3xl bg-[#11222c] border border-[#223947] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header Bar */}
         <div className="bg-[#0b1820] border-b border-[#1b2f3c] px-4 py-3 flex items-center justify-between">

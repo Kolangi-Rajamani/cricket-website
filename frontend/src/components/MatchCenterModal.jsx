@@ -1,10 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Radio, Sparkles, TrendingUp, Users, Info, Shield, Award, Play } from 'lucide-react';
 import { TEAM_FLAG_FALLBACK } from '../utils/fallbacks.js';
 
+const getScorecardInnings = (scorecard) => Object.keys(scorecard || {})
+  .filter((key) => /^inning\d+$/.test(key))
+  .sort((a, b) => Number(a.slice(6)) - Number(b.slice(6)));
+
 export default function MatchCenterModal({ match, onClose, onSimulateBall, isSimulating, onToggleSimulation }) {
-  const [activeTab, setActiveTab] = useState('commentary');
-  const [scorecardInning, setScorecardInning] = useState('inning2');
+  const [activeTab, setActiveTab] = useState(
+    match?.status === 'COMPLETED' ? 'scorecard' : 'commentary'
+  );
+  const [scorecardInning, setScorecardInning] = useState(
+    () => getScorecardInnings(match?.scorecard).slice(-1)[0] || 'inning1'
+  );
+  const scorecardInnings = getScorecardInnings(match?.scorecard);
+
+  useEffect(() => {
+    setActiveTab(match?.status === 'COMPLETED' ? 'scorecard' : 'commentary');
+    setScorecardInning(scorecardInnings.slice(-1)[0] || 'inning1');
+  }, [match?._id, match?.id, match?.status]);
 
   if (!match) return null;
 
@@ -31,7 +45,7 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div className="match-center-modal fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
       <div className="relative w-full max-w-4xl bg-[#11222c] border border-[#223947] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Modal Top Bar */}
         <div className="bg-[#0b1820] border-b border-[#1b2f3c] px-4 py-3 flex items-center justify-between">
@@ -60,7 +74,7 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{isSimulating ? 'Stop Auto-Sim' : 'Auto-Simulate Live'}</span>
+                <span>{isSimulating ? 'Stop Demo Sim' : 'Start Demo Sim'}</span>
               </button>
             )}
 
@@ -163,13 +177,15 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
         {/* Tab Navigation */}
         <div className="flex items-center border-b border-[#223947] bg-[#0c1921] px-4">
           {[
-            { id: 'commentary', label: 'Live Commentary' },
+            { id: 'commentary', label: isLive ? 'Live Commentary' : 'Commentary' },
             { id: 'scorecard', label: 'Full Scorecard' },
             { id: 'info', label: 'Match Info & Squads' },
           ].map(tab => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id)}
+              aria-pressed={activeTab === tab.id}
               className={`px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition ${
                 activeTab === tab.id
                   ? 'border-[#009270] text-emerald-400 bg-[#142833]/50'
@@ -292,28 +308,29 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
           {activeTab === 'scorecard' && (
             <div className="space-y-4">
               {/* Inning Switcher */}
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={() => setScorecardInning('inning1')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                    scorecardInning === 'inning1'
-                      ? 'bg-[#009270] text-white'
-                      : 'bg-[#152732] text-slate-300 hover:text-white'
-                  }`}
-                >
-                  1st Innings: {match.scorecard?.inning1?.team || match.teamA?.name}
-                </button>
-                <button
-                  onClick={() => setScorecardInning('inning2')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                    scorecardInning === 'inning2'
-                      ? 'bg-[#009270] text-white'
-                      : 'bg-[#152732] text-slate-300 hover:text-white'
-                  }`}
-                >
-                  2nd Innings: {match.scorecard?.inning2?.team || match.teamB?.name}
-                </button>
-              </div>
+              {scorecardInnings.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {scorecardInnings.map((inningKey) => {
+                    const inningNumber = Number(inningKey.slice(6));
+                    const inning = match.scorecard[inningKey];
+                    return (
+                      <button
+                        key={inningKey}
+                        type="button"
+                        onClick={() => setScorecardInning(inningKey)}
+                        aria-pressed={scorecardInning === inningKey}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                          scorecardInning === inningKey
+                            ? 'bg-[#009270] text-white'
+                            : 'bg-[#152732] text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {inningNumber}{inningNumber === 1 ? 'st' : inningNumber === 2 ? 'nd' : inningNumber === 3 ? 'rd' : 'th'} Innings: {inning?.team || `Innings ${inningNumber}`}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Selected Inning Data */}
               {(() => {
@@ -322,17 +339,26 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                 const bowling = inn.bowling || [];
                 const fow = inn.fallOfWickets || [];
 
+                if (scorecardInnings.length === 0) {
+                  return (
+                    <p role="status" className="rounded-xl border border-[#203746] bg-[#142833] px-4 py-6 text-center text-sm text-slate-300">
+                      No scorecard data is available for this match.
+                    </p>
+                  );
+                }
+
                 return (
                   <div className="space-y-4">
                     {/* Inning Summary Card */}
                     <div className="p-3 rounded-lg bg-[#0c1a22] border border-[#1b2f3c] flex items-center justify-between text-xs">
                       <div>
                         <span className="text-slate-400">Batting Team: </span>
-                        <strong className="text-white text-sm">{inn.team || 'Team'}</strong>
+                        <strong className="text-white text-sm">{inn.team || 'Unknown'}</strong>
                       </div>
                       <div className="text-right">
                         <span className="text-slate-400">Total: </span>
-                        <strong className="text-emerald-400 text-sm font-black">{inn.total || '0/0'}</strong>
+                        <strong className="text-emerald-400 text-sm font-black">{inn.total || 'Not available'}</strong>
+                        {inn.overs && <span className="ml-2 text-slate-400">{inn.overs} overs</span>}
                       </div>
                     </div>
 
@@ -354,7 +380,7 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                           {batting.length === 0 ? (
                             <tr>
                               <td colSpan="7" className="py-6 text-center text-slate-500">
-                                Detailed batting data recorded live
+                                Batting details are unavailable for this innings.
                               </td>
                             </tr>
                           ) : (
@@ -377,25 +403,31 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                     {/* Extras */}
                     <div className="p-2.5 rounded-lg bg-[#0c1a22] border border-[#1b2f3c] text-xs text-slate-300 flex justify-between">
                       <span>Extras</span>
-                      <span className="font-semibold">{inn.extras || '6 (w 4, nb 1, lb 1)'}</span>
+                      <span className="font-semibold">{inn.extras || 'Not available'}</span>
                     </div>
 
                     {/* Bowling Table */}
-                    {bowling.length > 0 && (
-                      <div className="overflow-x-auto rounded-xl border border-[#203746] bg-[#142833]">
-                        <table className="w-full text-left text-xs">
-                          <thead className="bg-[#0e1d25] text-slate-400 border-b border-[#203746]">
+                    <div className="overflow-x-auto rounded-xl border border-[#203746] bg-[#142833]">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#0e1d25] text-slate-400 border-b border-[#203746]">
+                          <tr>
+                            <th className="py-2.5 px-3">Bowler</th>
+                            <th className="py-2.5 px-3 text-right">O</th>
+                            <th className="py-2.5 px-3 text-right">M</th>
+                            <th className="py-2.5 px-3 text-right">R</th>
+                            <th className="py-2.5 px-3 text-right">W</th>
+                            <th className="py-2.5 px-3 text-right">ECON</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#1e3442]">
+                          {bowling.length === 0 ? (
                             <tr>
-                              <th className="py-2.5 px-3">Bowler</th>
-                              <th className="py-2.5 px-3 text-right">O</th>
-                              <th className="py-2.5 px-3 text-right">M</th>
-                              <th className="py-2.5 px-3 text-right">R</th>
-                              <th className="py-2.5 px-3 text-right">W</th>
-                              <th className="py-2.5 px-3 text-right">ECON</th>
+                              <td colSpan="6" className="py-6 text-center text-slate-500">
+                                Bowling details are unavailable for this innings.
+                              </td>
                             </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#1e3442]">
-                            {bowling.map((bw, i) => (
+                          ) : (
+                            bowling.map((bw, i) => (
                               <tr key={i} className="hover:bg-[#18313f] transition">
                                 <td className="py-2 px-3 font-bold text-slate-100">{bw.name}</td>
                                 <td className="py-2 px-3 text-right text-slate-300">{bw.overs}</td>
@@ -404,11 +436,11 @@ export default function MatchCenterModal({ match, onClose, onSimulateBall, isSim
                                 <td className="py-2 px-3 text-right font-extrabold text-emerald-400">{bw.wickets}</td>
                                 <td className="py-2 px-3 text-right text-slate-300">{bw.economy}</td>
                               </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
 
                     {/* Fall of Wickets */}
                     {fow.length > 0 && (

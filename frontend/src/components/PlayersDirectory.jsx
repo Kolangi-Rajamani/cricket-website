@@ -69,13 +69,11 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
         {/* Country Pills */}
         <div className="flex items-center space-x-2 overflow-x-auto pb-1 text-xs">
           {countries.map(c => {
-            const count = c.id === 'ALL'
-              ? players.length
-              : players.filter(player => player.country === c.name).length;
             return (
             <button
               key={c.id}
               onClick={() => setSelectedCountry(c.id)}
+              aria-pressed={selectedCountry === c.id}
               className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap transition border ${
                 selectedCountry === c.id
                   ? 'bg-[#009270] text-white border-emerald-400 shadow'
@@ -86,7 +84,6 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
                 <img src={c.flag} alt={c.name} className="w-4 h-3 object-cover rounded shadow-xs" />
               )}
               <span>{c.name}</span>
-              <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-[10px] font-bold">{count}</span>
             </button>
             );
           })}
@@ -102,6 +99,7 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
             <button
               key={r}
               onClick={() => setSelectedRole(r)}
+              aria-pressed={selectedRole === r}
               className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition ${
                 selectedRole === r
                   ? 'bg-slate-200 text-slate-900 font-bold'
@@ -135,9 +133,6 @@ export default function PlayersDirectory({ players = [], onSelectPlayer }) {
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-300">
-                {group.players.length} shown
-              </span>
             </header>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

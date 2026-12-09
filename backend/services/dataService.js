@@ -36,7 +36,7 @@ export const initializeDatabase = async () => {
           const existing = await Player.findOne({ id: p.id });
           if (!existing) {
             await Player.create({ ...p, _id: p.id });
-          } else if (existing.image?.includes('unsplash.com')) {
+          } else if (existing.image !== p.image) {
             await Player.updateOne({ id: p.id }, { $set: { image: p.image } });
           }
           if (existing && p.iccRank) {
@@ -53,12 +53,45 @@ export const initializeDatabase = async () => {
         const m5Seed = initialMatches.find(m => m._id === 'm5');
         if (m5Seed) {
           const m5Doc = await Match.findOne({ _id: 'm5' });
+          const scorecardUpdates = {};
+          for (const inning of ['inning1', 'inning2']) {
+            const existingInning = m5Doc?.scorecard?.[inning];
+            const hasDetails = existingInning?.batting?.length || existingInning?.bowling?.length;
+            if (!hasDetails) {
+              scorecardUpdates[`scorecard.${inning}`] = m5Seed.scorecard[inning];
+            }
+          }
+          if (m5Doc && Object.keys(scorecardUpdates).length > 0) {
+            await Match.updateOne(
+              { _id: 'm5' },
+              { $set: scorecardUpdates }
+            );
+          }
           if (m5Doc && m5Doc.teamA?.flag?.includes('unsplash.com')) {
             await Match.updateOne(
               { _id: 'm5' },
               { $set: { 'teamA.flag': m5Seed.teamA.flag, 'teamB.flag': m5Seed.teamB.flag } }
             );
           }
+        }
+      }
+
+      for (const match of initialMatches.filter(seed => seed.isDemo)) {
+        const existingMatch = await Match.exists({ _id: match._id });
+        if (!existingMatch) {
+          await Match.create(match);
+        } else {
+          await Match.updateOne(
+            { _id: match._id },
+            { $set: { title: match.title, series: match.series, isDemo: true } }
+          );
+        }
+      }
+
+      for (const article of initialNews) {
+        const existing = await News.findOne({ _id: article._id });
+        if (!existing) {
+          await News.create(article);
         }
       }
 
@@ -421,15 +454,28 @@ export const getTeamById = async (id) => {
 
 // NEWS
 export const getNews = async (category) => {
+  let databaseNews = [];
+
   if (isMongoConnected()) {
     try {
       const q = category ? { category } : {};
-      const docs = await News.find(q).sort({ publishedAt: -1 });
-      if (docs.length > 0) return docs;
+      databaseNews = await News.find(q).sort({ publishedAt: -1 });
     } catch (e) {}
   }
-  if (!category) return memoryNews;
-  return memoryNews.filter(n => n.category.toLowerCase() === category.toLowerCase());
+
+  const newsById = new Map();
+  for (const article of memoryNews) {
+    if (!category || article.category.toLowerCase() === category.toLowerCase()) {
+      newsById.set(article._id || article.id, article);
+    }
+  }
+  for (const article of databaseNews) {
+    newsById.set(article._id || article.id, article);
+  }
+
+  return [...newsById.values()].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
 };
 
 export const getNewsById = async (id) => {

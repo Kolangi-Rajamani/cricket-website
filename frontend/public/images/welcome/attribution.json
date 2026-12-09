@@ -1,0 +1,65 @@
+[
+  {
+    "image": "/images/welcome/live-batting.jpg",
+    "title": "Cricket batsman 01",
+    "source": "https://commons.wikimedia.org/wiki/File:Cricket_batsman_01.jpg",
+    "author": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and cropped for card display."
+  },
+  {
+    "image": "/images/welcome/schedule-stadium.jpg",
+    "title": "Ekana cricket stadium",
+    "source": "https://commons.wikimedia.org/wiki/File:Ekana_cricket_stadium_.jpg",
+    "author": "Escpl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and cropped for card display."
+  },
+  {
+    "image": "/images/welcome/series-trophy.jpg",
+    "title": "Church Times Cricket Cup final 2019, Trophy 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Church_Times_Cricket_Cup_final_2019,_Trophy_1.jpg",
+    "author": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and cropped for card display."
+  },
+  {
+    "image": "/images/welcome/rankings-team.jpg",
+    "title": "India women's national cricket team with the 2025 Women's Cricket World Cup trophy",
+    "source": "https://commons.wikimedia.org/wiki/File:India_women%27s_national_cricket_team_poses_with_the_2025_Women%27s_Cricket_World_Cup_trophy_at_7,_Lok_Kalyan_Marg.jpg",
+    "author": "Prime Minister's Office",
+    "license": "GODL-India",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/India",
+    "changes": "Resized and cropped for card display."
+  },
+  {
+    "image": "/images/welcome/news-match.jpg",
+    "title": "Cricketer bowled",
+    "source": "https://commons.wikimedia.org/wiki/File:Cricketer_bowled.jpg",
+    "author": "Lemonlolly",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and cropped for card display."
+  },
+  {
+    "image": "/images/welcome/schedule-banner.jpg",
+    "title": "LKO International Cricket Stadium",
+    "source": "https://commons.wikimedia.org/wiki/File:LKO_Intl_Cricket_Stadium.jpg",
+    "author": "Wikiboy2364",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and cropped for card display."
+  },
+  {
+    "image": "/images/players/shadab-khan.png",
+    "title": "Shadab Khan",
+    "source": "https://commons.wikimedia.org/wiki/File:Shadab_Khan.png",
+    "author": "Pakistan Cricket",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "Cropped for card display."
+  }
+]

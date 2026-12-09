@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Radio, ChevronRight, Clock, Award, Shield } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 export default function MatchTicker({ matches = [], onSelectMatch, selectedMatchId, filter: controlledFilter, onFilterChange }) {
   const [internalFilter, setInternalFilter] = useState('ALL');
@@ -105,6 +105,11 @@ export default function MatchTicker({ matches = [], onSelectMatch, selectedMatch
                     <span className="font-semibold text-slate-300 truncate text-[11px]">
                       {match.series}
                     </span>
+                    {match.isDemo && (
+                      <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-300">
+                        Demo
+                      </span>
+                    )}
                     <span className="text-slate-500">•</span>
                     <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 font-bold">
                       {match.matchFormat}

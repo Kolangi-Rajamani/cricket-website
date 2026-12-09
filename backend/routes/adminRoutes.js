@@ -10,13 +10,15 @@ import {
   deletePlayer,
   createNews,
   resetDataToDefault,
-  getMatchById
 } from '../services/dataService.js';
+import {
+  isSimulationActive,
+  stopAllSimulations,
+  stopSimulation,
+  toggleSimulation,
+} from '../services/simulationService.js';
 
 const router = express.Router();
-
-// Active auto-simulators map { [matchId]: intervalId }
-const activeSimulators = new Map();
 
 // MATCH MANAGEMENT
 router.post('/matches', async (req, res) => {
@@ -40,10 +42,7 @@ router.put('/matches/:id', async (req, res) => {
 router.delete('/matches/:id', async (req, res) => {
   try {
     await deleteMatch(req.params.id);
-    if (activeSimulators.has(req.params.id)) {
-      clearInterval(activeSimulators.get(req.params.id));
-      activeSimulators.delete(req.params.id);
-    }
+    stopSimulation(req.params.id);
     res.json({ success: true, message: 'Match deleted successfully' });
   } catch (err) {
     res.status(400).json({ success: false, message: err.message });
@@ -84,36 +83,23 @@ router.post('/matches/:id/simulate-ball', async (req, res) => {
 });
 
 // AUTO SIMULATION TOGGLE (Streams live commentary & scores continuously)
-router.post('/matches/:id/toggle-simulation', (req, res) => {
-  const matchId = req.params.id;
-  const isRunning = activeSimulators.has(matchId);
-
-  if (isRunning) {
-    clearInterval(activeSimulators.get(matchId));
-    activeSimulators.delete(matchId);
-    return res.json({ success: true, isSimulating: false, message: 'Live match simulation stopped' });
-  } else {
-    const interval = setInterval(async () => {
-      try {
-        const match = await getMatchById(matchId);
-        if (!match || match.status !== 'LIVE') {
-          clearInterval(interval);
-          activeSimulators.delete(matchId);
-          return;
-        }
-        await simulateLiveBall(matchId);
-      } catch (e) {
-        console.error('Simulation loop error:', e);
-      }
-    }, 4500);
-
-    activeSimulators.set(matchId, interval);
-    return res.json({ success: true, isSimulating: true, message: 'Live match auto-simulation started! Scores will update every 4.5 seconds' });
+router.post('/matches/:id/toggle-simulation', async (req, res) => {
+  try {
+    const isSimulating = await toggleSimulation(req.params.id);
+    return res.json({
+      success: true,
+      isSimulating,
+      message: isSimulating
+        ? 'Live match auto-simulation started! Scores will update every 4.5 seconds'
+        : 'Live match simulation stopped',
+    });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
   }
 });
 
 router.get('/matches/:id/simulation-status', (req, res) => {
-  res.json({ isSimulating: activeSimulators.has(req.params.id) });
+  res.json({ isSimulating: isSimulationActive(req.params.id) });
 });
 
 // PLAYER MANAGEMENT
@@ -158,8 +144,7 @@ router.post('/news', async (req, res) => {
 router.post('/reset', async (req, res) => {
   try {
     // Clear all active simulators
-    activeSimulators.forEach(intId => clearInterval(intId));
-    activeSimulators.clear();
+    stopAllSimulations();
 
     const result = await resetDataToDefault();
     res.json(result);
