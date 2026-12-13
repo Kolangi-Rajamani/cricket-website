@@ -11,7 +11,7 @@ const newsSchema = new mongoose.Schema({
   },
   coverImage: { type: String, required: true },
   content: { type: String, required: true },
-  author: { type: String, default: 'Cricbuzz Staff' },
+  author: { type: String, default: 'CrickPulse Staff' },
   readTime: { type: String, default: '4 min read' },
   featured: { type: Boolean, default: false },
   tags: [{ type: String }],

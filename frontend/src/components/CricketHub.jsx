@@ -50,8 +50,9 @@ function MatchCard({ match, onSelectMatch }) {
   );
 }
 
-export default function CricketHub({ view, matches = [], onSelectMatch, onNavigate, onNavigateLive }) {
+export default function CricketHub({ view, matches = [], onSelectMatch, onNavigate }) {
   const isSchedule = view === 'schedule';
+  const isLive = view === 'live';
   const groups = [...matches.reduce((series, match) => {
     const name = match.series || 'Other fixtures';
     const group = series.get(name) || [];
@@ -65,16 +66,9 @@ export default function CricketHub({ view, matches = [], onSelectMatch, onNaviga
     const dateB = Date.parse(b.date);
     return Number.isNaN(dateA) || Number.isNaN(dateB) ? 0 : dateA - dateB;
   });
-  const liveMatches = matches.filter((match) => match.status === 'LIVE');
-  const upcomingMatches = matches.filter((match) => match.status === 'UPCOMING');
-  const completedMatches = matches.filter((match) => match.status === 'COMPLETED');
-
-  const handleLiveClick = (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    onNavigateLive ? onNavigateLive() : onNavigate('matches');
-  };
-
+  const liveMatches = matches
+    .filter((match) => match.status === 'LIVE')
+    .sort((a, b) => (a._id || a.id || '').localeCompare(b._id || b.id || ''));
   return (
     <div className={`cricket-hub-page cricket-hub-page--${view} mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6`}>
       <section className="cricket-hub-hero relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#102720] p-6 sm:p-8">
@@ -89,10 +83,12 @@ export default function CricketHub({ view, matches = [], onSelectMatch, onNaviga
             <Trophy className="h-3.5 w-3.5" /> The cricket calendar
           </span>
           <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">
-            {isSchedule ? 'Every fixture. One place.' : 'Follow every series.'}
+            {isLive ? 'Live cricket. Every ball.' : isSchedule ? 'Every fixture. One place.' : 'Follow every series.'}
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-slate-200">
-            {isSchedule
+            {isLive
+              ? 'Follow matches currently in progress and open any live match centre for scores and ball-by-ball action.'
+              : isSchedule
               ? 'Plan your match day with upcoming fixtures, start times, venues, formats, and links to each match centre.'
               : 'Explore tournaments and international series, see what is live, and jump straight into the scorecards.'}
           </p>
@@ -135,67 +131,56 @@ export default function CricketHub({ view, matches = [], onSelectMatch, onNaviga
         </div>
       </section>
 
-      <nav aria-label={`${isSchedule ? 'Schedule' : 'Series'} quick links`} className="grid gap-3 md:grid-cols-3">
+      <nav aria-label="Fixtures and series pages" className="grid gap-3 sm:grid-cols-3">
         {[
-          {
-            id: 'fixtures',
-            href: '/fixtures',
-            label: 'Fixtures',
-            count: fixtures.length,
-            description: `${upcomingMatches.length} upcoming · ${completedMatches.length} finished`,
-            icon: CalendarDays,
-            target: 'fixtures',
-          },
-          {
-            id: 'live',
-            href: '/matches',
-            label: 'Live matches',
-            count: liveMatches.length,
-            description: liveMatches.length ? 'Follow ball-by-ball action now' : 'No live match at the moment',
-            icon: Radio,
-            target: 'matches',
-          },
-          {
-            id: 'series',
-            href: '/series',
-            label: 'Series',
-            count: groups.length,
-            description: `${groups.length} ${groups.length === 1 ? 'competition' : 'competitions'} in the current calendar`,
-            icon: Trophy,
-            target: 'series',
-          },
+          { id: 'fixtures', label: 'Fixtures', href: '/fixtures', count: matches.length, icon: CalendarDays, view: 'schedule' },
+          { id: 'live', label: 'Live', href: '/fixtures/live', count: liveMatches.length, icon: Radio, view: 'live' },
+          { id: 'series', label: 'Series', href: '/series', count: groups.length, icon: Trophy, view: 'series' },
         ].map((link) => {
           const Icon = link.icon;
+          const active = view === link.view;
           return (
             <a
               key={link.id}
               href={link.href}
-              onClick={link.id === 'live'
-                ? handleLiveClick
-                : (event) => {
-                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    onNavigate(link.target);
-                  }}
-              className="group flex items-start gap-3 rounded-xl border border-[#203746] bg-[#142833] p-4 transition hover:border-emerald-500/50 hover:bg-[#17333e]"
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                onNavigate(link.id === 'live' ? 'fixtures-live' : link.id);
+              }}
+              aria-current={active ? 'page' : undefined}
+              className={`group flex items-center gap-3 rounded-xl border p-4 transition ${
+                active
+                  ? 'border-emerald-400/60 bg-emerald-500/10'
+                  : 'border-[#203746] bg-[#142833] hover:border-emerald-500/50 hover:bg-[#17333e]'
+              }`}
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-300">
                 <Icon className="h-4 w-4" />
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-white">{link.label}</span>
-                  <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300">{link.count}</span>
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-slate-400">{link.description}</span>
-              </span>
-              <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition group-hover:translate-x-1 group-hover:text-emerald-300" />
+              <span className="flex-1 font-bold text-white">{link.label}</span>
+              <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300">{link.count}</span>
+              <ArrowRight className="h-4 w-4 text-slate-500 transition group-hover:translate-x-1 group-hover:text-emerald-300" />
             </a>
           );
         })}
       </nav>
 
-      {isSchedule ? (
+      {isLive ? (
+        <section className="cricket-hub-list">
+          <div className="mb-4">
+            <h2 className="text-lg font-black text-white">Live matches</h2>
+            <p className="mt-1 text-xs text-slate-400">Matches currently in progress across the cricket calendar.</p>
+          </div>
+          {liveMatches.length ? (
+            <div className="grid gap-3 lg:grid-cols-2">
+              {liveMatches.map((match) => <MatchCard key={match._id || match.id} match={match} onSelectMatch={onSelectMatch} />)}
+            </div>
+          ) : (
+            <p className="rounded-xl border border-[#203746] bg-[#142833] px-4 py-6 text-sm text-slate-300">No live matches are available right now.</p>
+          )}
+        </section>
+      ) : isSchedule ? (
         <section className="cricket-hub-list">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>

@@ -83,7 +83,7 @@ export default function AdminDashboard({
     subtitle: 'Comprehensive tournament breakdown and tactical masterclasses.',
     category: 'Analysis',
     coverImage: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800&auto=format&fit=crop&q=80',
-    author: 'Cricbuzz Analyst Desk',
+    author: 'CrickPulse Analyst Desk',
     content: 'An exhilarating tournament reaches its crescendo with high-voltage cricket across venues.'
   });
 
@@ -251,7 +251,7 @@ export default function AdminDashboard({
           </div>
           <div>
             <h1 className="text-xl font-black text-white flex items-center space-x-2">
-              <span>Cricbuzz Admin & Live Scorer Console</span>
+              <span>CrickPulse Admin & Live Scorer Console</span>
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 Full Control
               </span>
@@ -290,9 +290,9 @@ export default function AdminDashboard({
 
           <button
             onClick={async () => {
-              if (window.confirm('Reset all match scores, players and news to pristine Cricbuzz seed data?')) {
+              if (window.confirm('Reset all match scores, players and news to pristine CrickPulse seed data?')) {
                 await onResetDatabase();
-                showFeedback('Database reset to default Cricbuzz seed data!');
+                showFeedback('Database reset to default CrickPulse seed data!');
               }
             }}
             className="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-[#1b2f3c] hover:bg-[#233c4d] text-slate-300 text-xs font-semibold border border-slate-700 transition"
@@ -364,16 +364,17 @@ export default function AdminDashboard({
       )}
 
       {/* Admin Navigation Tabs */}
-      <div className="flex items-center space-x-2 border-b border-[#203746] pb-2 overflow-x-auto text-xs">
+      <div className="admin-tabs flex items-center space-x-2 border-b border-[#203746] pb-2 overflow-x-auto text-xs" role="group" aria-label="Admin sections">
         {[
-          { id: 'scorer', label: '⚾ Live Match Scorer Console' },
-          { id: 'matches', label: '🏏 Manage Matches' },
-          { id: 'players', label: '👤 Manage Cricketers' },
-          { id: 'news', label: '📰 Publish News' },
+          { id: 'scorer', label: 'Live Scorer' },
+          { id: 'matches', label: 'Matches' },
+          { id: 'players', label: 'Players' },
+          { id: 'news', label: 'News' },
         ].map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveAdminTab(tab.id)}
+            aria-current={activeAdminTab === tab.id ? 'page' : undefined}
             className={`px-4 py-2 rounded-xl font-bold whitespace-nowrap transition ${
               activeAdminTab === tab.id
                 ? 'bg-[#009270] text-white shadow'
@@ -543,7 +544,7 @@ export default function AdminDashboard({
                 type="submit"
                 className="w-full py-3 rounded-xl bg-[#009270] hover:bg-[#00a676] text-white text-sm font-black transition shadow-lg flex items-center justify-center space-x-2"
               >
-                <span>Log Ball Score to Cricbuzz Feed</span>
+                <span>Log Ball Score to CrickPulse Feed</span>
               </button>
             </form>
           </div>
@@ -1037,7 +1038,7 @@ export default function AdminDashboard({
               type="submit"
               className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-white transition shadow"
             >
-              Publish to Cricbuzz News Feed
+              Publish to CrickPulse News Feed
             </button>
           </form>
         </div>

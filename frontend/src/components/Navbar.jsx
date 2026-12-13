@@ -85,17 +85,16 @@ export default function Navbar({
             <button 
               type="button"
               onClick={onNavigateHome || (() => setActiveTab('matches'))}
-              aria-label="Go to Cricbuzz Cricket Pulse home"
+              aria-label="Go to CrickPulse home"
               className="flex items-center space-x-2.5 group text-left"
             >
               <div className="w-9 h-9 rounded-lg bg-[#009270] flex items-center justify-center font-black text-xl text-white shadow-md group-hover:bg-[#00a676] transition">
-                cb
+                cp
               </div>
               <div>
                 <span className="text-2xl font-black tracking-tight text-white group-hover:text-emerald-400 transition">
-                  cric<span className="text-[#60a5fa]">buzz</span>
+                  Crick<span className="text-[#60a5fa]">Pulse</span>
                 </span>
-                <span className="block text-[10px] text-slate-400 -mt-1 font-medium tracking-wider uppercase">Cricket Pulse</span>
               </div>
             </button>
 
@@ -103,7 +102,9 @@ export default function Navbar({
             <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = activeTab === item.id;
+                const isActive = activeTab === item.id
+                  || (item.id === 'fixtures' && (activeTab === 'fixtures-live' || activeTab === 'schedule'))
+                  || (item.id === 'matches' && activeTab === 'matches');
                 return (
                   <a
                     key={item.id}
@@ -144,7 +145,7 @@ export default function Navbar({
               className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold shadow"
             >
               <ShieldAlert className="w-3.5 h-3.5" />
-              <span>{isAdmin ? 'Log out' : 'Admin sign in'}</span>
+              <span>{isAdmin ? 'Log out' : 'Admin login'}</span>
             </button>
           </div>
         </div>
@@ -152,7 +153,9 @@ export default function Navbar({
         <nav aria-label="Mobile main navigation" className="app-mobile-nav lg:hidden flex items-center space-x-2 overflow-x-auto py-2 border-t border-[#1b2f3c] text-xs">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = activeTab === item.id;
+            const isActive = activeTab === item.id
+              || (item.id === 'fixtures' && (activeTab === 'fixtures-live' || activeTab === 'schedule'))
+              || (item.id === 'matches' && activeTab === 'matches');
             return (
               <a
                 key={item.id}

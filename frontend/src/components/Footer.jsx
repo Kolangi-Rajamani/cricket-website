@@ -19,8 +19,8 @@ export default function Footer({ onOpenAdmin, onSelectTournament, onNavigateTab 
   const appModals = [
     {
       id: 'plus',
-      label: 'Cricbuzz Plus Membership',
-      title: 'Cricbuzz Plus Membership',
+      label: 'CrickPulse Plus Membership',
+      title: 'CrickPulse Plus Membership',
       icon: Crown,
       description:
         'Ad-free live ball-by-ball commentary, exclusive editorial analysis from cricket legends, and deep match analytics.',
@@ -33,7 +33,7 @@ export default function Footer({ onOpenAdmin, onSelectTournament, onNavigateTab 
     {
       id: 'tv',
       label: 'Smart TV Match App',
-      title: 'Cricbuzz Smart TV Match App',
+      title: 'CrickPulse Smart TV Match App',
       icon: Tv,
       description:
         'Follow live match centers, wagon wheels, and big-screen scorecards on Android TV, Apple TV, and Fire TV.',
@@ -60,10 +60,10 @@ export default function Footer({ onOpenAdmin, onSelectTournament, onNavigateTab 
             <div>
               <div className="flex items-center space-x-2 mb-3">
                 <div className="w-7 h-7 rounded bg-[#009270] flex items-center justify-center font-black text-sm text-white">
-                  cb
+                  cp
                 </div>
                 <span className="text-lg font-black text-white">
-                  cric<span className="text-[#60a5fa]">buzz</span>
+                  Crick<span className="text-emerald-400">Pulse</span>
                 </span>
               </div>
               <p className="text-slate-400 text-xs leading-relaxed">
@@ -167,7 +167,7 @@ export default function Footer({ onOpenAdmin, onSelectTournament, onNavigateTab 
                     }}
                     className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30 hover:bg-amber-500/30 transition text-[11px]"
                   >
-                    Admin sign in
+                    Admin login
                   </button>
                 </li>
               </ul>
@@ -175,7 +175,7 @@ export default function Footer({ onOpenAdmin, onSelectTournament, onNavigateTab 
           </div>
 
           <div className="pt-6 border-t border-[#162732] flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-2">
-            <span>© {currentYear} Cricbuzz Clone. Built with React, Tailwind CSS, Express & MongoDB.</span>
+            <span>© {currentYear} CrickPulse. Built with React, Tailwind CSS, Express & MongoDB.</span>
             <span className="flex items-center space-x-1">
               <span>Powered by</span>
               <span className="text-emerald-400 font-bold">Node.js Live Engine</span>

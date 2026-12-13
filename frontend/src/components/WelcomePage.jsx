@@ -1,5 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Activity, ArrowRight, Newspaper, Trophy, Users, CalendarDays, TrendingUp } from 'lucide-react';
+
+const WELCOME_IMAGES = [
+  '/images/welcome/live-batting.jpg',
+  '/images/welcome/schedule-banner.jpg',
+  '/images/welcome/schedule-stadium.jpg',
+  '/images/welcome/series-trophy.jpg',
+  '/images/welcome/rankings-team.jpg',
+  '/images/welcome/news-match.jpg',
+  '/images/players/shadab-khan.png',
+];
 
 const features = [
   {
@@ -59,6 +69,21 @@ const features = [
 ];
 
 export default function WelcomePage({ onEnter, onNavigate }) {
+  const [imageCycle, setImageCycle] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setImageCycle((cycle) => (cycle + 1) % WELCOME_IMAGES.length);
+    }, 15000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const getCardImage = (image) => {
+    const startingIndex = WELCOME_IMAGES.indexOf(image);
+    return WELCOME_IMAGES[(Math.max(startingIndex, 0) + imageCycle) % WELCOME_IMAGES.length];
+  };
+
   return (
     <main className="welcome-page relative isolate flex flex-1 flex-col overflow-clip bg-[#07140f] text-white">
       <div
@@ -86,7 +111,7 @@ export default function WelcomePage({ onEnter, onNavigate }) {
           </button>
           <h1 className="welcome-hero-title text-5xl font-black leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
             Welcome to
-            <span className="block text-[#60a5fa]">Cricbuzz Clone.</span>
+            <span className="block text-[#60a5fa]">CrickPulse.</span>
           </h1>
           <p className="welcome-hero-copy mt-6 max-w-xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
             Your front-row seat to the world of cricket. Get closer to the live
@@ -123,7 +148,7 @@ export default function WelcomePage({ onEnter, onNavigate }) {
               </span>
             </div>
             <img
-              src="/images/welcome/schedule-banner.jpg"
+              src={getCardImage('/images/welcome/schedule-banner.jpg')}
               alt=""
               aria-hidden="true"
               className="relative z-10 h-24 w-full shrink-0 rounded-xl border border-white/15 object-cover shadow-lg sm:mr-2 sm:h-28 sm:w-40"
@@ -155,7 +180,7 @@ export default function WelcomePage({ onEnter, onNavigate }) {
               </span>
             </div>
             <img
-              src="/images/welcome/rankings-team.jpg"
+              src={getCardImage('/images/welcome/rankings-team.jpg')}
               alt=""
               aria-hidden="true"
               className="relative z-10 h-24 w-full shrink-0 rounded-xl border border-white/15 object-cover shadow-lg sm:mr-2 sm:h-28 sm:w-40"
@@ -183,7 +208,7 @@ export default function WelcomePage({ onEnter, onNavigate }) {
             >
               <div className="relative h-32 overflow-hidden sm:h-36">
                 <img
-                  src={image}
+                  src={getCardImage(image)}
                   alt=""
                   aria-hidden="true"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"

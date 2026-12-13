@@ -16,10 +16,45 @@ import { Activity, ArrowRight, Flame, ShieldAlert, Sparkles, TrendingUp } from '
 import { getPlayerAvatarFallback, TEAM_FLAG_FALLBACK, NEWS_COVER_FALLBACK } from './utils/fallbacks.js';
 
 const API_BASE = '/api';
-const APP_TABS = ['matches', 'fixtures', 'schedule', 'series', 'news', 'rankings', 'players', 'admin'];
+const PAGE_DATA_CACHE_KEY = 'crickpulse-page-data-v1';
+const APP_TABS = ['matches', 'fixtures', 'fixtures-live', 'schedule', 'series', 'news', 'rankings', 'players', 'admin'];
 const getTabFromPath = (pathname) => {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  if (normalizedPath === '/fixtures/live') return 'fixtures-live';
   return APP_TABS.find((tab) => normalizedPath === `/${tab}`) || null;
+};
+
+const readCachedPageData = () => {
+  try {
+    const cachedData = window.localStorage.getItem(PAGE_DATA_CACHE_KEY);
+    if (!cachedData) return null;
+
+    const parsedData = JSON.parse(cachedData);
+    if (['matches', 'players', 'teams', 'news'].every((key) => Array.isArray(parsedData[key]))) {
+      return parsedData;
+    }
+
+    console.warn('Ignoring invalid cached cricket page data.');
+  } catch (error) {
+    console.warn('Unable to read cached cricket page data:', error);
+  }
+
+  return null;
+};
+
+const cachePageData = (data) => {
+  try {
+    window.localStorage.setItem(PAGE_DATA_CACHE_KEY, JSON.stringify(data));
+  } catch (error) {
+    console.warn('Unable to cache cricket page data:', error);
+  }
+};
+
+const TAB_PATHS = {
+  'fixtures-live': '/fixtures/live',
+  fixtures: '/fixtures',
+  schedule: '/schedule',
+  series: '/series',
 };
 
 const cleanTeamName = (name) => (
@@ -70,10 +105,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(() => getTabFromPath(window.location.pathname) || 'matches');
   const [showWelcomePage, setShowWelcomePage] = useState(() => window.location.pathname === '/');
   const [tickerFilter, setTickerFilter] = useState('ALL');
-  const [matches, setMatches] = useState([]);
-  const [players, setPlayers] = useState([]);
-  const [teams, setTeams] = useState([]);
-  const [news, setNews] = useState([]);
+  const [cachedPageData] = useState(readCachedPageData);
+  const [matches, setMatches] = useState(() => cachedPageData?.matches || []);
+  const [players, setPlayers] = useState(() => cachedPageData?.players || []);
+  const [teams, setTeams] = useState(() => cachedPageData?.teams || []);
+  const [news, setNews] = useState(() => cachedPageData?.news || []);
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
@@ -102,10 +138,11 @@ export default function App() {
 
     if (tab !== activeTab || showWelcomePage) {
       window.scrollTo(0, 0);
+      const nextPath = TAB_PATHS[tab] || `/${tab}`;
       window.history.pushState(
         { ...(window.history.state || {}), cricbuzzTab: tab, cricbuzzWelcome: false },
         '',
-        `/${tab}`
+        nextPath
       );
       setActiveTab(tab);
       return;
@@ -196,21 +233,32 @@ export default function App() {
       if (![matchesRes, playersRes, teamsRes, newsRes].every((response) => response.success)) {
         throw new Error('The server returned incomplete cricket data.');
       }
+      if (![matchesRes, playersRes, teamsRes, newsRes].every((response) => Array.isArray(response.data))) {
+        throw new Error('The server returned cricket data in an invalid format.');
+      }
 
       const cleanMatches = matchesRes.data.map(normalizeMatch);
+      const cleanPlayers = playersRes.data.map(normalizePlayer);
+      const cleanTeams = teamsRes.data.map(normalizeTeam);
       setMatches(cleanMatches);
+      setPlayers(cleanPlayers);
+      setTeams(cleanTeams);
+      setNews(newsRes.data);
+      cachePageData({
+        matches: cleanMatches,
+        players: cleanPlayers,
+        teams: cleanTeams,
+        news: newsRes.data,
+      });
       setSelectedMatch(prev => {
         if (!prev) return null;
         const selectedId = getMatchId(prev);
         if (selectedId == null) return prev;
         return cleanMatches.find(match => getMatchId(match) === selectedId) || prev;
       });
-      if (playersRes.success) setPlayers(playersRes.data.map(normalizePlayer));
-      if (teamsRes.success) setTeams(teamsRes.data.map(normalizeTeam));
-      if (newsRes.success) setNews(newsRes.data);
       setDataError('');
     } catch (err) {
-      console.error('Error fetching Cricbuzz data:', err);
+      console.error('Error fetching CrickPulse data:', err);
       setDataError('Live cricket data is temporarily unavailable. Please try again shortly.');
     } finally {
       setLoading(false);
@@ -478,7 +526,7 @@ export default function App() {
 
   const navbar = (
     <Navbar
-      activeTab={activeTab}
+      activeTab={showWelcomePage ? null : activeTab}
       setActiveTab={navigateToTab}
       onNavigateHome={handleNavigateHome}
       liveMatchCount={liveMatches.length}
@@ -499,11 +547,24 @@ export default function App() {
         : undefined}
     />
   );
+  const hasPageData = matches.length > 0 || players.length > 0 || teams.length > 0 || news.length > 0;
+  const dataNotice = dataError
+    ? 'Could not refresh cricket data. Showing the last saved content, if available.'
+    : loading && !hasPageData
+      ? 'Loading cricket data...'
+      : '';
 
   if (showWelcomePage) {
     return (
       <div className="min-h-screen flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
-        {navbar}
+        {dataNotice && (
+          <p
+            role={dataError ? 'alert' : 'status'}
+            className={`mx-auto mt-4 w-full max-w-7xl px-4 text-sm ${dataError ? 'text-amber-200' : 'text-slate-300'}`}
+          >
+            {dataNotice}
+          </p>
+        )}
         <WelcomePage
           onEnter={() => {
             setTickerFilter('ALL');
@@ -518,6 +579,14 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#0e1e25] text-slate-100 font-sans selection:bg-emerald-500 selection:text-white">
       {navbar}
+      {dataNotice && (
+        <p
+          role={dataError ? 'alert' : 'status'}
+          className={`mx-auto mt-4 w-full max-w-7xl px-4 text-sm ${dataError ? 'text-amber-200' : 'text-slate-300'}`}
+        >
+          {dataNotice}
+        </p>
+      )}
       <SideRailBanners
         activeTab={activeTab}
         liveMatchCount={liveMatches.length}
@@ -540,19 +609,9 @@ export default function App() {
         <main key={activeTab} className={`app-tab app-tab--${activeTab} flex-1`}>
         {activeTab === 'matches' && (
           <div className="matches-page max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-            {dataError && (
-              <p role="alert" className="rounded-xl border border-red-500/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
-                {dataError}
-              </p>
-            )}
             {simulationError && (
               <p role="alert" className="rounded-xl border border-amber-500/30 bg-amber-950/30 px-4 py-3 text-sm text-amber-200">
                 {simulationError}
-              </p>
-            )}
-            {loading && matches.length === 0 && (
-              <p role="status" className="rounded-xl border border-[#203746] bg-[#142833] px-4 py-3 text-sm text-slate-300">
-                Loading live cricket data...
               </p>
             )}
             {!loading && !dataError && matches.length === 0 && (
@@ -855,16 +914,12 @@ export default function App() {
           </div>
         )}
 
-        {(activeTab === 'fixtures' || activeTab === 'schedule' || activeTab === 'series') && (
+        {(activeTab === 'fixtures' || activeTab === 'fixtures-live' || activeTab === 'schedule' || activeTab === 'series') && (
           <CricketHub
-            view={activeTab === 'fixtures' ? 'schedule' : activeTab}
+            view={activeTab === 'fixtures' ? 'schedule' : activeTab === 'fixtures-live' ? 'live' : activeTab}
             matches={matches}
             onSelectMatch={setSelectedMatch}
             onNavigate={navigateToTab}
-            onNavigateLive={() => {
-              setTickerFilter('LIVE');
-              navigateToTab('matches');
-            }}
           />
         )}
 
@@ -923,7 +978,7 @@ export default function App() {
               <div className="flex items-center gap-3">
                 <ShieldAlert className="h-7 w-7 text-amber-400" />
                 <div>
-                  <h1 className="text-xl font-black text-white">Admin sign in</h1>
+                  <h1 className="text-xl font-black text-white">Admin login</h1>
                   <p className="text-xs text-slate-400">This console is restricted to authorized administrators.</p>
                 </div>
               </div>
@@ -979,7 +1034,7 @@ export default function App() {
         />
       )}
 
-      {/* Cricbuzz Footer */}
+      {/* CrickPulse Footer */}
       <Footer
         onOpenAdmin={() => navigateToTab('admin')}
         onSelectTournament={handleSelectTournament}

@@ -372,9 +372,10 @@
     }
   }
 
-  /* Shared editorial system: cricket blue, warm neutrals, and clear score typography. */
+  /* Shared editorial system: cricket green, warm neutrals, and clear score typography. */
   :root {
     color-scheme: light;
+    font-size: 15px;
     --surface-page: #f3f6f4;
     --surface-card: #ffffff;
     --surface-subtle: #f6f9f7;
@@ -382,10 +383,10 @@
     --ink-secondary: #53645d;
     --ink-muted: #74837c;
     --line-subtle: #dfe7e2;
-    --brand-primary: #2563eb;
-    --brand-deep: #1d4ed8;
-    --brand-soft: #eaf1ff;
-    --brand-highlight: #93c5fd;
+    --brand-primary: #087f5b;
+    --brand-deep: #066148;
+    --brand-soft: #e7f4ee;
+    --brand-highlight: #a7f3d0;
   }
 
   body {
@@ -393,6 +394,7 @@
     color: var(--ink-primary);
     font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-feature-settings: 'ss01' on;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -402,8 +404,8 @@
   h3,
   h4,
   .app-navbar span.text-2xl {
-    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
@@ -613,13 +615,6 @@
     color: var(--ink-primary);
   }
 
-  .news-page-heading [class*="text-"],
-  .rankings-page-heading [class*="text-"],
-  .players-page-heading [class*="text-"],
-  .admin-page-heading [class*="text-"] {
-    color: var(--brand-primary);
-  }
-
   .news-page > div[aria-label="Filter news by category"] button:not([aria-pressed="true"]),
   .players-page .players-filter-panel button:not([aria-pressed="true"]) {
     color: var(--ink-secondary);
@@ -819,8 +814,14 @@
       linear-gradient(115deg, rgba(5, 49, 37, 0.98), rgba(7, 117, 86, 0.9));
   }
 
-  .welcome-banner .text-sky-200,
-  .welcome-banner .text-amber-200,
+  .welcome-banner .text-sky-200 {
+    color: #bae6fd;
+  }
+
+  .welcome-banner .text-amber-200 {
+    color: #fde68a;
+  }
+
   .welcome-feature-card .text-emerald-300,
   .welcome-feature-card .text-emerald-400 {
     color: var(--brand-highlight);
@@ -835,53 +836,18 @@
     }
   }
 
-  /* Keep cricket-green accents consistent across shared components. */
-  .text-emerald-100 {
-    color: #d1fae5 !important;
+  /* Keep accents readable on the light content surfaces while preserving dark hero contrast. */
+  .app-tab .text-emerald-100,
+  .app-tab .text-emerald-200 {
+    color: var(--brand-deep);
   }
 
-  .text-emerald-200 {
-    color: #a7f3d0 !important;
-  }
-
-  .text-emerald-300 {
-    color: #6ee7b7 !important;
-  }
-
-  .text-emerald-400 {
-    color: #34d399 !important;
-  }
-
-  .text-emerald-500 {
-    color: #10b981 !important;
-  }
-
-  .text-emerald-600 {
-    color: #059669 !important;
-  }
-
-  .text-emerald-100\/70 {
-    color: rgba(167, 243, 208, 0.7) !important;
-  }
-
-  .hover\:text-emerald-300:hover,
-  .group-hover\:text-emerald-300,
-  .hover\:text-emerald-400:hover,
-  .group-hover\:text-emerald-400,
-  .hover\:text-emerald-500:hover {
-    color: #34d399 !important;
-  }
-
-  .matches-page .text-emerald-400,
-  .matches-page .text-emerald-300,
-  .admin-scorer .text-emerald-300,
-  .admin-scorer .text-emerald-400,
-  .rankings-summary-card .text-emerald-400,
-  .rankings-page table .text-emerald-400,
-  .cricket-hub-page--schedule .cricket-match-card .text-emerald-300,
-  .cricket-hub-page--schedule .cricket-match-card .text-emerald-400,
-  .cricket-hub-page--series .cricket-series-card .text-emerald-300 {
-    color: #008263 !important;
+  .welcome-page .text-emerald-300,
+  .welcome-page .text-emerald-400,
+  .welcome-page .text-emerald-200,
+  .app-navbar > div:first-child .text-emerald-100,
+  .app-navbar > div:first-child .text-emerald-200 {
+    color: #d8f3e7;
   }
 
 /* Custom scrollbars */
@@ -900,7 +866,16 @@
   background: #009270;
 }
 
-/* Cricbuzz pulse animation for LIVE matches */
+.welcome-hero-title {
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.app-navbar .app-navbar-content span.text-2xl {
+  font-size: 1.5rem;
+}
+
+/* CrickPulse animation for LIVE matches */
 @keyframes livePulse {
   0% {
     box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7);
@@ -931,7 +906,7 @@
   animation: flashGreen 1s ease-out;
 }
 
-/* Cricbuzz-inspired light editorial layout for the site pages. */
+/* CrickPulse-inspired light editorial layout for the site pages. */
 body {
   background: #f1f3f3;
   color: #263238;
@@ -2054,7 +2029,7 @@ footer:not(.welcome-page footer) .text-white {
 }
 
 .app-navbar [class~="text-[#60a5fa]"],
-.app-navbar button[aria-label*="Go to Cricbuzz"] [class~="group-hover:text-emerald-400"] {
+.app-navbar button[aria-label*="Go to CrickPulse"] [class~="group-hover:text-emerald-400"] {
   color: #008263 !important;
 }
 
@@ -2144,9 +2119,6 @@ footer:not(.welcome-page footer) .text-white {
   background: #f8fbf9;
 }
 
-.app-tab .cricket-hub-page--schedule .cricket-match-card .text-sky-200,
-.app-tab .cricket-hub-page--schedule .cricket-match-card .text-sky-300,
-.app-tab .cricket-hub-page--series .cricket-series-card .text-amber-200,
 .app-tab .cricket-hub-page--schedule .cricket-hub-list h2,
 .app-tab .cricket-hub-page--series .cricket-hub-list h2 {
   color: #008263;
@@ -2164,9 +2136,12 @@ footer:not(.welcome-page footer) .text-white {
     linear-gradient(115deg, rgba(5, 49, 37, 0.98), rgba(7, 117, 86, 0.9));
 }
 
-.welcome-page .welcome-banner .text-sky-200,
+.welcome-page .welcome-banner .text-sky-200 {
+  color: #bae6fd;
+}
+
 .welcome-page .welcome-banner .text-amber-200 {
-  color: #91e2c2;
+  color: #fde68a;
 }
 
 .app-tab .text-emerald-300,
@@ -2206,9 +2181,7 @@ footer:not(.welcome-page footer) .text-white {
 .welcome-page .text-emerald-200,
 .welcome-page .text-emerald-300,
 .welcome-page .text-emerald-400,
-.welcome-page .text-sky-200,
-.welcome-page .text-amber-200,
-.welcome-page .text-amber-300 {
+.welcome-page .text-emerald-100 {
   color: #91e2c2 !important;
 }
 
@@ -2368,7 +2341,7 @@ footer:not(.welcome-page footer) .text-white {
 .app-side-banner__content h2 {
   margin: 0;
   color: #fff;
-  font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.08rem;
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -2411,7 +2384,8 @@ footer:not(.welcome-page footer) .text-white {
   background: rgba(3, 20, 20, 0.28);
 }
 
-.app-side-banner__stats div {
+.app-side-banner__stats div,
+.app-side-banner__stats a {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -2419,10 +2393,20 @@ footer:not(.welcome-page footer) .text-white {
   gap: 0.12rem;
   padding: 0.55rem 0.15rem;
   text-align: center;
+  color: inherit;
+  text-decoration: none;
+  transition: background 180ms ease;
 }
 
-.app-side-banner__stats div + div {
+.app-side-banner__stats div + div,
+.app-side-banner__stats a + a {
   border-left: 1px solid rgba(199, 240, 220, 0.1);
+}
+
+.app-side-banner__stats a:hover,
+.app-side-banner__stats a:focus-visible {
+  background: rgba(241, 207, 116, 0.08);
+  outline: none;
 }
 
 .app-side-banner__stats strong {
@@ -2449,6 +2433,7 @@ footer:not(.welcome-page footer) .text-white {
   color: #83dfbd;
   font-size: 0.62rem;
   font-weight: 900;
+  text-decoration: none;
 }
 
 .app-side-banner--right .app-side-banner__action {
@@ -2491,13 +2476,18 @@ footer:not(.welcome-page footer) .text-white {
   .app-side-rail {
     display: flex;
     min-width: 0;
-    align-self: stretch;
+    flex-direction: column;
+    align-self: start;
+    gap: 0.75rem;
   }
 
   .app-side-banner {
-    height: 100%;
-    min-height: 22rem;
-    flex: 1;
+    height: auto;
+    min-height: 16rem;
+  }
+
+  .app-side-banner--secondary {
+    min-height: 13rem;
   }
 }
 
@@ -2596,33 +2586,1348 @@ footer:not(.welcome-page footer) .text-white {
   color: #075943;
 }
 
-/* Emerald/green text utilities represent the cricket accent throughout the
-   application. Map them to blue consistently across every page and modal. */
+/* Keep brand accents consistent while preserving context-specific status colors. */
 html body [class*="text-emerald-"],
 html body [class*="text-green-"] {
-  color: #2563eb !important;
+  color: var(--brand-primary) !important;
 }
 
-html body :is(
-  .app-tab,
-  .welcome-page,
+html body .welcome-page [class*="text-emerald-"],
+html body .welcome-page [class*="text-green-"],
+html body .welcome-page h1 span,
+html body .app-navbar > div:first-child [class*="text-emerald-"] {
+  color: var(--brand-highlight) !important;
+}
+
+.cricket-hub-page .cricket-match-card .text-red-300,
+.cricket-hub-page .cricket-series-card .text-red-300 {
+  color: #b42318;
+}
+
+.cricket-hub-page .cricket-match-card .text-amber-200 {
+  color: #8a5a00;
+}
+
+.cricket-hub-page .cricket-series-card .text-amber-200 {
+  color: #8a5a00;
+}
+
+/* Give the admin console its own operations-focused visual system. */
+.app-tab--admin {
+  background:
+    radial-gradient(ellipse at 10% 0, rgba(8, 127, 91, 0.1), transparent 34rem),
+    linear-gradient(180deg, #f7faf8, #eef4f1 42rem, #f3f6f4 100%);
+}
+
+.admin-page {
+  max-width: 88rem;
+  padding-top: 2rem;
+  padding-bottom: 3.5rem;
+}
+
+.admin-page-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 9rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid rgba(152, 225, 194, 0.25);
+  border-left: 4px solid #53d2a0;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 82% 0, rgba(35, 183, 132, 0.28), transparent 38%),
+    radial-gradient(ellipse at 100% 100%, rgba(32, 108, 89, 0.36), transparent 42%),
+    linear-gradient(115deg, #10271f, #12372c 58%, #12342e);
+  box-shadow: 0 20px 46px rgba(13, 54, 39, 0.18);
+}
+
+.admin-page-heading::after {
+  position: absolute;
+  z-index: -1;
+  top: -8.75rem;
+  right: 3rem;
+  width: 17rem;
+  height: 17rem;
+  border: 1px solid rgba(179, 246, 216, 0.17);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5rem rgba(179, 246, 216, 0.035),
+    0 0 0 3rem rgba(179, 246, 216, 0.025);
+  content: '';
+  pointer-events: none;
+}
+
+.admin-page-heading > * {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-page-heading h1,
+.admin-page-heading p {
+  color: #f4fbf7;
+}
+
+.admin-page-heading h1 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.admin-page-heading p {
+  max-width: 42rem;
+  margin-top: 0.45rem;
+  color: #b7d1c5;
+  font-size: 0.8rem;
+}
+
+.admin-page-heading > div:first-child > div:first-child {
+  border-color: rgba(136, 239, 191, 0.3);
+  background: rgba(52, 211, 153, 0.13);
+  color: #9af0c6;
+  box-shadow: inset 0 0 0 1px rgba(136, 239, 191, 0.06);
+}
+
+.admin-page-heading .text-emerald-300 {
+  border-color: rgba(136, 239, 191, 0.25);
+  background: rgba(52, 211, 153, 0.14);
+  color: #a7f3d0 !important;
+}
+
+#root .admin-page-heading button {
+  border-color: rgba(210, 235, 222, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #edf8f2;
+  backdrop-filter: blur(8px);
+}
+
+#root .admin-page-heading button:hover {
+  border-color: rgba(167, 243, 208, 0.45);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.admin-page-heading button[class*="bg-emerald-"] {
+  border-color: #3ac393;
+  background: linear-gradient(135deg, #15966c, #087f5b);
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.17);
+}
+
+.admin-page > section[aria-label="Admin search"],
+.admin-page .admin-scorer > div,
+.admin-page > div[class*="grid-cols-"] > div,
+.admin-page > div.max-w-2xl {
+  border-color: #dce8e1;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #fff, #fbfdfc);
+  box-shadow: 0 8px 24px rgba(25, 55, 42, 0.065);
+}
+
+.admin-page .admin-scorer > div,
+.admin-page > div[class*="grid-cols-"] > div,
+.admin-page > div.max-w-2xl {
+  border: 1px solid #dce8e1;
+}
+
+.admin-page .admin-scorer > div:hover,
+.admin-page > div[class*="grid-cols-"] > div:hover {
+  box-shadow: 0 12px 30px rgba(25, 75, 52, 0.09);
+}
+
+.admin-tabs {
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border: 1px solid #dce8e1;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 5px 16px rgba(25, 55, 42, 0.045);
+  scrollbar-width: none;
+}
+
+.admin-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-tabs > button {
+  min-height: 2.65rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: #65756d;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.admin-tabs > button:hover:not([aria-current="page"]) {
+  background: #f1f7f3;
+  color: #185b43;
+}
+
+.admin-tabs > button[aria-current="page"] {
+  border-color: #087f5b;
+  background: linear-gradient(135deg, #0d8c65, #07684c);
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(8, 127, 91, 0.2);
+}
+
+.admin-page input,
+.admin-page select,
+.admin-page textarea {
+  border-color: #d4e0d9;
+  border-radius: 0.65rem;
+  background: #f9fbfa;
+  color: #20352c;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.admin-page input:focus,
+.admin-page select:focus,
+.admin-page textarea:focus {
+  border-color: #168a64;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+  outline: none;
+}
+
+.admin-page label {
+  color: #495c52;
+}
+
+.admin-page .text-white,
+.admin-page h2,
+.admin-page h3 {
+  color: #20352c;
+}
+
+.admin-page-heading .text-white {
+  color: #f4fbf7;
+}
+
+.admin-page-heading .text-slate-300,
+.admin-page-heading .text-slate-400 {
+  color: #d3e6dc;
+}
+
+.admin-page .admin-scorer .text-emerald-300,
+.admin-page .admin-scorer .text-emerald-400 {
+  color: #087f5b !important;
+}
+
+.admin-page button[class*="bg-emerald-"] {
+  background: linear-gradient(135deg, #0d9369, #087452);
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(8, 127, 91, 0.15);
+}
+
+.admin-page button[class*="bg-emerald-"]:hover {
+  background: linear-gradient(135deg, #087f5b, #065e45);
+}
+
+.admin-page button[class*="bg-red-"] {
+  box-shadow: 0 4px 10px rgba(180, 35, 24, 0.08);
+}
+
+.admin-page button:focus-visible {
+  outline: 3px solid rgba(8, 127, 91, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .admin-page {
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .admin-page-heading {
+    padding: 1.25rem;
+  }
+
+  .admin-page-heading > div:first-child {
+    align-items: flex-start;
+  }
+
+  .admin-page-heading > div:first-child > div:last-child h1 {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .admin-tabs {
+    margin-inline: -0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-tabs > button,
+  .admin-page input,
+  .admin-page select,
+  .admin-page textarea {
+    transition: none;
+  }
+}
+
+.cricket-hub-page .cricket-match-card .text-sky-300,
+.cricket-hub-page .cricket-match-card .text-sky-200,
+.cricket-hub-page .cricket-series-card .text-sky-300 {
+  color: #17658a;
+}
+
+.match-ticker-card .text-red-400 {
+  color: #b42318;
+}
+
+.match-ticker-card .text-blue-300 {
+  color: #1d4ed8;
+}
+
+.match-ticker-card .text-amber-300 {
+  color: #8a5a00;
+}
+
+:root {
+  --surface-page: #f4f7f5;
+  --surface-card: #ffffff;
+  --surface-subtle: #f7faf8;
+  --ink-primary: #172720;
+  --ink-secondary: #53645b;
+  --ink-muted: #78867e;
+  --line-subtle: #e1e9e4;
+  --brand-primary: #087c5a;
+  --brand-deep: #075d45;
+  --brand-soft: #e6f4ed;
+  --brand-highlight: #a7f3d0;
+  --shadow-card: 0 8px 26px rgba(22, 53, 39, 0.07);
+  --shadow-card-hover: 0 16px 36px rgba(22, 53, 39, 0.12);
+}
+
+html {
+  background: var(--surface-page);
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -18rem, rgba(43, 139, 103, 0.08), transparent 42rem),
+    var(--surface-page);
+  color: var(--ink-primary);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+#root button:not(:disabled):hover {
+  transform: none;
+}
+
+#root button:active {
+  transform: scale(0.985);
+}
+
+#root a:focus-visible,
+#root button:focus-visible,
+#root [role="button"]:focus-visible {
+  outline: 3px solid rgba(8, 124, 90, 0.42);
+  outline-offset: 3px;
+}
+
+.app-navbar {
+  border-color: var(--line-subtle);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 5px 20px rgba(19, 47, 34, 0.08);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.app-navbar > div:first-child {
+  min-height: 2rem;
+  padding-block: 0.3rem;
+  background: linear-gradient(90deg, #075d45, #087c5a 55%, #10936d);
+}
+
+.app-navbar-content {
+  background: #fff;
+}
+
+.app-navbar-content > div:first-child {
+  min-height: 3.8rem;
+  height: 3.8rem;
+}
+
+.app-navbar-content > div:first-child > div:first-child {
+  min-width: 0;
+  gap: clamp(0.75rem, 2vw, 2rem);
+}
+
+.app-navbar-content button[aria-label="Go to CrickPulse home"] > div:first-child {
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(145deg, #0b916a, #075d45);
+  box-shadow: 0 5px 12px rgba(8, 124, 90, 0.18);
+}
+
+.app-navbar-content button[aria-label="Go to CrickPulse home"] span.text-2xl {
+  font-size: 1.35rem;
+  letter-spacing: -0.055em;
+}
+
+.app-navbar .app-primary-nav-link {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.app-navbar .app-primary-nav-link[aria-current="page"] {
+  border: 1px solid #d5ece1;
+  background: #eaf6ef;
+  color: #075d45;
+  box-shadow: inset 0 -2px 0 #087c5a;
+}
+
+#root .app-navbar-content > div:first-child > div:last-child > button {
+  border: 0;
+  border-radius: 0.7rem;
+  background: #087c5a;
+  color: #fff;
+  box-shadow: none;
+}
+
+#root .app-navbar-content > div:first-child > div:last-child > button:hover {
+  background: #075d45;
+}
+
+.app-navbar .app-mobile-nav {
+  gap: 0.4rem;
+  padding-block: 0.45rem;
+  border-color: #edf1ee;
+}
+
+.app-navbar .app-mobile-nav a {
+  min-height: 2rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid transparent;
+  background: #f4f7f5;
+  color: #53645b;
+  font-size: 0.7rem;
+}
+
+.app-navbar .app-mobile-nav a[aria-current="page"] {
+  border-color: #cce5d8;
+  background: #e6f4ed;
+  color: #075d45;
+}
+
+.app-quick-nav {
+  min-height: 2.8rem;
+  gap: 0.45rem;
+  padding-block: 0.45rem;
+  border-color: #edf1ee;
+  background: #fbfcfb;
+}
+
+.app-quick-nav-link {
+  min-height: 1.85rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #e8eeea;
+  background: #f4f7f5;
+  color: #53645b;
+  font-size: 0.7rem;
+}
+
+.app-quick-nav-link[aria-pressed="true"] {
+  border-color: #c7e4d5;
+  background: #e5f3eb;
+  color: #075d45;
+  box-shadow: none;
+}
+
+.app-quick-nav-count {
+  background: #d5ebdf;
+  color: #075d45;
+}
+
+.app-tab {
+  min-height: 65vh;
+  background: linear-gradient(180deg, #f8faf9 0, var(--surface-page) 36rem);
+}
+
+.app-tab::before {
+  opacity: 0.035;
+}
+
+.app-content-layout {
+  width: min(100%, 1720px);
+}
+
+.app-side-banner {
+  min-height: 15rem;
+  border-color: rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  background: linear-gradient(155deg, #103d30, #0d2923);
+  box-shadow: var(--shadow-card);
+}
+
+.app-side-banner--right {
+  background: linear-gradient(155deg, #463817, #242b21);
+}
+
+.app-side-banner--secondary {
+  min-height: 12rem;
+}
+
+.match-ticker {
+  padding-block: 1.15rem;
+  border-color: #e2e9e5;
+  background: #edf2ef;
+  box-shadow: inset 0 1px #fff;
+}
+
+.match-ticker > div {
+  max-width: 80rem;
+}
+
+.match-ticker > div > div:first-child > div:first-child {
+  color: #374b41;
+  letter-spacing: 0.09em;
+}
+
+.match-ticker > div > div:first-child > div:first-child > span:first-child {
+  color: #087c5a;
+}
+
+.match-ticker-card {
+  min-width: 0;
+  border-color: #dfe8e2;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(22, 53, 39, 0.045);
+}
+
+.match-ticker-card:hover,
+.match-ticker-card.is-selected {
+  border-color: #75b99a;
+  background: #fff;
+  box-shadow: 0 9px 22px rgba(17, 91, 62, 0.1);
+}
+
+.match-ticker-card.is-selected::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 1rem 0 0 1rem;
+  background: #087c5a;
+  content: '';
+}
+
+.match-ticker-card [class*="border-[#203746]"] {
+  border-color: #e9efeb;
+}
+
+.matches-page {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.matches-page .match-featured-card {
+  isolation: isolate;
+  border: 1px solid rgba(154, 220, 190, 0.26);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 90% 0, rgba(40, 174, 123, 0.26), transparent 38%),
+    linear-gradient(125deg, #103b2e, #10271f 66%, #132d25);
+  box-shadow: 0 18px 42px rgba(15, 55, 39, 0.18);
+  color: #f4fbf7;
+}
+
+.matches-page .match-featured-card .text-white,
+.matches-page .match-featured-card h3,
+.matches-page .match-featured-card h4 {
+  color: #f5fbf7;
+}
+
+.matches-page .match-featured-card .text-slate-400,
+.matches-page .match-featured-card .text-slate-300 {
+  color: #c0d7ca;
+}
+
+.matches-page .match-featured-card .text-emerald-400,
+.matches-page .match-featured-card .text-emerald-300 {
+  color: #6de0ae !important;
+}
+
+.matches-page .match-featured-card [class*="bg-[#0e1d25]"],
+.matches-page .match-featured-card [class*="bg-emerald-950"] {
+  border-color: rgba(208, 239, 220, 0.15);
+  background: rgba(4, 24, 18, 0.38);
+}
+
+.matches-page .match-featured-card [class*="border-[#223947]"],
+.matches-page .match-featured-card [class*="border-[#203746]"] {
+  border-color: rgba(216, 240, 224, 0.18);
+}
+
+.matches-page .match-featured-card button[class*="bg-[#009270]"] {
+  border: 1px solid rgba(184, 245, 214, 0.2);
+  background: #12a574;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.matches-page .match-featured-card button[class*="bg-[#009270]"]:hover {
+  background: #18b781;
+}
+
+.home-news-spotlight {
+  min-height: 17rem;
+  border-color: rgba(255, 255, 255, 0.2);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.matches-page [class*="bg-[#142833]"],
+.matches-page [class*="bg-[#152732]"] {
+  border-color: var(--line-subtle);
+  background: #fff;
+}
+
+.matches-page [class*="bg-[#0e1d25]"] {
+  border-color: #e8eeea;
+  background: #f6f9f7;
+}
+
+.matches-page h3,
+.matches-page h4 {
+  color: var(--ink-primary);
+}
+
+.cricket-hub-page {
+  padding-top: 1.75rem;
+  padding-bottom: 3.5rem;
+}
+
+.cricket-hub-page .cricket-hub-hero {
+  min-height: 18rem;
+  border: 1px solid rgba(157, 223, 192, 0.22);
+  border-radius: 1.35rem;
+  background: linear-gradient(125deg, #103b2e, #0a6e52 62%, #137d62);
+  box-shadow: 0 18px 40px rgba(15, 55, 39, 0.14);
+}
+
+.cricket-hub-page .cricket-hub-hero > div[aria-hidden="true"]:nth-child(2) {
+  background-image: linear-gradient(90deg, rgba(5, 33, 25, 0.96), rgba(7, 64, 47, 0.82) 62%, rgba(12, 88, 65, 0.3));
+}
+
+.cricket-hub-page .cricket-hub-hero h1 {
+  color: #fff;
+  font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+  letter-spacing: -0.045em;
+}
+
+.cricket-hub-page .cricket-hub-hero p {
+  color: #d4e8dd;
+}
+
+.cricket-hub-page .cricket-hub-stat {
+  border-color: rgba(229, 248, 236, 0.18);
+  border-radius: 0.8rem;
+  background: rgba(7, 36, 27, 0.48);
+}
+
+.cricket-hub-page > nav[aria-label="Fixtures and series pages"] a {
+  border-color: #e0e9e3;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(22, 53, 39, 0.035);
+  color: var(--ink-primary);
+}
+
+.cricket-hub-page > nav[aria-label="Fixtures and series pages"] a[aria-current="page"] {
+  border-color: #b9ddc9;
+  background: #eaf5ee;
+  box-shadow: inset 0 0 0 1px rgba(8, 124, 90, 0.08);
+}
+
+.cricket-hub-page > nav[aria-label="Fixtures and series pages"] a span {
+  color: inherit;
+}
+
+.cricket-hub-page .cricket-hub-list > div:first-child {
+  border-color: #e2e9e5;
+}
+
+.cricket-hub-page .cricket-hub-list h2 {
+  color: #1b3328;
+}
+
+.cricket-hub-page .cricket-match-card,
+.cricket-hub-page .cricket-series-card {
+  border: 1px solid #e1e9e4;
+  border-left: 3px solid #0a8a62;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(22, 53, 39, 0.055);
+}
+
+.cricket-hub-page .cricket-match-card:hover,
+.cricket-hub-page .cricket-series-card:hover {
+  border-color: #a8d1b9;
+  border-left-color: #087c5a;
+  background: #fbfdfb;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.cricket-hub-page .cricket-match-card .text-white,
+.cricket-hub-page .cricket-series-card .text-white {
+  color: var(--ink-primary);
+}
+
+.cricket-hub-page .cricket-match-card .text-slate-400,
+.cricket-hub-page .cricket-series-card .text-slate-400,
+.cricket-hub-page p.text-slate-400 {
+  color: var(--ink-muted);
+}
+
+.cricket-hub-page .cricket-match-card .text-emerald-300,
+.cricket-hub-page .cricket-match-card .text-emerald-400,
+.cricket-hub-page .cricket-series-card .text-emerald-300 {
+  color: #087c5a !important;
+}
+
+.news-page,
+.rankings-page,
+.players-page,
+.admin-page {
+  padding-top: 1.75rem;
+  padding-bottom: 3.5rem;
+}
+
+.news-page-heading,
+.players-page-heading {
+  min-height: 4.5rem;
+  padding: 0.35rem 0 0.35rem 1rem;
+  border-left: 3px solid #0a8a62;
+  border-radius: 0;
+}
+
+.news-page-heading h1,
+.players-page-heading h1 {
+  color: #1b3328;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+}
+
+.news-page-heading p,
+.players-page-heading p {
+  margin-top: 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.news-page > div[aria-label="Filter news by category"] {
+  gap: 0.5rem;
+}
+
+.news-page > div[aria-label="Filter news by category"] button,
+.players-page .players-filter-panel button {
+  border-color: #e2eae5;
+  border-radius: 999px;
+  background: #fff;
+  color: #53645b;
+  box-shadow: 0 2px 7px rgba(22, 53, 39, 0.035);
+}
+
+.news-page > div[aria-label="Filter news by category"] button[aria-pressed="true"],
+.players-page .players-filter-panel button[aria-pressed="true"] {
+  border-color: #087c5a;
+  background: #087c5a;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(8, 124, 90, 0.15);
+}
+
+.news-page > div[aria-label="Filter news by category"] button[aria-pressed="true"] span,
+.players-page .players-filter-panel button[aria-pressed="true"] span {
+  color: inherit;
+}
+
+.news-page > div.border-b {
+  border-color: #dfe8e2;
+}
+
+.news-page > div.border-b h2 {
+  color: #53645b;
+  letter-spacing: 0.12em;
+}
+
+.news-page .news-featured-card,
+.news-page .news-story-card {
+  border-color: #e1e9e4;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.news-page .news-featured-card:hover,
+.news-page .news-story-card:hover {
+  border-color: #b7d9c6;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.news-page .news-featured-card h2,
+.news-page .news-story-card h3 {
+  color: var(--ink-primary);
+}
+
+.news-page .news-featured-card p,
+.news-page .news-story-card p,
+.news-page .news-featured-card .text-slate-400,
+.news-page .news-story-card .text-slate-400 {
+  color: var(--ink-secondary);
+}
+
+.news-page .news-featured-card [class*="border-[#1e3442]"],
+.news-page .news-story-card [class*="border-[#1e3442]"] {
+  border-color: #e7eeea;
+}
+
+.news-page .news-article-modal > div {
+  border-color: #e1e9e4;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 28px 80px rgba(12, 35, 25, 0.24);
+}
+
+.rankings-page-heading {
+  min-height: 9rem;
+  padding: 1.6rem;
+  border: 1px solid rgba(170, 224, 197, 0.2);
+  border-left: 4px solid #60d3a2;
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(ellipse at 95% 0, rgba(33, 175, 123, 0.25), transparent 35%),
+    linear-gradient(120deg, #103b2e, #087c5a 65%, #166d55);
+  box-shadow: 0 14px 34px rgba(15, 55, 39, 0.14);
+}
+
+.rankings-page-heading h1 {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.rankings-summary-card,
+.rankings-about,
+.rankings-team-table,
+.rankings-player-panel {
+  border-color: #e1e9e4;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.rankings-summary-card {
+  padding: 1rem 1.1rem;
+}
+
+.rankings-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.rankings-summary-card .text-white,
+.rankings-team-table .text-white,
+.rankings-player-panel .text-white {
+  color: var(--ink-primary);
+}
+
+.rankings-team-table > div:first-child,
+.rankings-player-panel > div:first-child {
+  border-color: #e8eeea;
+  background: #fbfcfb;
+}
+
+.rankings-team-table > div:first-child h3,
+.rankings-player-panel > div:first-child h3 {
+  color: #244333;
+}
+
+.rankings-page table thead {
+  border-color: #e5ece8;
+  background: #f1f6f3;
+  color: #66776e;
+}
+
+.rankings-page table tbody {
+  color: #485a50;
+}
+
+.rankings-page table tbody tr:hover {
+  background: #f1f8f4;
+  box-shadow: inset 3px 0 #087c5a;
+}
+
+.rankings-page table .text-emerald-400 {
+  color: #087c5a !important;
+}
+
+.players-page-heading {
+  justify-content: space-between;
+}
+
+.players-page-heading input {
+  border-color: #dce7e0;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: var(--ink-primary);
+  box-shadow: 0 3px 12px rgba(22, 53, 39, 0.04);
+}
+
+.players-page-heading input:focus {
+  border-color: #58a783;
+  box-shadow: 0 0 0 3px rgba(8, 124, 90, 0.12);
+}
+
+.players-filter-panel {
+  padding: 1rem;
+  border: 1px solid #e3ebe6;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(22, 53, 39, 0.035);
+}
+
+.players-page .players-squad-heading {
+  border-color: #e1e9e4;
+  border-left: 3px solid #087c5a;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(22, 53, 39, 0.04);
+}
+
+.players-page .players-squad-heading h2 {
+  color: #244333;
+}
+
+.players-page .player-profile-card {
+  min-height: 17rem;
+  border-color: #e1e9e4;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(22, 53, 39, 0.06);
+}
+
+.players-page .player-profile-card:hover {
+  border-color: #a7d2ba;
+  background: #fff;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.players-page .player-profile-card h3 {
+  color: var(--ink-primary);
+}
+
+.players-page .player-profile-card .text-slate-400,
+.players-page .player-profile-card .text-slate-300 {
+  color: var(--ink-muted);
+}
+
+.players-page .player-profile-card [class*="bg-[#0e1d25]"] {
+  border: 1px solid #edf1ee;
+  background: #f6f9f7;
+}
+
+.players-page .player-profile-card [class*="border-[#1e3442]"] {
+  border-color: #e8eeea;
+}
+
+.players-page .player-profile-card .text-white {
+  color: var(--ink-primary);
+}
+
+.players-page .player-profile-card .text-emerald-300,
+.players-page .player-profile-card .text-emerald-400 {
+  color: #087c5a !important;
+}
+
+.admin-page > section[aria-label="Admin search"],
+.admin-page .admin-scorer > div,
+.admin-page > div[class*="grid-cols-"] > div,
+.admin-page > div.max-w-2xl {
+  border-color: #e1e9e4;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.app-tab .admin-page .text-emerald-300,
+.app-tab .admin-page .text-emerald-400 {
+  color: #087c5a !important;
+}
+
+footer:not(.welcome-page footer) {
+  margin-top: 2rem;
+  border-color: #e3eae6;
+  background: #fff;
+  color: #6d7d74;
+}
+
+footer:not(.welcome-page footer) h4,
+footer:not(.welcome-page footer) .text-white {
+  color: #20372b;
+}
+
+.match-center-modal > div,
+.player-profile-modal > div,
+.news-article-modal > div,
+.footer-info-modal > div {
+  border-color: #e2eae5;
+  border-radius: 1.2rem;
+  box-shadow: 0 28px 80px rgba(12, 35, 25, 0.24);
+}
+
+.welcome-page {
+  min-height: 100vh;
+  background: #07140f;
+}
+
+.welcome-page .welcome-hero {
+  padding-top: clamp(3rem, 8vh, 6rem);
+  padding-bottom: 2rem;
+}
+
+.welcome-page .welcome-hero-title {
+  max-width: 12ch;
+  font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+  letter-spacing: -0.075em;
+}
+
+.welcome-page .welcome-hero-copy {
+  max-width: 37rem;
+  color: #d3e2d9;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+
+.welcome-page .welcome-hero-cta {
+  min-height: 3.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, #0b966b, #087451);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.welcome-page .welcome-hero-cta:hover {
+  background: linear-gradient(135deg, #10a878, #09845e);
+}
+
+.welcome-page .welcome-banner {
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.welcome-page .welcome-feature-card {
+  border-color: rgba(210, 235, 220, 0.16);
+  border-radius: 1rem;
+  background: rgba(8, 29, 21, 0.82);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.welcome-page .welcome-feature-card:hover {
+  border-color: rgba(129, 224, 177, 0.48);
+  background: rgba(11, 42, 30, 0.94);
+}
+
+.welcome-page .welcome-feature-card h2 {
+  color: #f7fbf8;
+}
+
+.welcome-page .welcome-feature-card p:not(:first-child) {
+  color: #bdcec3;
+}
+
+.welcome-page .welcome-footer {
+  border-top: 1px solid rgba(226, 242, 232, 0.12);
+  color: #b2c5b8;
+}
+
+@media (min-width: 1024px) {
+  .app-navbar .app-navbar-content > div:first-child {
+    gap: 1rem;
+  }
+
+  .app-navbar .app-primary-nav-link {
+    padding-inline: 0.55rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .app-navbar-content > div:first-child {
+    min-height: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .app-navbar .app-mobile-nav {
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-navbar > div:first-child {
+    min-height: 1.8rem;
+    font-size: 0.65rem;
+  }
+
+  .app-navbar > div:first-child > div > div:first-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .app-navbar > div:first-child button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding-inline: 0.5rem;
+  }
+
+  .app-navbar > div:first-child button span {
+    font-size: 0.62rem;
+  }
+
+  .app-navbar-content > div:first-child {
+    min-height: 3.15rem;
+    height: 3.15rem;
+    gap: 0.4rem;
+  }
+
+  .app-navbar-content > div:first-child > div:first-child {
+    gap: 0.4rem;
+  }
+
+  .app-navbar-content button[aria-label="Go to CrickPulse home"] > div:first-child {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .app-navbar-content button[aria-label="Go to CrickPulse home"] span.text-2xl {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .app-navbar-content > div:first-child > div:last-child > button {
+    flex-shrink: 0;
+    gap: 0.3rem;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  .app-navbar .app-mobile-nav a {
+    min-height: 1.85rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .app-quick-nav {
+    padding-inline: 0.75rem;
+  }
+
+  .match-ticker {
+    padding-block: 0.9rem;
+  }
+
   .matches-page,
   .cricket-hub-page,
   .news-page,
   .rankings-page,
-  .players-page,
-  .admin-page
-) [class*="text-emerald-"],
-html body :is(
-  .app-tab,
-  .welcome-page,
-  .matches-page,
-  .cricket-hub-page,
-  .news-page,
-  .rankings-page,
-  .players-page,
-  .admin-page
-) [class*="text-green-"],
-html body .welcome-page h1 span {
-  color: #2563eb !important;
+  .players-page {
+    padding-top: 1.1rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .matches-page .match-featured-card {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+
+  .matches-page .match-featured-card > div:first-child {
+    align-items: flex-start;
+  }
+
+  .matches-page .match-featured-card > div:first-child > div:first-child {
+    flex-wrap: wrap;
+  }
+
+  .cricket-hub-page .cricket-hub-hero {
+    min-height: 0;
+    padding: 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .news-page .news-featured-card {
+    border-radius: 1rem;
+  }
+
+  .rankings-page-heading {
+    padding: 1.2rem;
+    border-radius: 1rem;
+  }
+
+  .players-filter-panel {
+    margin-inline: -0.25rem;
+    padding: 0.75rem;
+  }
+
+  .welcome-page .welcome-hero {
+    padding-top: 3rem;
+  }
+
+  .welcome-page .welcome-hero-title {
+    font-size: clamp(3rem, 14vw, 4.2rem);
+  }
+
+  .welcome-page .welcome-banners {
+    margin-top: 2rem;
+  }
+
+  .welcome-page .welcome-footer {
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-navbar > div:first-child button span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #root *,
+  #root *::before,
+  #root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.app-navbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(217, 229, 222, 0.82);
+  box-shadow: 0 8px 28px rgba(18, 54, 39, 0.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+
+.app-navbar-content {
+  background: transparent;
+}
+
+.app-navbar .app-primary-nav-link,
+.app-quick-nav-link,
+.match-ticker-card,
+.cricket-hub-page .cricket-match-card,
+.cricket-hub-page .cricket-series-card,
+.rankings-summary-card,
+.news-page .news-featured-card,
+.players-page .player-profile-card {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
+}
+
+.app-navbar .app-primary-nav-link:not([aria-current="page"]):hover,
+.app-quick-nav-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(8, 124, 90, 0.12);
+}
+
+.match-ticker-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 248, 244, 0.9));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.match-ticker-card:hover,
+.match-ticker-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #79c4a0;
+  box-shadow: 0 14px 28px rgba(12, 100, 68, 0.14), 0 0 0 1px rgba(8, 124, 90, 0.08);
+}
+
+.matches-page .match-featured-card {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(84, 232, 173, 0.24), transparent 34%),
+    radial-gradient(ellipse at 5% 100%, rgba(45, 122, 184, 0.16), transparent 42%),
+    linear-gradient(125deg, #103b2e, #10271f 66%, #132d25);
+  box-shadow: 0 20px 46px rgba(15, 55, 39, 0.2), inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.cricket-hub-page .cricket-match-card,
+.cricket-hub-page .cricket-series-card,
+.rankings-summary-card,
+.players-page .player-profile-card {
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(95, 190, 145, 0.09), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(245, 250, 247, 0.94));
+  box-shadow: 0 5px 18px rgba(25, 55, 42, 0.07), inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.cricket-hub-page .cricket-match-card:hover,
+.cricket-hub-page .cricket-series-card:hover,
+.rankings-summary-card:hover,
+.players-page .player-profile-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(8, 130, 94, 0.55);
+  box-shadow: 0 16px 32px rgba(19, 83, 58, 0.14), 0 0 22px rgba(16, 185, 129, 0.08);
+}
+
+.welcome-page .welcome-banner--schedule::before {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(56, 189, 248, 0.34), transparent 42%),
+    linear-gradient(115deg, rgba(7, 30, 48, 0.98), rgba(8, 77, 100, 0.88));
+}
+
+.welcome-page .welcome-banner--rankings::before {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(251, 191, 36, 0.3), transparent 42%),
+    linear-gradient(115deg, rgba(41, 28, 66, 0.98), rgba(107, 67, 25, 0.84));
+}
+
+.welcome-page .welcome-feature-card:hover,
+.welcome-page .welcome-banner:hover {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3), 0 0 24px rgba(71, 214, 157, 0.12);
+}
+
+.app-content-main {
+  width: 100%;
+}
+
+.app-content-main .app-tab > .matches-page,
+.app-content-main .app-tab > .cricket-hub-page,
+.app-content-main .app-tab > .news-page,
+.app-content-main .app-tab > .rankings-page,
+.app-content-main .app-tab > .players-page,
+.app-content-main .app-tab > .admin-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-navbar .app-primary-nav-link,
+  .app-quick-nav-link,
+  .match-ticker-card,
+  .cricket-hub-page .cricket-match-card,
+  .cricket-hub-page .cricket-series-card,
+  .rankings-summary-card,
+  .news-page .news-featured-card,
+  .players-page .player-profile-card {
+    transition: none;
+  }
 }
